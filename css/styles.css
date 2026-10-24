@@ -1,0 +1,140 @@
+/* Route Sales CRM Styles */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+:root {
+  --primary: #2563eb;
+  --primary-dark: #1d4ed8;
+  --accent: #f59e0b;
+  --success: #10b981;
+  --danger: #ef4444;
+}
+
+body {
+  font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Custom scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* Dark mode scrollbars for sidebar */
+aside::-webkit-scrollbar-track {
+  background: #0f172a;
+}
+aside::-webkit-scrollbar-thumb {
+  background: #334155;
+  border-radius: 4px;
+}
+aside::-webkit-scrollbar-thumb:hover {
+  background: #475569;
+}
+
+/* Animations */
+@keyframes pulse-subtle {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.85; transform: scale(1.02); }
+}
+
+.pulse-shortage {
+  animation: pulse-subtle 2s infinite ease-in-out;
+}
+
+/* Badge glows */
+.badge-gold {
+  background: linear-gradient(135deg, #fbbf24 0%, #d97706 100%);
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(217, 119, 6, 0.3);
+}
+
+.badge-silver {
+  background: linear-gradient(135deg, #94a3b8 0%, #64748b 100%);
+  color: #fff;
+}
+
+.badge-bronze {
+  background: linear-gradient(135deg, #d97706 0%, #b45309 100%);
+  color: #fff;
+}
+
+/* Thermal Receipt Print Styles */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+
+  #thermalPrintSection, #thermalPrintSection * {
+    visibility: visible;
+  }
+
+  #thermalPrintSection {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 58mm; /* Standard 2-inch thermal paper width; can scale to 80mm */
+    margin: 0;
+    padding: 2mm;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 11px;
+    line-height: 1.25;
+    color: #000;
+    background: #fff;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  /* When printing standard A4 instead of thermal */
+  body.print-a4 #a4PrintSection, body.print-a4 #a4PrintSection * {
+    visibility: visible;
+  }
+  body.print-a4 #thermalPrintSection, body.print-a4 #thermalPrintSection * {
+    visibility: hidden;
+  }
+  body.print-a4 #a4PrintSection {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    margin: 0;
+    padding: 15mm;
+    font-family: 'Inter', sans-serif;
+  }
+}
+
+/* Batch Print Multi-page Route Bills */
+body.print-batch #batchPrintSection, body.print-batch #batchPrintSection * {
+  visibility: visible;
+}
+body.print-batch #thermalPrintSection, body.print-batch #a4PrintSection {
+  visibility: hidden;
+}
+body.print-batch #batchPrintSection {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  margin: 0;
+  padding: 10mm;
+  font-family: 'Inter', sans-serif;
+  color: #000;
+  background: #fff;
+}
+.page-break {
+  page-break-after: always;
+  break-after: page;
+}

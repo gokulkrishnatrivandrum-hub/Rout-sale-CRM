@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Route Sales CRM | Enterprise Distribution & Operations</title>
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Firebase App & Firestore SDKs (Compat CDN) -->
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
+
+  <!-- PWA Manifest & App Theme -->
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#1e40af">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
+  <!-- Custom Styles & Print Layouts -->
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="bg-slate-100 text-slate-800 antialiased selection:bg-blue-600 selection:text-white">
+
+  <!-- Main Application Root -->
+  <div id="mainContent">
+    <!-- Rendered dynamically by views -->
+    <div class="min-h-screen flex items-center justify-center">
+      <div class="animate-spin rounded-full h-10 w-10 border-b-2 border-blue-600"></div>
+    </div>
+  </div>
+
+  <!-- Global Toast Notification -->
+  <div id="globalToast" class="fixed bottom-6 right-6 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+    <div class="bg-slate-900 text-white px-5 py-3 rounded-2xl shadow-2xl flex items-center gap-3 border border-slate-700/50">
+      <div class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-ping"></div>
+      <span id="globalToastText" class="text-xs sm:text-sm font-semibold">Notification message</span>
+    </div>
+  </div>
+
+  <!-- Thermal Receipt Print Container (Hidden on screen, visible during thermal print) -->
+  <div id="thermalPrintSection" class="hidden"></div>
+
+  <!-- A4 Invoice Print Container (Hidden on screen, visible during A4 print) -->
+  <div id="a4PrintSection" class="hidden"></div>
+
+  <!-- Batch Route Invoices Print Container (Hidden on screen, visible during Batch print) -->
+  <div id="batchPrintSection" class="hidden"></div>
+
+  <!-- ================= GLOBAL MODALS ================= -->
+
+  <!-- Modal 1: Add New Store / Shop with GPS -->
+  <div id="addShopModal" class="hidden fixed inset-0 z-50 overflow-y-auto bg-black/50 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-100">
+      <div class="flex justify-between items-center mb-4">
+        <h3 class="font-bold text-slate-900 text-base flex items-center gap-2">
+          <i data-lucide="store" class="w-5 h-5 text-blue-600"></i>
+          <span>Add New Store / Outlet</span>
+        </h3>
+        <button onclick="window.closeModal('addShopModal')" class="text-slate-400 hover:text-slate-600">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <form id="addShopForm" class="space-y-3.5">
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Assigned Route *</label>
+          <select id="shopRouteSelect" required
+            class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white">
+          </select>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Store / Shop Name *</label>
+          <input type="text" id="shopNameInput" required placeholder="e.g. Malabar Provision Store"
+            class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-blue-500">
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Owner / Manager Name</label>
+          <input type="text" id="shopOwnerInput" placeholder="e.g. John Doe"
+            class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-blue-500">
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Phone Number</label>
+          <input type="tel" id="shopPhoneInput" placeholder="e.g. +1 555-0199 or 98XXXXXXXX"
+            class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-blue-500">
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Address / Landmark</label>
+          <textarea id="shopAddressInput" rows="2" placeholder="e.g. Central Market Street, Sector 4"
+            class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
+        </div>
+
+        <!-- Live GPS Capture -->
+        <div class="bg-blue-50/70 p-3 rounded-xl border border-blue-200/60">
+          <div class="flex justify-between items-center">
+            <span class="text-xs font-bold text-slate-700 flex items-center gap-1">
+              <i data-lucide="map-pin" class="w-3.5 h-3.5 text-blue-600"></i>
+              <span>Live GPS Geolocation</span>
+            </span>
+            <button type="button" onclick="window.captureCurrentGPS()"
+              class="px-2.5 py-1 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-[11px] font-bold flex items-center gap-1 shadow-sm">
+              <i data-lucide="crosshair" class="w-3 h-3"></i>
+              <span>Capture GPS</span>
+            </button>
+          </div>
+          <div id="gpsStatusText" class="text-[11px] text-slate-500 mt-1 font-mono">Location not captured yet</div>
+          <input type="hidden" id="shopLatInput">
+          <input type="hidden" id="shopLngInput">
+        </div>
+
+        <div class="flex gap-2 pt-2">
+          <button type="button" onclick="window.closeModal('addShopModal')"
+            class="flex-1 py-2.5 rounded-xl border border-slate-200 text-slate-600 text-xs font-bold hover:bg-slate-50">
+            Cancel
+          </button>
+          <button type="submit"
+            class="flex-1 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold shadow-md shadow-blue-500/20">
+            Save Store
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal 2: Add Product / Inventory -->
+  <div id="addProductModal" class="hidden fixed inset-0 z-50 overflow-y-auto bg-black/50 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-100">
+      <div class="flex justify-between items-center mb-4">
+        <h3 class="font-bold text-slate-900 text-base flex items-center gap-2">
+          <i data-lucide="package-plus" class="w-5 h-5 text-blue-600"></i>
+          <span>Add New Product to Catalog</span>
+        </h3>
+        <button onclick="window.closeModal('addProductModal')" class="text-slate-400 hover:text-slate-600">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <form id="addProductForm" class="space-y-3.5">
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Product Name *</label>
+          <input type="text" id="prodNameInput" required placeholder="e.g. Philips Hair Dryer 200"
+            class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-blue-500">
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">SKU / Product ID</label>
+            <input type="text" id="prodSkuInput" placeholder="#F012214..."
+              class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-mono font-semibold focus:outline-none focus:ring-2 focus:ring-blue-500">
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Distributor / Supplier</label>
+            <input type="text" id="prodDistributorInput" placeholder="e.g. Jojo Optima, Tara Tekno"
+              class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-blue-500">
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Category</label>
+            <select id="prodCategoryInput" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white">
+              <option value="Electronic">Electronic</option>
+              <option value="Home Living">Home Living</option>
+              <option value="Snacks">Snacks</option>
+              <option value="Bakery">Bakery</option>
+              <option value="Nuts & Dry Fruits">Nuts & Dry Fruits</option>
+              <option value="Sweets">Sweets</option>
+              <option value="General">General</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Unit / Packaging</label>
+            <input type="text" id="prodUnitInput" placeholder="Pcs, Unit, Box, Pkt, etc."
+              class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-blue-500">
+          </div>
+        </div>
+
+        <div class="grid grid-cols-3 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Fix Price *</label>
+            <input type="number" step="0.5" id="prodPriceInput" required placeholder="110.00"
+              class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-blue-500 font-mono">
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Stock (Qty)</label>
+            <input type="number" id="prodStockInput" value="50"
+              class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-blue-500 font-mono">
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Alert Level</label>
+            <input type="number" id="prodAlertInput" value="10"
+              class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-blue-500 font-mono">
+          </div>
+        </div>
+
+        <div class="flex gap-2 pt-2">
+          <button type="button" onclick="window.closeModal('addProductModal')"
+            class="flex-1 py-2.5 rounded-xl border border-slate-200 text-slate-600 text-xs font-bold hover:bg-slate-50">
+            Cancel
+          </button>
+          <button type="submit"
+            class="flex-1 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold shadow-md shadow-blue-500/20">
+            Add to Inventory
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Log Rejection / Return -->
+  <div id="logRejectionModal" class="hidden fixed inset-0 z-50 overflow-y-auto bg-black/50 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-100">
+      <div class="flex justify-between items-center mb-4">
+        <h3 class="font-bold text-slate-900 text-base flex items-center gap-2">
+          <i data-lucide="rotate-ccw" class="w-5 h-5 text-teal-600"></i>
+          <span>Log Rejection / Return</span>
+        </h3>
+        <button onclick="window.closeModal('logRejectionModal')" class="text-slate-400 hover:text-slate-600">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <form id="logRejectionForm" class="space-y-3.5">
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Return Channel / Origin *</label>
+          <select id="rejectionChannelSelect" required class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-teal-500 bg-white">
+            <option value="Website">Website (Online & Direct Store Returns)</option>
+            <option value="Ebay">Ebay (Transit Damage & Handling Defects)</option>
+            <option value="Amazon">Amazon (Fulfillment Returns & Expiry)</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Product</label>
+          <select id="rejectionProductSelect" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-teal-500 bg-white">
+          </select>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Rejected Quantity *</label>
+          <input type="number" min="1" id="rejectionQtyInput" required placeholder="e.g. 10"
+            class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm font-bold focus:outline-none focus:ring-2 focus:ring-teal-500 font-mono">
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Reason / Notes</label>
+          <input type="text" id="rejectionNotesInput" placeholder="e.g. Packaging damage, broken seal"
+            class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-teal-500">
+        </div>
+
+        <div class="flex gap-2 pt-2">
+          <button type="button" onclick="window.closeModal('logRejectionModal')"
+            class="flex-1 py-2.5 rounded-xl border border-slate-200 text-slate-600 text-xs font-bold hover:bg-slate-50">
+            Cancel
+          </button>
+          <button type="submit"
+            class="flex-1 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold shadow-md shadow-teal-500/20">
+            Record Rejection
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal 3: Restock Product -->
+  <div id="restockModal" class="hidden fixed inset-0 z-50 overflow-y-auto bg-black/50 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-2xl border border-slate-100">
+      <div class="flex justify-between items-center mb-4">
+        <h3 class="font-bold text-slate-900 text-base flex items-center gap-2">
+          <i data-lucide="package-check" class="w-5 h-5 text-emerald-600"></i>
+          <span>Restock Inventory</span>
+        </h3>
+        <button onclick="window.closeModal('restockModal')" class="text-slate-400 hover:text-slate-600">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <form id="restockForm" class="space-y-3.5">
+        <input type="hidden" id="restockProductId">
+        
+        <div class="bg-slate-50 p-3 rounded-xl border border-slate-200 text-xs">
+          <span class="text-slate-500">Selected Product:</span>
+          <div id="restockProductNameDisplay" class="font-bold text-slate-900 text-sm mt-0.5"></div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">
+            Quantity to Add (<span id="restockUnitDisplay"></span>) *
+          </label>
+          <input type="number" min="1" id="restockQtyInput" required placeholder="e.g. 50"
+            class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm font-bold focus:outline-none focus:ring-2 focus:ring-blue-500 font-mono">
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Notes / Batch Number</label>
+          <input type="text" id="restockNotesInput" placeholder="e.g. Factory intake batch #2"
+            class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-blue-500">
+        </div>
+
+        <div class="flex gap-2 pt-2">
+          <button type="button" onclick="window.closeModal('restockModal')"
+            class="flex-1 py-2.5 rounded-xl border border-slate-200 text-slate-600 text-xs font-bold hover:bg-slate-50">
+            Cancel
+          </button>
+          <button type="submit"
+            class="flex-1 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-md shadow-emerald-500/20">
+            Add Stock
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal 4: Edit Order Quantities -->
+  <div id="editOrderModal" class="hidden fixed inset-0 z-50 overflow-y-auto bg-black/50 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-100">
+      <div class="flex justify-between items-center mb-4">
+        <h3 class="font-bold text-slate-900 text-base flex items-center gap-2">
+          <i data-lucide="edit-3" class="w-5 h-5 text-blue-600"></i>
+          <span>Edit Order Quantities</span>
+        </h3>
+        <button onclick="window.closeModal('editOrderModal')" class="text-slate-400 hover:text-slate-600">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <form id="editOrderForm" class="space-y-4">
+        <input type="hidden" id="editOrderIdInput">
+        
+        <div class="bg-slate-50 p-3 rounded-xl border border-slate-200 text-xs">
+          <div class="font-mono text-purple-700 font-bold" id="editOrderInvoiceDisplay"></div>
+          <div class="font-bold text-slate-800 text-sm mt-0.5" id="editOrderShopDisplay"></div>
+        </div>
+
+        <div id="editOrderItemsContainer" class="space-y-2 max-h-60 overflow-y-auto pr-1"></div>
+
+        <div class="flex gap-2 pt-2">
+          <button type="button" onclick="window.closeModal('editOrderModal')"
+            class="flex-1 py-2.5 rounded-xl border border-slate-200 text-slate-600 text-xs font-bold hover:bg-slate-50">
+            Cancel
+          </button>
+          <button type="submit"
+            class="flex-1 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold shadow-md shadow-blue-500/20">
+            Update Order
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal 5: Cloud Firebase Configuration -->
+  <div id="firebaseModal" class="hidden fixed inset-0 z-50 overflow-y-auto bg-black/50 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-100">
+      <div class="flex justify-between items-center mb-4">
+        <h3 class="font-bold text-slate-900 text-base flex items-center gap-2">
+          <i data-lucide="cloud" class="w-5 h-5 text-amber-500"></i>
+          <span>Firebase Firestore Cloud Connection</span>
+        </h3>
+        <button onclick="window.closeModal('firebaseModal')" class="text-slate-400 hover:text-slate-600">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <p class="text-xs text-slate-500 mb-4">
+        Enter your Google Firebase Project credentials to sync with the live cloud database. (If not configured, the app operates seamlessly in local offline cache).
+      </p>
+
+      <form id="firebaseConfigForm" class="space-y-3">
+        <div>
+          <label class="block text-[11px] font-bold text-slate-700 mb-0.5">Firebase Project ID</label>
+          <input type="text" id="fbProjectId" placeholder="my-crm-project"
+            class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-mono focus:outline-none focus:ring-2 focus:ring-blue-500">
+        </div>
+
+        <div>
+          <label class="block text-[11px] font-bold text-slate-700 mb-0.5">API Key</label>
+          <input type="text" id="fbApiKey" placeholder="AIzaSy..."
+            class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-mono focus:outline-none focus:ring-2 focus:ring-blue-500">
+        </div>
+
+        <div>
+          <label class="block text-[11px] font-bold text-slate-700 mb-0.5">App ID</label>
+          <input type="text" id="fbAppId" placeholder="1:12345:web:..."
+            class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-mono focus:outline-none focus:ring-2 focus:ring-blue-500">
+        </div>
+
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label class="block text-[11px] font-bold text-slate-700 mb-0.5">Auth Domain</label>
+            <input type="text" id="fbAuthDomain" placeholder="proj.firebaseapp.com"
+              class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-mono focus:outline-none">
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-slate-700 mb-0.5">Storage Bucket</label>
+            <input type="text" id="fbStorageBucket" placeholder="proj.appspot.com"
+              class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-mono focus:outline-none">
+          </div>
+        </div>
+
+        <div class="flex gap-2 pt-2">
+          <button type="button" onclick="window.closeModal('firebaseModal')"
+            class="flex-1 py-2.5 rounded-xl border border-slate-200 text-slate-600 text-xs font-bold hover:bg-slate-50">
+            Close
+          </button>
+          <button type="submit"
+            class="flex-1 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold shadow-md shadow-amber-500/20">
+            Connect Cloud
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal 6: Salary & Incentive Configuration Modal -->
+  <div id="salaryConfigModal" class="hidden fixed inset-0 z-50 overflow-y-auto bg-black/50 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl border border-slate-100">
+      <div class="flex justify-between items-center mb-4">
+        <h3 class="font-bold text-slate-900 text-base flex items-center gap-2">
+          <i data-lucide="sliders" class="w-5 h-5 text-blue-600"></i>
+          <span>Configure Compensation & Incentive Tiers</span>
+        </h3>
+        <button onclick="window.closeModal('salaryConfigModal')" class="text-slate-400 hover:text-slate-600">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <form id="salaryConfigForm" class="space-y-4">
+        <div class="p-3 bg-slate-50 rounded-xl border border-slate-200/80 space-y-2">
+          <span class="text-xs font-bold text-slate-700 block">Standard Base Salaries (₹ / Month)</span>
+          <div class="grid grid-cols-2 gap-3 text-xs">
+            <div>
+              <label class="block text-[11px] text-slate-500 font-semibold mb-1">Field Sales Agent:</label>
+              <input type="number" id="baseFieldAgent" value="20000" class="w-full bg-white border border-slate-300 rounded-lg p-2 font-mono font-bold">
+            </div>
+            <div>
+              <label class="block text-[11px] text-slate-500 font-semibold mb-1">Billing Officer:</label>
+              <input type="number" id="baseBillingStaff" value="28000" class="w-full bg-white border border-slate-300 rounded-lg p-2 font-mono font-bold">
+            </div>
+          </div>
+        </div>
+
+        <div class="p-3 bg-slate-50 rounded-xl border border-slate-200/80 space-y-2">
+          <span class="text-xs font-bold text-slate-700 block">Performance Sales Target Tiers</span>
+          <div class="space-y-2 text-xs">
+            <div class="flex items-center gap-2">
+              <span class="w-24 text-[11px] font-bold text-purple-700">Tier 4 (Elite):</span>
+              <input type="number" id="t4Sales" placeholder="Sales Min" value="200000" class="flex-1 bg-white border border-slate-300 rounded-lg p-1.5 font-mono">
+              <input type="number" id="t4Inc" placeholder="Incentive" value="15000" class="w-28 bg-white border border-slate-300 rounded-lg p-1.5 font-mono font-bold text-emerald-600">
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="w-24 text-[11px] font-bold text-blue-700">Tier 3 (Gold):</span>
+              <input type="number" id="t3Sales" placeholder="Sales Min" value="120000" class="flex-1 bg-white border border-slate-300 rounded-lg p-1.5 font-mono">
+              <input type="number" id="t3Inc" placeholder="Incentive" value="8000" class="w-28 bg-white border border-slate-300 rounded-lg p-1.5 font-mono font-bold text-emerald-600">
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="w-24 text-[11px] font-bold text-amber-700">Tier 2 (Silver):</span>
+              <input type="number" id="t2Sales" placeholder="Sales Min" value="75000" class="flex-1 bg-white border border-slate-300 rounded-lg p-1.5 font-mono">
+              <input type="number" id="t2Inc" placeholder="Incentive" value="4500" class="w-28 bg-white border border-slate-300 rounded-lg p-1.5 font-mono font-bold text-emerald-600">
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="w-24 text-[11px] font-bold text-slate-600">Tier 1 (Bronze):</span>
+              <input type="number" id="t1Sales" placeholder="Sales Min" value="50000" class="flex-1 bg-white border border-slate-300 rounded-lg p-1.5 font-mono">
+              <input type="number" id="t1Inc" placeholder="Incentive" value="2500" class="w-28 bg-white border border-slate-300 rounded-lg p-1.5 font-mono font-bold text-emerald-600">
+            </div>
+          </div>
+        </div>
+
+        <div class="flex gap-2 pt-2">
+          <button type="button" onclick="window.closeModal('salaryConfigModal')"
+            class="flex-1 py-2.5 rounded-xl border border-slate-200 text-slate-600 text-xs font-bold hover:bg-slate-50">
+            Cancel
+          </button>
+          <button type="submit"
+            class="flex-1 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold shadow-md shadow-blue-500/20">
+            Save Compensation Model
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Application Logic Scripts -->
+  <script src="js/firebase-config.js"></script>
+  <script src="js/state.js"></script>
+  <script src="js/views/auth.js"></script>
+  <script src="js/views/admin.js"></script>
+  <script src="js/views/field.js"></script>
+  <script src="js/views/billing.js"></script>
+  <script src="js/app.js"></script>
+
+</body>
+</html>
