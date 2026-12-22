@@ -415,7 +415,7 @@
             </div>
             <div class="flex items-center gap-1.5">
               <span>Search:</span>
-              <input type="text" value="${esc(f.search)}" oninput="window._erpStockSearch(this.value)" class="border border-slate-200 rounded-lg px-2.5 py-1 text-xs">
+              <input id="erpStockSearchInp" type="text" value="${esc(f.search)}" oninput="window._erpStockSearch(this.value, this.selectionStart)" class="border border-slate-200 rounded-lg px-2.5 py-1 text-xs">
             </div>
           </div>
 
@@ -503,7 +503,7 @@
       erpState.stock = { ...erpState.stock, godown: "ALL", hsn: "", category: "ALL", brand: "ALL", tax: "ALL", item: "", materialType: "ALL", closingStk: "ALL", search: "", page: 1 };
       renderStockReportView(container);
     };
-    window._erpStockSearch = (v) => { f.search = v; f.page = 1; renderStockReportView(container); };
+    window._erpStockSearch = (v, pos) => { f.search = v; f.page = 1; renderStockReportView(container); if (window.restoreInputFocus) window.restoreInputFocus("erpStockSearchInp", pos); };
     window._erpSetStockPageSize = (v) => { f.pageSize = v; f.page = 1; renderStockReportView(container); };
     window._erpStockPage = (p) => { f.page = p; renderStockReportView(container); };
     window._erpExportStockCSV = () => exportCSV("stock_report.csv",
@@ -596,7 +596,7 @@
           </div>
           <div class="flex items-center gap-1.5">
             <span>Search:</span>
-            <input type="text" value="${esc(f.search)}" oninput="window._erpSRSearch(this.value)" class="border border-slate-200 rounded-lg px-2.5 py-1 text-xs">
+            <input id="erpSRSearchInp" type="text" value="${esc(f.search)}" oninput="window._erpSRSearch(this.value, this.selectionStart)" class="border border-slate-200 rounded-lg px-2.5 py-1 text-xs">
           </div>
         </div>
 
@@ -604,7 +604,7 @@
           <table class="w-full text-left text-xs">
             <thead class="bg-sky-700 text-white font-bold">
               <tr>
-                <th class="px-3 py-2.5 w-8"><input type="checkbox" onchange="window._erpSRToggleAll(this.checked)"></th>
+                <th class="px-3 py-2.5 w-8"><input type="checkbox" ${pg.items.length > 0 && pg.items.every(o => f.selected.has(o.id)) ? "checked" : ""} onchange="window._erpSRToggleAll(this.checked)"></th>
                 <th class="px-3 py-2.5">SNo</th>
                 <th class="px-3 py-2.5">Invoice No</th>
                 <th class="px-3 py-2.5">Ref No</th>
@@ -659,7 +659,7 @@
       f.startDate = ""; f.endDate = ""; f.vehicle = "ALL"; f.area = "ALL"; f.billType = "ALL"; f.search = ""; f.page = 1;
       renderSalesRegisterView(container, onNavigate);
     };
-    window._erpSRSearch = (v) => { f.search = v; f.page = 1; renderSalesRegisterView(container, onNavigate); };
+    window._erpSRSearch = (v, pos) => { f.search = v; f.page = 1; renderSalesRegisterView(container, onNavigate); if (window.restoreInputFocus) window.restoreInputFocus("erpSRSearchInp", pos); };
     window._erpSRPageSize = (v) => { f.pageSize = v; f.page = 1; renderSalesRegisterView(container, onNavigate); };
     window._erpSRPage = (p) => { f.page = p; renderSalesRegisterView(container, onNavigate); };
     window._erpSRToggle = (id) => { f.selected.has(id) ? f.selected.delete(id) : f.selected.add(id); };
@@ -1230,7 +1230,7 @@
           </div>
           <div class="flex items-center gap-1.5">
             <span>Search:</span>
-            <input type="text" value="${esc(f.search)}" oninput="window._erpVchSearch('${type}', this.value)" class="border border-slate-200 rounded-lg px-2.5 py-1 text-xs">
+            <input id="erpVchSearchInp${key}" type="text" value="${esc(f.search)}" oninput="window._erpVchSearch('${type}', this.value, this.selectionStart)" class="border border-slate-200 rounded-lg px-2.5 py-1 text-xs">
           </div>
         </div>
 
@@ -1283,7 +1283,12 @@
       target.billType = "ALL"; target.search = ""; target.page = 1;
       renderVouchersView(container, t);
     };
-    window._erpVchSearch = (t, v) => { (t === "PAYMENT" ? erpState.voucherPay : erpState.voucherRec).search = v; renderVouchersView(container, t); };
+    window._erpVchSearch = (t, v, pos) => {
+      const target = t === "PAYMENT" ? erpState.voucherPay : erpState.voucherRec;
+      target.search = v; target.page = 1;
+      renderVouchersView(container, t);
+      if (window.restoreInputFocus) window.restoreInputFocus("erpVchSearchInp" + (t === "PAYMENT" ? "Pay" : "Rec"), pos);
+    };
     window._erpVchPageSize = (t, v) => { (t === "PAYMENT" ? erpState.voucherPay : erpState.voucherRec).pageSize = v; renderVouchersView(container, t); };
     window._erpVchPagePay = (p) => { erpState.voucherPay.page = p; renderVouchersView(container, "PAYMENT"); };
     window._erpVchPageRec = (p) => { erpState.voucherRec.page = p; renderVouchersView(container, "RECEIPT"); };

@@ -4,26 +4,144 @@
  */
 
 (function() {
-  // Helper to format currency
+  // Helper to format currency with clean ASCII "Rs." (jsPDF built-in Helvetica lacks the ₹ glyph, which breaks alignment!)
   function fmtCurr(val) {
     const num = parseFloat(val) || 0;
-    return "₹" + num.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    return "Rs. " + num.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   }
+
+  // Bulletproof isolated-iframe HTML printer (NEVER prints blank regardless of SPA CSS/Tailwind/ServiceWorker)
+  window.printHTMLDocument = function(title, bodyHtml, pageCss = "") {
+    try {
+      const old = document.getElementById("__isolatedPrintFrame");
+      if (old && old.parentNode) old.parentNode.removeChild(old);
+
+      const iframe = document.createElement("iframe");
+      iframe.id = "__isolatedPrintFrame";
+      iframe.style.position = "fixed";
+      iframe.style.right = "0";
+      iframe.style.bottom = "0";
+      iframe.style.width = "0";
+      iframe.style.height = "0";
+      iframe.style.border = "0";
+      iframe.setAttribute("aria-hidden", "true");
+      document.body.appendChild(iframe);
+
+      const doc = iframe.contentDocument || iframe.contentWindow.document;
+      doc.open();
+      doc.write(`<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>${title || "Invoice Print"}</title>
+  <style>
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: #fff; color: #000; font-family: Arial, Helvetica, sans-serif; }
+    table { border-collapse: collapse; }
+    ${pageCss}
+  </style>
+</head>
+<body>${bodyHtml}</body>
+</html>`);
+      doc.close();
+
+      setTimeout(() => {
+        try {
+          iframe.contentWindow.focus();
+          iframe.contentWindow.print();
+        } catch (err) {
+          console.error("Iframe print failed, opening window:", err);
+          const win = window.open("", "_blank", "width=900,height=700");
+          if (win) {
+            win.document.write(doc.documentElement.outerHTML);
+            win.document.close();
+            setTimeout(() => { win.focus(); win.print(); }, 200);
+          }
+        }
+      }, 120);
+    } catch (e) {
+      console.error("Print error:", e);
+      window.print();
+    }
+  };
+
+  // Helper to compute invoice GST breakdown with PER-PRODUCT GST-inclusive prices!
+  window.computeInvoiceTaxView = function(order, gstOpts = null) {
+    const rawItems = order.items || [];
+    const useGst = gstOpts && gstOpts.withGst !== undefined ? Boolean(gstOpts.withGst) : Boolean(order.isGst);
+    const gstRate = useGst
+      ? (gstOpts && gstOpts.gstRate !== undefined && gstOpts.gstRate !== "" ? parseFloat(gstOpts.gstRate) : (parseFloat(order.gstRate) || 18))
+      : 0;
+    const gstNumber = useGst
+      ? ((gstOpts && gstOpts.gstNumber !== undefined && String(gstOpts.gstNumber).trim()) ? String(gstOpts.gstNumber).trim() : (order.gstNumber || "32AABCS1429B1Z5"))
+      : "";
+
+    let taxable = 0;
+    let gstAmount = 0;
+    let totalDisc = 0;
+
+    const lineItems = rawItems.map(it => {
+      const qty = parseFloat(it.quantity) || 0;
+      const freeQty = parseFloat(it.freeQty) || 0;
+      const origPrice = parseFloat(it.originalPrice || it.unitPrice) || 0;
+      const unitRate = parseFloat(it.unitPrice) || 0;
+      const disAmt = parseFloat(it.disAmt) || 0;
+      const overrideDisc = origPrice > unitRate ? (origPrice - unitRate) * qty : 0;
+      const lineDisc = disAmt + overrideDisc;
+
+      const lineTaxable = Math.round(Math.max(0, unitRate * qty - disAmt) * 100) / 100;
+      const itemGstRate = useGst ? gstRate : 0;
+      const lineGstAmt = useGst ? Math.round(lineTaxable * (itemGstRate / 100) * 100) / 100 : 0;
+      const lineTotalInclGst = Math.round((lineTaxable + lineGstAmt) * 100) / 100;
+
+      const netUnitExclGst = qty > 0 ? Math.round((lineTaxable / qty) * 100) / 100 : unitRate;
+      const gstPerUnit = qty > 0 ? Math.round((lineGstAmt / qty) * 100) / 100 : 0;
+      const unitInclGst = qty > 0 ? Math.round((lineTotalInclGst / qty) * 100) / 100 : Math.round((unitRate * (1 + itemGstRate / 100)) * 100) / 100;
+
+      taxable += lineTaxable;
+      gstAmount += lineGstAmt;
+      totalDisc += lineDisc;
+
+      return {
+        ...it,
+        quantity: qty,
+        freeQty,
+        unitRate,
+        netUnitExclGst,
+        disAmt: Math.round(disAmt * 100) / 100,
+        lineDisc: Math.round(lineDisc * 100) / 100,
+        gstRate: itemGstRate,
+        gstPerUnit,
+        unitInclGst,
+        lineTaxable,
+        lineGstAmt,
+        lineTotalInclGst
+      };
+    });
+
+    taxable = Math.round(taxable * 100) / 100;
+    gstAmount = Math.round(gstAmount * 100) / 100;
+    totalDisc = Math.round(Math.max(totalDisc, parseFloat(order.discountAmount) || 0) * 100) / 100;
+    const cgst = Math.round((gstAmount / 2) * 100) / 100;
+    const sgst = Math.round((gstAmount - cgst) * 100) / 100;
+    const grandTotal = Math.round((taxable + gstAmount) * 100) / 100;
+
+    return { useGst, gstRate, gstNumber, taxable, gstAmount, cgst, sgst, totalDisc, grandTotal, lineItems };
+  };
 
   // Check if jsPDF is available
   function hasJsPDF() {
     return window.jspdf && window.jspdf.jsPDF;
   }
 
-  // 1. Download Single A4 Invoice PDF
-  window.downloadInvoicePDF = function(order) {
+  // 1. Download Single A4 Invoice PDF (supports optional gstOpts: { withGst, gstRate, gstNumber })
+  window.downloadInvoicePDF = function(order, gstOpts = null) {
     if (!order) {
       window.showToast("No order selected for PDF download");
       return;
     }
 
     if (!hasJsPDF()) {
-      // Fallback to A4 print
       if (window.printA4Invoice) {
         window.printA4Invoice(order.id);
       } else {
@@ -33,6 +151,7 @@
     }
 
     try {
+      const tax = window.computeInvoiceTaxView(order, gstOpts);
       const { jsPDF } = window.jspdf;
       const doc = new jsPDF({
         orientation: 'p',
@@ -40,136 +159,170 @@
         format: 'a4'
       });
 
-      // Header Banner
-      doc.setFillColor(30, 64, 175); // Blue 800
+      // Header Banner (Full width 210mm)
+      doc.setFillColor(30, 64, 175);
       doc.rect(0, 0, 210, 28, 'F');
 
       doc.setTextColor(255, 255, 255);
-      doc.setFontSize(16);
+      doc.setFontSize(15);
       doc.setFont('helvetica', 'bold');
-      doc.text("SPANISH TRADING - TAX INVOICE", 14, 12);
+      doc.text("SPANISH TRADING", 14, 12);
 
-      doc.setFontSize(9);
+      doc.setFontSize(8.5);
       doc.setFont('helvetica', 'normal');
-      doc.text(`Branch: ${order.branch || 'Trivandrum'} • ${order.billType || 'TVM B2C'} (${(order.gstType || (order.isGst ? 'b2b' : 'b2c')).toUpperCase()})`, 14, 18);
-      doc.text(`Vehicle: ${order.vehicle || '-'} • Payment: ${order.paymentMode || 'Cash'}${order.refNo ? ' • Ref: ' + order.refNo : ''}`, 14, 23);
+      doc.text(`Branch: ${order.branch || 'Trivandrum'}  |  ${order.billType || 'TVM B2C'} (${tax.useGst ? 'B2B / GST' : 'B2C'})`, 14, 18);
+      doc.text(`Vehicle: ${order.vehicle || '-'}  |  Payment: ${order.paymentMode || 'Cash'}${order.refNo ? '  |  Ref: ' + order.refNo : ''}`, 14, 23);
 
       doc.setFontSize(14);
       doc.setFont('helvetica', 'bold');
-      doc.text("TAX INVOICE", 196, 15, { align: 'right' });
-      doc.setFontSize(9);
-      doc.text(order.isGst ? "GST REGISTERED BILL" : "COMMERCIAL SUPPLY BILL", 196, 21, { align: 'right' });
+      doc.text(tax.useGst ? "TAX INVOICE" : "COMMERCIAL INVOICE", 196, 14, { align: 'right' });
+      doc.setFontSize(8.5);
+      doc.setFont('helvetica', 'normal');
+      doc.text(tax.useGst ? `GSTIN: ${tax.gstNumber}` : "NON-GST SUPPLY BILL", 196, 21, { align: 'right' });
 
-      // Invoice Details & Store Details
+      // Store & Invoice Meta
       doc.setTextColor(30, 41, 59);
-      doc.setFontSize(10);
+      doc.setFontSize(9.5);
       doc.setFont('helvetica', 'bold');
-      doc.text("Billed To (Retailer / Outlet):", 14, 38);
+      doc.text("Billed To (Retailer / Outlet):", 14, 37);
 
       doc.setFont('helvetica', 'normal');
-      doc.setFontSize(9);
-      doc.text(`Store: ${order.shopName || 'Retail Outlet'}`, 14, 44);
-      doc.text(`Address: ${order.shopAddress || 'Local Market'}`, 14, 49);
-      doc.text(`Phone: ${order.shopPhone || 'N/A'}`, 14, 54);
-      doc.text(`Route: ${order.routeName || 'Assigned Route'}`, 14, 59);
+      doc.setFontSize(8.5);
+      doc.text(`Store: ${order.shopName || 'Retail Outlet'}`, 14, 43);
+      doc.text(`Address: ${order.shopAddress || 'Local Market'}`, 14, 48);
+      doc.text(`Phone: ${order.shopPhone || 'N/A'}`, 14, 53);
+      doc.text(`Route: ${order.routeName || 'Assigned Route'}`, 14, 58);
 
-      // Right Box: Invoice Meta
       doc.setFont('helvetica', 'bold');
-      doc.text("Invoice Meta:", 130, 38);
+      doc.setFontSize(9.5);
+      doc.text("Invoice Details:", 128, 37);
       doc.setFont('helvetica', 'normal');
-      doc.text(`Invoice No: ${order.invoiceNumber || order.id}`, 130, 44);
-      doc.text(`Date & Time: ${new Date(order.createdAt).toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' })}`, 130, 49);
-      doc.text(`Sales Rep: ${order.agentName || 'Field Agent'}`, 130, 54);
-      doc.text(`Status: ${order.status || 'CONFIRMED'}`, 130, 59);
-      if (order.isGst && order.gstNumber) {
-        doc.text(`GSTIN: ${order.gstNumber}`, 130, 64);
+      doc.setFontSize(8.5);
+      doc.text(`Invoice No: ${order.invoiceNumber || order.id}`, 128, 43);
+      doc.text(`Date: ${new Date(order.createdAt).toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' })}`, 128, 48);
+      doc.text(`Sales Rep: ${order.agentName || 'Field Agent'}`, 128, 53);
+      doc.text(`Status: ${order.status || 'CONFIRMED'}`, 128, 58);
+      if (tax.useGst) {
+        doc.setFont('helvetica', 'bold');
+        doc.text(`GSTIN: ${tax.gstNumber}`, 128, 63);
+        doc.setFont('helvetica', 'normal');
       }
 
-      // Items Table
-      const tableRows = (order.items || []).map((it, idx) => {
-        const origPrice = it.originalPrice || it.unitPrice || 0;
-        const unitPrice = it.unitPrice || 0;
-        const discount = (parseFloat(it.disAmt) || 0) + (origPrice > unitPrice ? (origPrice - unitPrice) * it.quantity : 0);
-        const freeLabel = it.freeQty > 0 ? ` (+${it.freeQty} Free)` : "";
+      // Items Table (Total width = 182mm => aligns 14mm..196mm exactly!)
+      const tableHead = tax.useGst
+        ? [['#', 'Item Description', 'Qty', 'Rate', 'Rate+GST', 'GST Amt', 'Total (Incl.)']]
+        : [['#', 'Item Description', 'Qty', 'Unit Rate', 'Discount', 'Amount']];
+
+      const tableRows = tax.lineItems.map((it, idx) => {
+        const freeLabel = it.freeQty > 0 ? ` (+${it.freeQty}F)` : "";
+        const name = (it.productName || 'Item') + freeLabel + (it.isShortage ? " [SHORTAGE]" : "");
+        if (tax.useGst) {
+          return [
+            idx + 1,
+            name,
+            `${it.quantity} ${it.unit || ''}`.trim(),
+            fmtCurr(it.unitRate),
+            fmtCurr(it.unitInclGst),
+            fmtCurr(it.lineGstAmt),
+            fmtCurr(it.lineTotalInclGst)
+          ];
+        }
         return [
           idx + 1,
-          it.productName + freeLabel + (it.isShortage ? " [SHORTAGE PRE-ORDER]" : ""),
+          name,
           `${it.quantity} ${it.unit || ''}`.trim(),
-          fmtCurr(unitPrice),
-          discount > 0 ? fmtCurr(discount) : "-",
-          fmtCurr(it.subtotal || (unitPrice * it.quantity))
+          fmtCurr(it.unitRate),
+          it.lineDisc > 0 ? fmtCurr(it.lineDisc) : "-",
+          fmtCurr(it.lineTaxable)
         ];
       });
 
+      const colStyles = tax.useGst
+        ? {
+            0: { cellWidth: 8, halign: 'center' },
+            1: { cellWidth: 60, halign: 'left' },
+            2: { cellWidth: 18, halign: 'center' },
+            3: { cellWidth: 22, halign: 'right' },
+            4: { cellWidth: 24, halign: 'right' },
+            5: { cellWidth: 22, halign: 'right' },
+            6: { cellWidth: 28, halign: 'right' }
+          }
+        : {
+            0: { cellWidth: 10, halign: 'center' },
+            1: { cellWidth: 78, halign: 'left' },
+            2: { cellWidth: 20, halign: 'center' },
+            3: { cellWidth: 24, halign: 'right' },
+            4: { cellWidth: 24, halign: 'right' },
+            5: { cellWidth: 26, halign: 'right' }
+          };
+
       doc.autoTable({
-        startY: 70,
-        head: [['#', 'Item Description (Food & Cleaning)', 'Qty', 'Unit Rate', 'Discount', 'Amount']],
+        startY: 69,
+        margin: { left: 14, right: 14 },
+        head: tableHead,
         body: tableRows,
-        theme: 'striped',
+        theme: 'grid',
         headStyles: {
           fillColor: [30, 64, 175],
           textColor: 255,
           fontStyle: 'bold',
-          fontSize: 9
+          fontSize: tax.useGst ? 7.8 : 8.5,
+          halign: 'left'
         },
         styles: {
-          fontSize: 8.5,
-          cellPadding: 3
+          font: 'helvetica',
+          fontSize: tax.useGst ? 7.6 : 8.2,
+          cellPadding: 2.5,
+          textColor: [30, 41, 59]
+        },
+        columnStyles: colStyles
+      });
+
+      const finalY = doc.lastAutoTable.finalY + 6;
+
+      // Properly Aligned Summary Table (116mm..196mm, exact right edge match with items table!)
+      const summaryRows = [
+        ['Taxable Subtotal', fmtCurr(tax.taxable)]
+      ];
+      if (tax.totalDisc > 0) {
+        summaryRows.push(['Total Discount', '-' + fmtCurr(tax.totalDisc)]);
+      }
+      if (tax.useGst) {
+        summaryRows.push([`CGST (${(tax.gstRate / 2).toFixed(1)}%)`, fmtCurr(tax.cgst)]);
+        summaryRows.push([`SGST (${(tax.gstRate / 2).toFixed(1)}%)`, fmtCurr(tax.sgst)]);
+        summaryRows.push([`Total GST (${tax.gstRate}%)`, fmtCurr(tax.gstAmount)]);
+      }
+      summaryRows.push(['Grand Total', fmtCurr(tax.grandTotal)]);
+
+      doc.autoTable({
+        startY: finalY,
+        margin: { left: 114, right: 14 },
+        tableWidth: 82,
+        body: summaryRows,
+        theme: 'plain',
+        styles: {
+          font: 'helvetica',
+          fontSize: 8.8,
+          cellPadding: { top: 2.2, bottom: 2.2, left: 3, right: 3 },
+          textColor: [51, 65, 85]
         },
         columnStyles: {
-          0: { cellWidth: 10, halign: 'center' },
-          1: { cellWidth: 85 },
-          2: { cellWidth: 20, halign: 'center' },
-          3: { cellWidth: 25, halign: 'right' },
-          4: { cellWidth: 25, halign: 'right' },
-          5: { cellWidth: 25, halign: 'right' }
+          0: { cellWidth: 46, halign: 'left', fontStyle: 'normal' },
+          1: { cellWidth: 36, halign: 'right', fontStyle: 'bold' }
+        },
+        didParseCell: function(data) {
+          if (data.row.index === summaryRows.length - 1) {
+            data.cell.styles.fillColor = [239, 246, 255];
+            data.cell.styles.textColor = [30, 58, 138];
+            data.cell.styles.fontStyle = 'bold';
+            data.cell.styles.fontSize = 10.5;
+            data.cell.styles.lineWidth = 0.3;
+            data.cell.styles.lineColor = [147, 197, 253];
+          }
         }
       });
 
-      const finalY = doc.lastAutoTable.finalY + 8;
-
-      // Summary Box
-      const subtotal = order.subtotalAmount || (order.totalAmount - (order.gstAmount || 0));
-      const gstAmt = order.gstAmount || 0;
-      const total = order.totalAmount || 0;
-      const totalDisc = order.discountAmount || 0;
-
-      doc.setFillColor(248, 250, 252);
-      doc.roundedRect(120, finalY, 76, order.isGst ? 36 : 26, 2, 2, 'F');
-      doc.setDrawColor(226, 232, 240);
-      doc.roundedRect(120, finalY, 76, order.isGst ? 36 : 26, 2, 2, 'D');
-
-      doc.setFontSize(8.5);
-      doc.setTextColor(71, 85, 105);
-      doc.text("Taxable Subtotal:", 124, finalY + 6);
-      doc.text(fmtCurr(subtotal), 192, finalY + 6, { align: 'right' });
-
-      if (totalDisc > 0) {
-        doc.setTextColor(220, 38, 38);
-        doc.text("Total Discount Given:", 124, finalY + 12);
-        doc.text("-" + fmtCurr(totalDisc), 192, finalY + 12, { align: 'right' });
-      }
-
-      if (order.isGst) {
-        doc.setTextColor(71, 85, 105);
-        doc.text(`GST Tax (${order.gstRate || 18}%):`, 124, finalY + 18);
-        doc.text("+" + fmtCurr(gstAmt), 192, finalY + 18, { align: 'right' });
-
-        doc.setFont('helvetica', 'bold');
-        doc.setFontSize(10.5);
-        doc.setTextColor(15, 23, 42);
-        doc.text("Grand Total:", 124, finalY + 28);
-        doc.text(fmtCurr(total), 192, finalY + 28, { align: 'right' });
-      } else {
-        doc.setFont('helvetica', 'bold');
-        doc.setFontSize(10.5);
-        doc.setTextColor(15, 23, 42);
-        doc.text("Grand Total:", 124, finalY + 19);
-        doc.text(fmtCurr(total), 192, finalY + 19, { align: 'right' });
-      }
-
-      // Terms & Signature
-      const footerY = finalY + (order.isGst ? 45 : 35);
+      const footerY = Math.max(doc.lastAutoTable.finalY + 12, finalY + 34);
       doc.setFontSize(8);
       doc.setFont('helvetica', 'normal');
       doc.setTextColor(100, 116, 139);
@@ -177,14 +330,15 @@
       doc.text("Thank you for your business!", 14, footerY + 5);
 
       doc.setFont('helvetica', 'bold');
-      doc.text("Authorized Signatory / Warehouse Dispatcher", 140, footerY + 15);
-      doc.line(140, footerY + 12, 196, footerY + 12);
+      doc.setTextColor(30, 41, 59);
+      doc.line(134, footerY + 10, 196, footerY + 10);
+      doc.text("Authorized Signatory", 165, footerY + 15, { align: 'center' });
 
-      doc.save(`Invoice_${order.invoiceNumber || order.id}.pdf`);
-      window.showToast("Invoice PDF downloaded successfully!");
+      const suffix = tax.useGst ? "_GST" : "";
+      doc.save(`Invoice_${(order.invoiceNumber || order.id).replace(/\//g, '-')}${suffix}.pdf`);
+      window.showToast(tax.useGst ? "GST Tax Invoice PDF downloaded!" : "Invoice PDF downloaded!");
     } catch (err) {
       console.error("PDF generation failed:", err);
-      // Fallback
       if (window.printA4Invoice) {
         window.printA4Invoice(order.id);
       } else {

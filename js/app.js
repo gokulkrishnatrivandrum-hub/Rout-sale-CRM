@@ -4,6 +4,10 @@
  */
 
 class Router {
+  constructor() {
+    this._isPopping = false;
+  }
+
   navigate() {
     const user = window.appState.currentUser;
     if (!user) {
@@ -12,10 +16,13 @@ class Router {
     }
 
     if (user.role === "SUPER_ADMIN") {
+      window.pushNavState("admin", window.adminCurrentTab || "dashboard", true);
       window.renderAdminView();
     } else if (user.role === "FIELD_AGENT") {
+      window.pushNavState("field", window.fieldActiveTab || "route", true);
       window.renderFieldView();
     } else if (user.role === "BILLING_STAFF") {
+      window.pushNavState("billing", window.billingActiveTab || "sales_bill", true);
       window.renderBillingView();
     } else {
       window.renderAuthView();
@@ -24,6 +31,83 @@ class Router {
 }
 
 window.router = new Router();
+
+// In-app Browser History Navigation (Prevents closing app or forcing re-login on Back)
+window.pushNavState = function(role, tab, replace = false) {
+  if (window._navIsPopping) return;
+  const hash = `#${role}/${tab}`;
+  const current = window.history.state;
+  const payload = { app: "spanish_crm", role, tab };
+  try {
+    if (replace) {
+      if (!current || current.app !== "spanish_crm") {
+        // Seed a root guard entry so Back from first tab stays inside app
+        window.history.replaceState({ app: "spanish_crm_root", role, tab }, "", hash);
+        window.history.pushState(payload, "", hash);
+      }
+    } else if (!current || current.role !== role || current.tab !== tab) {
+      window.history.pushState(payload, "", hash);
+    }
+  } catch (e) {
+    // Ignore history restrictions in sandboxed file:// contexts
+  }
+};
+
+window.addEventListener("popstate", (e) => {
+  const user = window.appState ? window.appState.currentUser : null;
+  if (!user) return;
+  const st = e.state;
+  window._navIsPopping = true;
+  try {
+    if (st && st.app === "spanish_crm" && st.tab) {
+      if (user.role === "SUPER_ADMIN" && window.switchAdminTab) {
+        window.switchAdminTab(st.tab, { fromHistory: true });
+      } else if (user.role === "BILLING_STAFF" && window.switchBillingTab) {
+        window.switchBillingTab(st.tab, { fromHistory: true });
+      } else if (user.role === "FIELD_AGENT" && window.switchFieldTab) {
+        window.switchFieldTab(st.tab, { fromHistory: true });
+      }
+    } else {
+      // Re-push current screen so Back never exits the app or logs out
+      const curRole = user.role === "SUPER_ADMIN" ? "admin" : user.role === "BILLING_STAFF" ? "billing" : "field";
+      const curTab = user.role === "SUPER_ADMIN" ? (window.adminCurrentTab || "dashboard")
+        : user.role === "BILLING_STAFF" ? (window.billingActiveTab || "sales_bill")
+        : (window.fieldActiveTab || "route");
+      try {
+        window.history.pushState({ app: "spanish_crm", role: curRole, tab: curTab }, "", `#${curRole}/${curTab}`);
+      } catch (err) {}
+      if (window.showToast) window.showToast("Use Sign Out button to exit.");
+    }
+  } finally {
+    window._navIsPopping = false;
+  }
+});
+
+// Logout Confirmation Popup
+window.confirmLogout = function() {
+  window.openModal("confirmLogoutModal");
+};
+
+window.executeLogout = function() {
+  window.closeModal("confirmLogoutModal");
+  window.adminCurrentTab = null;
+  window.billingActiveTab = null;
+  window.fieldActiveTab = null;
+  try {
+    window.history.replaceState(null, "", "#login");
+  } catch (e) {}
+  window.appState.logout();
+  window.router.navigate();
+};
+
+// Shared helper: restore focus & caret position after live-search re-renders
+window.restoreInputFocus = function(inputId, valueLen) {
+  const el = document.getElementById(inputId);
+  if (!el) return;
+  el.focus();
+  const pos = valueLen !== undefined ? valueLen : (el.value || "").length;
+  try { el.setSelectionRange(pos, pos); } catch (e) {}
+};
 
 // Toast Notifications
 window.showToast = function(msg, duration = 3000) {

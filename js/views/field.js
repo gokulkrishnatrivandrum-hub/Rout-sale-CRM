@@ -21,9 +21,13 @@ window.renderFieldView = function() {
   let editingOrderId = window.editingOrderId || null;
 
   const today = new Date().toISOString().split("T")[0];
+  const isOrderToday = (o) => {
+    const dStr = o.invoiceDate || (o.createdAt ? o.createdAt.split("T")[0] : "");
+    return dStr === today;
+  };
   const myTodayOrders = state.orders.filter(o => {
-    return o.agentId === (user ? user.id : '') && 
-           o.createdAt.startsWith(today) && 
+    return o.agentId === (user ? user.id : '') &&
+           isOrderToday(o) &&
            o.status !== "CANCELLED";
   });
   const totalTodaySales = myTodayOrders.reduce((sum, o) => sum + (o.totalAmount || 0), 0);
@@ -76,7 +80,7 @@ window.renderFieldView = function() {
           <div>
             <div class="px-3 mb-2 text-[10px] font-black tracking-wider text-slate-400 uppercase">Field Workflow</div>
             <nav class="space-y-1">
-              <button onclick="window.switchFieldTab('route')" 
+              <button data-field-tab="route" onclick="window.switchFieldTab('route')" 
                 class="w-full px-3.5 py-2.5 rounded-xl text-xs font-bold flex items-center justify-between transition-all ${activeTab === 'route' ? 'bg-blue-600 text-white shadow-md shadow-blue-500/25' : 'text-slate-400 hover:text-white hover:bg-slate-800/60'}">
                 <div class="flex items-center gap-2.5">
                   <i data-lucide="store" class="w-4 h-4"></i>
@@ -84,31 +88,29 @@ window.renderFieldView = function() {
                 </div>
               </button>
 
-              <button onclick="window.switchFieldTab('order')" 
+              <button data-field-tab="order" onclick="window.switchFieldTab('order')" 
                 class="w-full px-3.5 py-2.5 rounded-xl text-xs font-bold flex items-center justify-between transition-all ${activeTab === 'order' ? 'bg-blue-600 text-white shadow-md shadow-blue-500/25' : 'text-slate-400 hover:text-white hover:bg-slate-800/60'}">
                 <div class="flex items-center gap-2.5">
                   <i data-lucide="shopping-cart" class="w-4 h-4"></i>
                   <span>Order Taking</span>
                 </div>
-                ${cart.length > 0 ? `
-                  <span class="px-2 py-0.5 rounded-md text-[10px] font-black bg-blue-500 text-white">
-                    ${cart.length}
-                  </span>
-                ` : ''}
+                <span id="fieldCartBadge" class="px-2 py-0.5 rounded-md text-[10px] font-black bg-blue-500 text-white ${cart.length > 0 ? '' : 'hidden'}">
+                  ${cart.length}
+                </span>
               </button>
 
-              <button onclick="window.switchFieldTab('orders')" 
+              <button data-field-tab="orders" onclick="window.switchFieldTab('orders')" 
                 class="w-full px-3.5 py-2.5 rounded-xl text-xs font-bold flex items-center justify-between transition-all ${activeTab === 'orders' ? 'bg-blue-600 text-white shadow-md shadow-blue-500/25' : 'text-slate-400 hover:text-white hover:bg-slate-800/60'}">
                 <div class="flex items-center gap-2.5">
                   <i data-lucide="file-text" class="w-4 h-4"></i>
                   <span>Today's Orders</span>
                 </div>
-                <span class="px-2 py-0.5 rounded-md text-[10px] font-black bg-slate-800 text-slate-400">
+                <span id="fieldTodayOrdersBadge" class="px-2 py-0.5 rounded-md text-[10px] font-black ${activeTab === 'orders' ? 'bg-white/20 text-white' : 'bg-slate-800 text-slate-400'}">
                   ${myTodayOrders.length}
                 </span>
               </button>
 
-              <button onclick="window.switchFieldTab('summary')" 
+              <button data-field-tab="summary" onclick="window.switchFieldTab('summary')" 
                 class="w-full px-3.5 py-2.5 rounded-xl text-xs font-bold flex items-center justify-between transition-all ${activeTab === 'summary' ? 'bg-blue-600 text-white shadow-md shadow-blue-500/25' : 'text-slate-400 hover:text-white hover:bg-slate-800/60'}">
                 <div class="flex items-center gap-2.5">
                   <i data-lucide="calendar-check" class="w-4 h-4"></i>
@@ -127,7 +129,7 @@ window.renderFieldView = function() {
             <span>Add Store (Live GPS)</span>
           </button>
 
-          <button onclick="window.appState.logout(); window.router.navigate();" 
+          <button onclick="window.confirmLogout()" 
             class="w-full px-3.5 py-2 rounded-xl text-xs font-bold text-red-400 hover:text-red-300 hover:bg-red-500/10 flex items-center gap-2.5 transition-all">
             <i data-lucide="log-out" class="w-4 h-4"></i>
             <span>Sign Out</span>
@@ -184,23 +186,23 @@ window.renderFieldView = function() {
 
       <!-- ================= MOBILE BOTTOM NAVIGATION ================= -->
       <nav class="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-slate-900/95 backdrop-blur-md border-t border-slate-800 px-3 py-2 flex justify-around items-center text-slate-400 shadow-2xl">
-        <button onclick="window.switchFieldTab('route')" class="flex flex-col items-center gap-1 py-1 px-2.5 rounded-xl transition-all ${activeTab === 'route' ? 'text-blue-400 font-bold' : 'hover:text-slate-200'}">
+        <button data-field-mobile-tab="route" onclick="window.switchFieldTab('route')" class="flex flex-col items-center gap-1 py-1 px-2.5 rounded-xl transition-all ${activeTab === 'route' ? 'text-blue-400 font-bold' : 'hover:text-slate-200'}">
           <i data-lucide="store" class="w-4 h-4"></i>
           <span class="text-[10px]">Routes</span>
         </button>
 
-        <button onclick="window.switchFieldTab('order')" class="relative flex flex-col items-center gap-1 py-1 px-2.5 rounded-xl transition-all ${activeTab === 'order' ? 'text-blue-400 font-bold' : 'hover:text-slate-200'}">
+        <button data-field-mobile-tab="order" onclick="window.switchFieldTab('order')" class="relative flex flex-col items-center gap-1 py-1 px-2.5 rounded-xl transition-all ${activeTab === 'order' ? 'text-blue-400 font-bold' : 'hover:text-slate-200'}">
           <i data-lucide="shopping-cart" class="w-4 h-4"></i>
           <span class="text-[10px]">Order Taking</span>
           ${cart.length > 0 ? `<span class="absolute top-0 right-1 w-2 h-2 rounded-full bg-blue-500 animate-ping"></span>` : ''}
         </button>
 
-        <button onclick="window.switchFieldTab('orders')" class="flex flex-col items-center gap-1 py-1 px-2.5 rounded-xl transition-all ${activeTab === 'orders' ? 'text-blue-400 font-bold' : 'hover:text-slate-200'}">
+        <button data-field-mobile-tab="orders" onclick="window.switchFieldTab('orders')" class="flex flex-col items-center gap-1 py-1 px-2.5 rounded-xl transition-all ${activeTab === 'orders' ? 'text-blue-400 font-bold' : 'hover:text-slate-200'}">
           <i data-lucide="file-text" class="w-4 h-4"></i>
           <span class="text-[10px]">Today's Orders</span>
         </button>
 
-        <button onclick="window.switchFieldTab('summary')" class="flex flex-col items-center gap-1 py-1 px-2.5 rounded-xl transition-all ${activeTab === 'summary' ? 'text-blue-400 font-bold' : 'hover:text-slate-200'}">
+        <button data-field-mobile-tab="summary" onclick="window.switchFieldTab('summary')" class="flex flex-col items-center gap-1 py-1 px-2.5 rounded-xl transition-all ${activeTab === 'summary' ? 'text-blue-400 font-bold' : 'hover:text-slate-200'}">
           <i data-lucide="calendar-check" class="w-4 h-4"></i>
           <span class="text-[10px]">Summary</span>
         </button>
@@ -223,11 +225,37 @@ window.renderFieldView = function() {
     }
   };
 
-  window.switchFieldTab = function(tab) {
+  function syncFieldNavHighlight(tab) {
+    document.querySelectorAll("[data-field-tab]").forEach(btn => {
+      const isAct = btn.getAttribute("data-field-tab") === tab;
+      btn.className = `w-full px-3.5 py-2.5 rounded-xl text-xs font-bold flex items-center justify-between transition-all ${isAct ? 'bg-blue-600 text-white shadow-md shadow-blue-500/25' : 'text-slate-400 hover:text-white hover:bg-slate-800/60'}`;
+    });
+    const todayBadge = document.getElementById("fieldTodayOrdersBadge");
+    if (todayBadge) {
+      todayBadge.className = `px-2 py-0.5 rounded-md text-[10px] font-black ${tab === 'orders' ? 'bg-white/20 text-white' : 'bg-slate-800 text-slate-400'}`;
+      todayBadge.textContent = state.orders.filter(o => o.agentId === (user ? user.id : '') && isOrderToday(o) && o.status !== "CANCELLED").length;
+    }
+    const cartBadge = document.getElementById("fieldCartBadge");
+    if (cartBadge) {
+      cartBadge.textContent = cart.length;
+      cartBadge.classList.toggle("hidden", cart.length === 0);
+    }
+    document.querySelectorAll("[data-field-mobile-tab]").forEach(btn => {
+      const isAct = btn.getAttribute("data-field-mobile-tab") === tab;
+      btn.className = `relative flex flex-col items-center gap-1 py-1 px-2.5 rounded-xl transition-all ${isAct ? 'text-blue-400 font-bold' : 'hover:text-slate-200'}`;
+    });
+  }
+
+  window.switchFieldTab = function(tab, opts = {}) {
     window.fieldActiveTab = tab;
     activeTab = tab;
+    if (!opts.fromHistory && window.pushNavState) {
+      window.pushNavState("field", tab);
+    }
     window.toggleFieldSidebar(false);
+    syncFieldNavHighlight(tab);
     renderFieldScreen();
+    window.scrollTo({ top: 0, behavior: "auto" });
   };
 
   function renderFieldScreen() {
@@ -254,6 +282,23 @@ window.renderFieldView = function() {
     const shopsInRoute = state.shops.filter(s => s.routeId === selectedRouteId);
     const selectedRoute = state.routes.find(r => r.id === selectedRouteId);
 
+    // Check ALL non-cancelled orders for TODAY across ALL agents (so every agent sees covered shops!)
+    const todayOrdersAllAgents = state.orders.filter(o => o.status !== "CANCELLED" && isOrderToday(o));
+    const shopTodayMap = {};
+    todayOrdersAllAgents.forEach(o => {
+      if (!shopTodayMap[o.shopId]) shopTodayMap[o.shopId] = [];
+      shopTodayMap[o.shopId].push(o);
+    });
+
+    const billedTodayShops = shopsInRoute.filter(s => (shopTodayMap[s.id] || []).some(o => o.status === "BILLED"));
+    const orderedPendingShops = shopsInRoute.filter(s => {
+      const list = shopTodayMap[s.id] || [];
+      return list.length > 0 && !list.some(o => o.status === "BILLED");
+    });
+    const coveredCount = billedTodayShops.length + orderedPendingShops.length;
+    const remainingCount = Math.max(0, shopsInRoute.length - coveredCount);
+    const coveragePct = shopsInRoute.length > 0 ? Math.round((coveredCount / shopsInRoute.length) * 100) : 0;
+
     container.innerHTML = `
       <div class="space-y-4">
         
@@ -261,7 +306,7 @@ window.renderFieldView = function() {
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
           <div>
             <h2 class="text-xl sm:text-2xl font-black text-slate-900 tracking-tight">Territory Route Outlets</h2>
-            <p class="text-xs text-slate-500 mt-0.5">Select a store from your assigned sales route to book an order</p>
+            <p class="text-xs text-slate-500 mt-0.5">Select a store to book an order • Stores ordered/billed today by any agent are highlighted</p>
           </div>
 
           <div class="flex items-center gap-2 bg-white p-1.5 sm:p-2 rounded-2xl border border-slate-200/80 shadow-xs">
@@ -278,45 +323,91 @@ window.renderFieldView = function() {
           </div>
         </div>
 
-        <!-- Route Info Summary Banner -->
-        ${selectedRoute ? `
-          <div class="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-xs flex justify-between items-center">
+        <!-- Route Coverage Dashboard (Today - Across All Agents) -->
+        <div class="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-xs space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <div class="text-[10px] font-bold text-blue-600 uppercase tracking-wider">Territory Coverage</div>
-              <h3 class="text-sm sm:text-base font-bold text-slate-900 mt-0.5">${selectedRoute.name}</h3>
-              <p class="text-xs text-slate-500">${selectedRoute.area || 'All commercial centers'}</p>
+              <div class="text-[10px] font-bold text-blue-600 uppercase tracking-wider">Today's Route Coverage Dashboard (${today})</div>
+              <h3 class="text-sm sm:text-base font-black text-slate-900 mt-0.5">${selectedRoute ? selectedRoute.name : 'Route'}</h3>
+              <p class="text-xs text-slate-500">${selectedRoute ? (selectedRoute.area || 'All commercial centers') : ''}</p>
             </div>
-            <span class="px-3 py-1 rounded-xl bg-blue-50 text-blue-700 font-bold text-xs border border-blue-200/60">
-              ${shopsInRoute.length} Outlets
+            <span class="px-3 py-1 rounded-xl bg-blue-50 text-blue-700 font-black text-xs border border-blue-200/60 font-mono">
+              ${coveragePct}% Covered (${coveredCount}/${shopsInRoute.length})
             </span>
           </div>
-        ` : ''}
 
-        <!-- Stores Grid in Compact Responsive Cards -->
+          <div class="w-full h-2.5 rounded-full bg-slate-100 overflow-hidden flex">
+            <div class="bg-emerald-500 h-full transition-all" style="width:${shopsInRoute.length ? (billedTodayShops.length / shopsInRoute.length * 100) : 0}%"></div>
+            <div class="bg-amber-400 h-full transition-all" style="width:${shopsInRoute.length ? (orderedPendingShops.length / shopsInRoute.length * 100) : 0}%"></div>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-xs">
+            <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200">
+              <div class="text-[10px] font-bold text-slate-500 uppercase">Total Stores</div>
+              <div class="text-lg font-black text-slate-900 font-mono">${shopsInRoute.length}</div>
+            </div>
+            <div class="p-2.5 rounded-xl bg-emerald-50 border border-emerald-200">
+              <div class="text-[10px] font-bold text-emerald-700 uppercase">Billed Today</div>
+              <div class="text-lg font-black text-emerald-700 font-mono">${billedTodayShops.length}</div>
+            </div>
+            <div class="p-2.5 rounded-xl bg-amber-50 border border-amber-200">
+              <div class="text-[10px] font-bold text-amber-700 uppercase">Ordered (Pending)</div>
+              <div class="text-lg font-black text-amber-700 font-mono">${orderedPendingShops.length}</div>
+            </div>
+            <div class="p-2.5 rounded-xl bg-rose-50 border border-rose-200">
+              <div class="text-[10px] font-bold text-rose-700 uppercase">Remaining</div>
+              <div class="text-lg font-black text-rose-700 font-mono">${remainingCount}</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Stores Grid in Compact Responsive Cards (Color Highlighted for Covered Today!) -->
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
           ${shopsInRoute.length > 0 ? shopsInRoute.map(shop => {
             const isSelected = activeShop && activeShop.id === shop.id;
+            const todayOrders = shopTodayMap[shop.id] || [];
+            const isBilledToday = todayOrders.some(o => o.status === "BILLED");
+            const isOrderedToday = todayOrders.length > 0;
+            const latestToday = todayOrders[0] || null;
+            const todayAmt = todayOrders.reduce((s, o) => s + (parseFloat(o.totalAmount) || 0), 0);
+
+            const cardClass = isBilledToday
+              ? "bg-emerald-50/80 border-emerald-500 ring-1 ring-emerald-400/40"
+              : isOrderedToday
+                ? "bg-amber-50/80 border-amber-400 ring-1 ring-amber-300/40"
+                : (isSelected ? "bg-white border-blue-600 ring-2 ring-blue-500/20" : "bg-white border-slate-200/80");
+
             return `
               <div onclick="window.selectShopForOrder('${shop.id}')"
-                class="bg-white p-4 rounded-2xl border ${isSelected ? 'border-blue-600 ring-2 ring-blue-500/20 shadow-md' : 'border-slate-200/80'} shadow-xs hover:border-blue-400 cursor-pointer transition-all flex flex-col justify-between">
+                class="p-4 rounded-2xl border ${cardClass} shadow-xs hover:shadow-md cursor-pointer transition-all flex flex-col justify-between">
                 <div>
-                  <div class="flex justify-between items-start mb-1.5">
-                    <div class="font-bold text-slate-900 text-sm sm:text-base flex items-center gap-2">
-                      <div class="w-7 h-7 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center shrink-0">
-                        <i data-lucide="store" class="w-3.5 h-3.5"></i>
+                  <div class="flex justify-between items-start gap-2 mb-1.5">
+                    <div class="font-bold text-slate-900 text-sm sm:text-base flex items-center gap-2 min-w-0">
+                      <div class="w-7 h-7 rounded-lg ${isBilledToday ? 'bg-emerald-600 text-white' : isOrderedToday ? 'bg-amber-500 text-white' : 'bg-blue-50 text-blue-600'} flex items-center justify-center shrink-0">
+                        <i data-lucide="${isBilledToday ? 'check-circle-2' : isOrderedToday ? 'clock' : 'store'}" class="w-3.5 h-3.5"></i>
                       </div>
-                      <span class="leading-tight">${shop.name}</span>
+                      <span class="leading-tight truncate">${shop.name}</span>
                     </div>
+                    ${isBilledToday ? `<span class="px-2 py-0.5 rounded-full bg-emerald-600 text-white text-[9px] font-black uppercase shrink-0">Billed</span>`
+                      : isOrderedToday ? `<span class="px-2 py-0.5 rounded-full bg-amber-500 text-white text-[9px] font-black uppercase shrink-0">Ordered</span>`
+                      : `<span class="px-2 py-0.5 rounded-full bg-slate-100 text-slate-500 text-[9px] font-bold uppercase shrink-0">Pending</span>`}
                   </div>
 
-                  <div class="text-xs text-slate-500 mt-1 space-y-0.5">
+                  ${isOrderedToday ? `
+                    <div class="text-[11px] font-bold ${isBilledToday ? 'text-emerald-800 bg-emerald-100/70' : 'text-amber-800 bg-amber-100/70'} px-2.5 py-1 rounded-lg mb-2 flex items-center justify-between gap-2">
+                      <span class="truncate">By: ${latestToday.agentName || 'Agent'}</span>
+                      <span class="font-mono shrink-0">₹${todayAmt.toLocaleString('en-IN', { maximumFractionDigits: 0 })}</span>
+                    </div>
+                  ` : ''}
+
+                  <div class="text-xs text-slate-600 mt-1 space-y-0.5">
                     <div>Mgr: <b>${shop.ownerName || 'N/A'}</b> • Ph: ${shop.phone || 'N/A'}</div>
-                    <div class="text-slate-400 flex items-center gap-1">
+                    <div class="text-slate-500 flex items-center gap-1">
                       <i data-lucide="map-pin" class="w-3 h-3 text-red-500 shrink-0"></i>
                       <span class="truncate">${shop.address || 'Local Market'}</span>
                     </div>
                     ${shop.latitude ? `
-                      <div class="text-[10px] text-emerald-600 font-mono flex items-center gap-1 pt-0.5 font-bold">
+                      <div class="text-[10px] text-emerald-700 font-mono flex items-center gap-1 pt-0.5 font-bold">
                         <i data-lucide="crosshair" class="w-3 h-3"></i>
                         <span>GPS: ${shop.latitude.toFixed(4)}, ${shop.longitude.toFixed(4)}</span>
                       </div>
@@ -324,10 +415,12 @@ window.renderFieldView = function() {
                   </div>
                 </div>
 
-                <div class="pt-3 mt-3 border-t border-slate-100 flex items-center justify-between">
-                  <span class="text-[11px] font-semibold text-slate-400">Tap to order</span>
-                  <button class="px-3 py-1 rounded-xl bg-blue-600 text-white text-xs font-bold flex items-center gap-1 shadow-xs hover:bg-blue-700 transition-all">
-                    <span>Book Order</span>
+                <div class="pt-3 mt-3 border-t ${isBilledToday ? 'border-emerald-200' : isOrderedToday ? 'border-amber-200' : 'border-slate-100'} flex items-center justify-between">
+                  <span class="text-[11px] font-semibold ${isBilledToday ? 'text-emerald-700' : isOrderedToday ? 'text-amber-700' : 'text-slate-400'}">
+                    ${isOrderedToday ? `${todayOrders.length} order(s) today` : 'Tap to book order'}
+                  </span>
+                  <button class="px-3 py-1 rounded-xl ${isBilledToday ? 'bg-emerald-600 hover:bg-emerald-700' : isOrderedToday ? 'bg-amber-600 hover:bg-amber-700' : 'bg-blue-600 hover:bg-blue-700'} text-white text-xs font-bold flex items-center gap-1 shadow-xs transition-all">
+                    <span>${isOrderedToday ? 'New Order' : 'Book Order'}</span>
                     <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
                   </button>
                 </div>
@@ -349,11 +442,21 @@ window.renderFieldView = function() {
       selectedRouteId = e.target.value;
       window.fieldSelectedRouteId = selectedRouteId;
       renderRouteAndShops(container);
+      if (window.lucide) lucide.createIcons();
     });
 
+    // Clear any stale previous cart/editing order whenever opening a store from Route & Stores
     window.selectShopForOrder = function(shopId) {
       activeShop = state.shops.find(s => s.id === shopId);
       window.fieldActiveShop = activeShop;
+      editingOrderId = null;
+      window.editingOrderId = null;
+      window.editingInvoiceNumber = null;
+      cart = [];
+      window.fieldCart = [];
+      window.fieldRefNo = "";
+      window.fieldRemarks = "";
+      window.productSearchQuery = "";
       window.switchFieldTab("order");
     };
   }
@@ -430,9 +533,22 @@ window.renderFieldView = function() {
     const roundedOrderTotal = Math.round(rawOrderTotal);
     const orderRoundOff = Math.round((roundedOrderTotal - rawOrderTotal) * 100) / 100;
 
+    const shopTodayOrders = state.orders.filter(o => o.shopId === activeShop.id && o.status !== "CANCELLED" && isOrderToday(o));
+
     container.innerHTML = `
       <div class="space-y-4">
         
+        <!-- Today's Order Notice (shown ONLY if this store already has an order TODAY) -->
+        ${shopTodayOrders.length > 0 && !editingOrderId ? `
+          <div class="bg-emerald-50 border border-emerald-300 rounded-2xl p-3.5 flex flex-wrap items-center justify-between gap-2 text-xs">
+            <div class="flex items-center gap-2 text-emerald-900">
+              <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600 shrink-0"></i>
+              <span><b>Already Ordered Today:</b> ${shopTodayOrders[0].invoiceNumber} by <b>${shopTodayOrders[0].agentName}</b> — ₹${(shopTodayOrders[0].totalAmount || 0).toLocaleString('en-IN', { maximumFractionDigits: 2 })} (${shopTodayOrders[0].status})</span>
+            </div>
+            <button onclick="window.startEditFieldOrder('${shopTodayOrders[0].id}')" class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-[11px]">Load Today's Order</button>
+          </div>
+        ` : ''}
+
         <!-- Active Store Banner & Search -->
         <div class="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-xs flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
           <div>
@@ -535,16 +651,16 @@ window.renderFieldView = function() {
         ${cart.length > 0 ? `
           <div class="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-2xl space-y-3 sticky bottom-4 z-20">
             
-            <div class="flex justify-between items-center pb-2 border-b border-slate-100 text-xs">
-              <span class="font-bold text-slate-700 flex items-center gap-1.5">
-                <i data-lucide="shopping-bag" class="w-4 h-4 text-blue-600"></i>
-                <span>Order Summary (${cart.length} Products) - Negotiated Rates:</span>
+            <div class="flex flex-wrap justify-between items-center gap-2 pb-2 border-b border-slate-100 text-xs">
+              <span class="font-bold text-slate-700 flex items-center gap-1.5 min-w-0">
+                <i data-lucide="shopping-bag" class="w-4 h-4 text-blue-600 shrink-0"></i>
+                <span class="truncate">Order Summary (${cart.length} Products) - Negotiated Rates:</span>
               </span>
-              <button onclick="window.clearFieldCart()" class="text-red-500 hover:text-red-700 font-semibold text-[11px]">Clear All</button>
+              <button onclick="window.clearFieldCart()" class="px-2.5 py-1 rounded-lg bg-red-50 hover:bg-red-100 text-red-600 font-bold text-[11px] shrink-0 transition-all">Clear All</button>
             </div>
 
-            <!-- Cart Items with Price Overrides -->
-            <div class="space-y-2 max-h-44 overflow-y-auto pr-1">
+            <!-- Cart Items with Price Overrides & Delete Button -->
+            <div class="space-y-2 max-h-48 overflow-y-auto pr-1">
               ${cart.map(it => {
                 const prod = state.products.find(p => p.id === it.productId);
                 const stdPrice = it.originalPrice || (prod ? prod.price : 0);
@@ -552,10 +668,10 @@ window.renderFieldView = function() {
                 const isDiscounted = curPrice < stdPrice;
 
                 return `
-                  <div class="p-2.5 rounded-xl border border-slate-200 bg-slate-50 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 text-xs">
-                    <div>
-                      <div class="font-bold text-slate-900">${it.productName || (prod ? prod.name : 'Item')}</div>
-                      <div class="text-[11px] text-slate-500 flex items-center gap-2">
+                  <div class="p-2.5 rounded-xl border border-slate-200 bg-slate-50 flex flex-col lg:flex-row justify-between items-start lg:items-center gap-2 text-xs">
+                    <div class="min-w-0 flex-1">
+                      <div class="font-bold text-slate-900 truncate">${it.productName || (prod ? prod.name : 'Item')}</div>
+                      <div class="text-[11px] text-slate-500 flex flex-wrap items-center gap-2">
                         <span>Wholesale Std: ₹${stdPrice}</span>
                         ${isDiscounted ? `
                           <span class="text-red-600 font-bold bg-red-100/80 px-1.5 py-0.2 rounded text-[10px]">
@@ -565,8 +681,8 @@ window.renderFieldView = function() {
                       </div>
                     </div>
 
-                    <div class="flex items-center gap-3 w-full sm:w-auto justify-between sm:justify-end">
-                      <div class="flex items-center gap-1.5">
+                    <div class="flex flex-wrap items-center gap-2 w-full lg:w-auto justify-between lg:justify-end">
+                      <div class="flex items-center gap-1">
                         <label class="text-[11px] text-slate-500 font-bold">Qty:</label>
                         <input type="number" min="1" value="${it.quantity}"
                           onchange="window.setCartItemQuantity('${it.productId}', this.value)"
@@ -587,7 +703,7 @@ window.renderFieldView = function() {
                           class="w-14 px-1 py-1 text-right font-bold font-mono bg-amber-50 border border-amber-200 rounded-lg text-xs">
                       </div>
 
-                      <div class="flex items-center gap-1.5">
+                      <div class="flex items-center gap-1">
                         <label class="text-[11px] text-slate-500 font-bold">Rate (₹):</label>
                         <input type="number" step="0.5" value="${curPrice}"
                           onchange="window.setCartItemPrice('${it.productId}', this.value)"
@@ -598,6 +714,12 @@ window.renderFieldView = function() {
                       <div class="text-right min-w-[66px]">
                         <span class="font-mono font-black text-slate-900">₹${(Math.max(0, curPrice * it.quantity - (parseFloat(it.disAmt) || 0))).toFixed(2)}</span>
                       </div>
+
+                      <button type="button" onclick="window.removeCartItem('${it.productId}')"
+                        class="p-1.5 rounded-lg bg-red-50 hover:bg-red-100 text-red-600 border border-red-200 transition-all shrink-0"
+                        title="Remove item from order">
+                        <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                      </button>
                     </div>
                   </div>
                 `;
@@ -676,11 +798,11 @@ window.renderFieldView = function() {
               </div>
 
               <div class="flex items-center gap-2 w-full sm:w-auto">
-                ${editingOrderId ? `
-                  <button onclick="window.cancelEditingMode()" class="px-3 py-2.5 rounded-xl border border-slate-300 text-slate-600 text-xs font-bold hover:bg-slate-50">
-                    Cancel Edit
-                  </button>
-                ` : ''}
+                <button type="button" onclick="window.cancelCurrentFieldOrder()"
+                  class="px-4 py-2.5 rounded-xl border border-red-200 bg-red-50 hover:bg-red-100 text-red-700 text-xs font-bold flex items-center gap-1.5 transition-all">
+                  <i data-lucide="x-circle" class="w-4 h-4"></i>
+                  <span>${editingOrderId ? 'Cancel Edit' : 'Cancel Order'}</span>
+                </button>
 
                 <button onclick="window.submitFieldOrder()"
                   class="flex-1 sm:flex-initial px-6 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl shadow-lg shadow-emerald-600/25 text-xs flex items-center justify-center gap-2 transition-all">
@@ -697,10 +819,37 @@ window.renderFieldView = function() {
     `;
 
     document.getElementById("productSearchInput").addEventListener("input", (e) => {
+      const pos = e.target.selectionStart;
       window.productSearchQuery = e.target.value;
       searchQuery = e.target.value;
       renderOrderTaking(container);
+      if (window.restoreInputFocus) window.restoreInputFocus("productSearchInput", pos);
     });
+
+    window.removeCartItem = function(productId) {
+      cart = cart.filter(c => c.productId !== productId);
+      window.fieldCart = cart;
+      syncFieldNavHighlight(activeTab);
+      renderOrderTaking(container);
+      if (window.lucide) lucide.createIcons();
+      window.showToast("Item removed from order.");
+    };
+
+    window.cancelCurrentFieldOrder = function() {
+      if (confirm(editingOrderId ? "Cancel editing this order and discard unsaved changes?" : "Cancel this order and clear all items from the cart?")) {
+        window.editingOrderId = null;
+        window.editingInvoiceNumber = null;
+        editingOrderId = null;
+        cart = [];
+        window.fieldCart = [];
+        window.fieldRefNo = "";
+        window.fieldRemarks = "";
+        syncFieldNavHighlight(activeTab);
+        renderOrderTaking(container);
+        if (window.lucide) lucide.createIcons();
+        window.showToast("Order cancelled and cart cleared.");
+      }
+    };
 
     window.addToCart = function(productId) {
       const prod = state.products.find(p => p.id === productId);
@@ -805,7 +954,9 @@ window.renderFieldView = function() {
     window.clearFieldCart = function() {
       cart = [];
       window.fieldCart = [];
+      syncFieldNavHighlight(activeTab);
       renderOrderTaking(container);
+      if (window.lucide) lucide.createIcons();
     };
 
     window.isGstBill = window.isGstBill || false;
@@ -874,23 +1025,66 @@ window.renderFieldView = function() {
   }
 
   // ==========================================
-  // 3. TODAY'S PLACED ORDERS (With Instant PDF & Removal on Delete)
+  // 3. TODAY'S PLACED ORDERS (Today ONLY, This Staff ONLY, Route-wise filter)
   // ==========================================
   function renderMyOrders(container) {
-    const myOrders = state.orders.filter(o => o.agentId === (user ? user.id : '') && o.status !== "CANCELLED");
+    const selectedOrderRoute = window.fieldTodayOrdersRouteFilter || "ALL";
+    const allMyTodayOrders = state.orders.filter(o =>
+      o.agentId === (user ? user.id : '') &&
+      isOrderToday(o) &&
+      o.status !== "CANCELLED"
+    );
+
+    // Route-wise counts for today's orders
+    const routeCountMap = {};
+    allMyTodayOrders.forEach(o => {
+      const rId = o.routeId || "UNASSIGNED";
+      routeCountMap[rId] = (routeCountMap[rId] || 0) + 1;
+    });
+
+    const myOrders = allMyTodayOrders.filter(o => {
+      if (selectedOrderRoute === "ALL") return true;
+      return (o.routeId || "UNASSIGNED") === selectedOrderRoute;
+    });
+
+    const filteredTotalAmt = myOrders.reduce((sum, o) => sum + (parseFloat(o.totalAmount) || 0), 0);
 
     container.innerHTML = `
       <div class="space-y-4">
         
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
           <div>
-            <h2 class="text-xl sm:text-2xl font-black text-slate-900 tracking-tight">Today's Orders & Booked Invoices</h2>
-            <p class="text-xs text-slate-500 mt-0.5">Edit orders in-place or remove cancelled orders completely from your list</p>
+            <h2 class="text-xl sm:text-2xl font-black text-slate-900 tracking-tight">Today's Orders (${today})</h2>
+            <p class="text-xs text-slate-500 mt-0.5">Showing only <b>${user ? user.fullName : 'your'}</b> orders taken today • Filter route-wise below</p>
           </div>
 
-          <span class="px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-xs font-bold text-slate-700 shadow-xs">
-            ${myOrders.length} Total Active Orders
-          </span>
+          <div class="flex flex-wrap items-center gap-2">
+            <select id="fieldTodayRouteSelect" onchange="window.setFieldTodayOrdersRoute(this.value)"
+              class="px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-xs font-bold text-slate-800 shadow-xs outline-none">
+              <option value="ALL" ${selectedOrderRoute === "ALL" ? "selected" : ""}>All Routes (${allMyTodayOrders.length})</option>
+              ${state.routes.map(r => `
+                <option value="${r.id}" ${selectedOrderRoute === r.id ? "selected" : ""}>${r.name} (${routeCountMap[r.id] || 0})</option>
+              `).join('')}
+            </select>
+
+            <span class="px-3 py-1.5 rounded-xl bg-blue-50 border border-blue-200 text-xs font-bold text-blue-700 font-mono shadow-xs">
+              ${myOrders.length} Orders • ₹${filteredTotalAmt.toLocaleString('en-IN', { maximumFractionDigits: 2 })}
+            </span>
+          </div>
+        </div>
+
+        <!-- Quick Route-wise Filter Pills -->
+        <div class="flex flex-wrap gap-1.5 text-xs">
+          <button onclick="window.setFieldTodayOrdersRoute('ALL')"
+            class="px-3 py-1 rounded-full font-bold transition-all ${selectedOrderRoute === 'ALL' ? 'bg-blue-600 text-white shadow-xs' : 'bg-white border border-slate-200 text-slate-600 hover:bg-slate-50'}">
+            All Routes (${allMyTodayOrders.length})
+          </button>
+          ${state.routes.filter(r => routeCountMap[r.id] > 0).map(r => `
+            <button onclick="window.setFieldTodayOrdersRoute('${r.id}')"
+              class="px-3 py-1 rounded-full font-bold transition-all ${selectedOrderRoute === r.id ? 'bg-blue-600 text-white shadow-xs' : 'bg-white border border-slate-200 text-slate-600 hover:bg-slate-50'}">
+              ${r.name} (${routeCountMap[r.id]})
+            </button>
+          `).join('')}
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
@@ -902,7 +1096,10 @@ window.renderFieldView = function() {
                 <div>
                   <div class="flex justify-between items-start">
                     <div>
-                      <div class="font-mono text-xs font-bold text-blue-600">${ord.invoiceNumber}</div>
+                      <div class="flex items-center gap-2">
+                        <span class="font-mono text-xs font-bold text-blue-600">${ord.invoiceNumber}</span>
+                        <span class="px-1.5 py-0.5 rounded bg-indigo-50 text-indigo-700 text-[10px] font-bold">${ord.routeName || 'Route'}</span>
+                      </div>
                       <h4 class="font-bold text-slate-900 text-sm sm:text-base mt-0.5">${ord.shopName}</h4>
                       <p class="text-[11px] text-slate-400">${new Date(ord.createdAt).toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' })}</p>
                     </div>
@@ -983,11 +1180,19 @@ window.renderFieldView = function() {
       </div>
     `;
 
+    window.setFieldTodayOrdersRoute = function(rId) {
+      window.fieldTodayOrdersRouteFilter = rId;
+      renderMyOrders(container);
+      if (window.lucide) lucide.createIcons();
+    };
+
     window.deleteFieldOrder = async function(orderId) {
       if (confirm("Are you sure you want to completely remove this order? Items will be returned to stock inventory.")) {
         await state.deleteOrder(orderId);
         window.showToast("Order removed from list!");
+        syncFieldNavHighlight(activeTab);
         renderMyOrders(container);
+        if (window.lucide) lucide.createIcons();
       }
     };
 

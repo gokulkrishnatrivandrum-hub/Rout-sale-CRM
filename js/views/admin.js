@@ -72,7 +72,7 @@ window.renderAdminView = function() {
         </div>
 
         <!-- Navigation Menu -->
-        <div class="px-3 py-2 flex-1 overflow-y-auto space-y-5">
+        <div id="adminSidebarNav" class="px-3 py-2 flex-1 overflow-y-auto space-y-5">
           <div>
             <nav class="space-y-1">
               ${navBtn("dashboard", "layout-dashboard", "Dashboard")}
@@ -134,7 +134,7 @@ window.renderAdminView = function() {
             <span>Firebase Cloud Sync</span>
           </button>
 
-          <button onclick="window.appState.logout(); window.router.navigate();" 
+          <button onclick="window.confirmLogout()" 
             class="w-full px-3.5 py-2 rounded-xl text-xs font-bold text-red-400 hover:text-red-300 hover:bg-red-500/10 flex items-center gap-2.5 transition-all">
             <i data-lucide="log-out" class="w-4 h-4"></i>
             <span>Sign Out</span>
@@ -233,10 +233,28 @@ window.renderAdminView = function() {
     }
   };
 
-  window.switchAdminTab = function(tab) {
+  // Restore sidebar scroll position immediately after DOM re-render
+  const _restoredAdminNav = document.getElementById("adminSidebarNav");
+  if (_restoredAdminNav && window._adminSidebarScrollTop !== undefined) {
+    _restoredAdminNav.scrollTop = window._adminSidebarScrollTop;
+  }
+
+  window.switchAdminTab = function(tab, opts = {}) {
+    const prevNav = document.getElementById("adminSidebarNav");
+    if (prevNav) {
+      window._adminSidebarScrollTop = prevNav.scrollTop;
+    }
     window.adminCurrentTab = tab;
+    if (!opts.fromHistory && window.pushNavState) {
+      window.pushNavState("admin", tab);
+    }
     window.toggleAdminSidebar(false);
     window.renderAdminView();
+    const nextNav = document.getElementById("adminSidebarNav");
+    if (nextNav && window._adminSidebarScrollTop !== undefined) {
+      nextNav.scrollTop = window._adminSidebarScrollTop;
+    }
+    window.scrollTo({ top: 0, behavior: "auto" });
   };
 
   function renderTabBody(tab) {
@@ -628,7 +646,7 @@ window.renderAdminView = function() {
                     <th class="pl-6 pr-3 py-3.5 w-10">
                       <input type="checkbox" onchange="window.toggleSelectAllUsers(this.checked)"
                         class="rounded border-slate-300 text-blue-600 focus:ring-blue-500 cursor-pointer"
-                        ${selectedUserIds.size > 0 && selectedUserIds.size === state.users.filter(u => u.role !== 'SUPER_ADMIN').length ? 'checked' : ''}>
+                        ${state.users.filter(u => u.role !== 'SUPER_ADMIN').length > 0 && state.users.filter(u => u.role !== 'SUPER_ADMIN').every(u => selectedUserIds.has(u.id)) ? 'checked' : ''}>
                     </th>
                     <th class="px-4 py-3.5">Employee Name</th>
                     <th class="px-4 py-3.5">User ID</th>
@@ -843,7 +861,7 @@ window.renderAdminView = function() {
             <div class="relative flex items-center">
               <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 pointer-events-none"></i>
               <input type="text" id="productSearchInput" value="${searchTerm}"
-                oninput="window.setProductSearch(this.value)"
+                oninput="window.setProductSearch(this.value, this.selectionStart)"
                 placeholder="Search food or cleaning..."
                 class="pl-9 pr-4 py-2 w-48 sm:w-64 rounded-xl border border-slate-200 bg-white text-xs font-semibold text-slate-800 shadow-xs focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all">
             </div>
@@ -989,7 +1007,7 @@ window.renderAdminView = function() {
                   <th class="pl-6 pr-3 py-3.5 w-10">
                     <input type="checkbox" onchange="window.toggleSelectAllProducts(this.checked)"
                       class="rounded border-slate-300 text-blue-600 focus:ring-blue-500 cursor-pointer"
-                      ${selectedIds.size > 0 && selectedIds.size === filteredProducts.length ? 'checked' : ''}>
+                      ${filteredProducts.length > 0 && filteredProducts.every(p => selectedIds.has(p.id)) ? 'checked' : ''}>
                   </th>
                   <th class="px-4 py-3.5">Product</th>
                   <th class="px-4 py-3.5">SKU</th>
@@ -1110,9 +1128,10 @@ window.renderAdminView = function() {
     `;
 
     // Filters and Search Handlers
-    window.setProductSearch = function(val) {
+    window.setProductSearch = function(val, caretPos) {
       window.productSearchTerm = val;
       renderInventoryTab(container);
+      if (window.restoreInputFocus) window.restoreInputFocus("productSearchInput", caretPos);
     };
 
     window.setProductFilterCategory = function(cat) {
@@ -1510,7 +1529,7 @@ window.renderAdminView = function() {
                   <th class="pl-6 pr-3 py-3.5 w-10">
                     <input type="checkbox" onchange="window.toggleSelectAllShops(this.checked)"
                       class="rounded border-slate-300 text-blue-600 focus:ring-blue-500 cursor-pointer"
-                      ${selectedShopIds.size > 0 && selectedShopIds.size === displayedShops.length ? 'checked' : ''}>
+                      ${displayedShops.length > 0 && displayedShops.every(s => selectedShopIds.has(s.id)) ? 'checked' : ''}>
                   </th>
                   <th class="px-4 py-3.5">Store Details</th>
                   <th class="px-4 py-3.5">Manager & Phone</th>

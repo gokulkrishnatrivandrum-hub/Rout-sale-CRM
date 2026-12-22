@@ -29,7 +29,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 
   <!-- Custom Styles & Print Layouts -->
-  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/styles.css?v=2">
 </head>
 <body class="bg-slate-100 text-slate-800 antialiased selection:bg-blue-600 selection:text-white">
 
@@ -1082,17 +1082,41 @@
     </div>
   </div>
 
+  <!-- Modal 17: Confirm Logout Popup -->
+  <div id="confirmLogoutModal" class="hidden fixed inset-0 z-[100] overflow-y-auto bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-2xl border border-slate-100 text-center space-y-4">
+      <div class="w-12 h-12 mx-auto rounded-2xl bg-red-50 text-red-600 flex items-center justify-center">
+        <i data-lucide="log-out" class="w-6 h-6"></i>
+      </div>
+      <div>
+        <h3 class="font-black text-slate-900 text-base">Sign Out Confirmation</h3>
+        <p class="text-xs text-slate-600 mt-1">Are you sure you want to log out of Spanish Trading?</p>
+        <p class="text-xs text-slate-500 mt-0.5">ലോഗ് ഔട്ട് ചെയ്യണമെന്ന് ഉറപ്പാണോ?</p>
+      </div>
+      <div class="flex gap-2.5 pt-1">
+        <button type="button" onclick="window.closeModal('confirmLogoutModal')"
+          class="flex-1 py-2.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-bold transition-all">
+          Cancel
+        </button>
+        <button type="button" onclick="window.executeLogout()"
+          class="flex-1 py-2.5 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs font-bold shadow-md shadow-red-500/20 transition-all">
+          Yes, Sign Out
+        </button>
+      </div>
+    </div>
+  </div>
+
   <!-- Application Logic Scripts -->
-  <script src="js/firebase-config.js"></script>
-  <script src="js/state.js"></script>
-  <script src="js/erp-state.js"></script>
-  <script src="js/pdf-util.js"></script>
-  <script src="js/erp-components.js"></script>
-  <script src="js/views/auth.js"></script>
-  <script src="js/views/admin.js"></script>
-  <script src="js/views/field.js"></script>
-  <script src="js/views/billing.js"></script>
-  <script src="js/app.js"></script>
+  <script src="js/firebase-config.js?v=2"></script>
+  <script src="js/state.js?v=2"></script>
+  <script src="js/erp-state.js?v=2"></script>
+  <script src="js/pdf-util.js?v=2"></script>
+  <script src="js/erp-components.js?v=2"></script>
+  <script src="js/views/auth.js?v=2"></script>
+  <script src="js/views/admin.js?v=2"></script>
+  <script src="js/views/field.js?v=2"></script>
+  <script src="js/views/billing.js?v=2"></script>
+  <script src="js/app.js?v=2"></script>
 
 </body>
 </html>
