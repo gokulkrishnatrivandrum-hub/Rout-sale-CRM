@@ -1,6 +1,6 @@
 /**
  * State Management & Business Logic for Route Sales CRM
- * Comprehensive SaaS Engine with Full Analytics, Incentive Management, GST & Route Billing
+ * FMCG Distribution Suite: Food & Cleaning Products, Live GPS Outlets, Route Billing & Loading
  */
 
 const SEED_USERS = [
@@ -931,228 +931,334 @@ const SEED_SHOPS = [
 
 const SEED_PRODUCTS = [
   {
-    id: "prod_elec_1",
-    sku: "#F012214AF",
-    name: "Philips Hair dryer 200",
-    category: "Electronic",
-    distributor: "Jojo Optima",
-    unit: "Pcs",
-    price: 110.00,
-    currentStock: 1223,
-    minAlertLevel: 50,
-    totalAddedStock: 1500,
-    icon: "wind"
+    "id": "prod_food_1",
+    "sku": "#FMCG-RICE-01",
+    "name": "Premium Basmati Rice (5 Kg)",
+    "category": "Food Products",
+    "distributor": "Malabar Agro Mills",
+    "unit": "Bag",
+    "costPrice": 380.0,
+    "price": 450.0,
+    "currentStock": 1450,
+    "minAlertLevel": 50,
+    "totalAddedStock": 1800,
+    "gstRate": 5,
+    "icon": "package"
   },
   {
-    id: "prod_elec_2",
-    sku: "#F012214AG",
-    name: "HD Smart Tv T4501",
-    category: "Electronic",
-    distributor: "Jaya Solusindo",
-    unit: "Unit",
-    price: 1950.00,
-    currentStock: 2412,
-    minAlertLevel: 100,
-    totalAddedStock: 3000,
-    icon: "tv"
+    "id": "prod_food_2",
+    "sku": "#FMCG-ATTA-02",
+    "name": "Chakki Fresh Wheat Atta (10 Kg)",
+    "category": "Food Products",
+    "distributor": "Aashirvad Feeds",
+    "unit": "Bag",
+    "costPrice": 340.0,
+    "price": 395.0,
+    "currentStock": 1200,
+    "minAlertLevel": 40,
+    "totalAddedStock": 1500,
+    "gstRate": 5,
+    "icon": "package"
   },
   {
-    id: "prod_elec_3",
-    sku: "#F012214AH",
-    name: "Smart Indoor CCTV",
-    category: "Electronic",
-    distributor: "Bala Bala Komp",
-    unit: "Box",
-    price: 50.00,
-    currentStock: 2114,
-    minAlertLevel: 80,
-    totalAddedStock: 2500,
-    icon: "video"
+    "id": "prod_food_3",
+    "sku": "#FMCG-OIL-03",
+    "name": "Refined Sunflower Cooking Oil (1L)",
+    "category": "Food Products",
+    "distributor": "Sun Agro Industries",
+    "unit": "Pouch",
+    "costPrice": 115.0,
+    "price": 138.0,
+    "currentStock": 2500,
+    "minAlertLevel": 100,
+    "totalAddedStock": 3000,
+    "gstRate": 5,
+    "icon": "droplet"
   },
   {
-    id: "prod_elec_4",
-    sku: "#F012214AI",
-    name: "Mini Blender Juicer",
-    category: "Electronic",
-    distributor: "Halimawan Group",
-    unit: "Pcs",
-    price: 23.00,
-    currentStock: 1211,
-    minAlertLevel: 60,
-    totalAddedStock: 1800,
-    icon: "zap"
+    "id": "prod_food_4",
+    "sku": "#FMCG-COCOIL-04",
+    "name": "Pure Coconut Oil Special (1L)",
+    "category": "Food Products",
+    "distributor": "Kera Keralam Co",
+    "unit": "Bottle",
+    "costPrice": 185.0,
+    "price": 220.0,
+    "currentStock": 1850,
+    "minAlertLevel": 60,
+    "totalAddedStock": 2200,
+    "gstRate": 5,
+    "icon": "droplet"
   },
   {
-    id: "prod_elec_5",
-    sku: "#F012214AJ",
-    name: "Study Lamp Flexible",
-    category: "Electronic",
-    distributor: "Tara Tekno",
-    unit: "Pcs",
-    price: 11.00,
-    currentStock: 3918,
-    minAlertLevel: 120,
-    totalAddedStock: 4500,
-    icon: "lamp"
+    "id": "prod_food_5",
+    "sku": "#FMCG-CHIPS-05",
+    "name": "Malabar Special Banana Chips (500g)",
+    "category": "Food Products",
+    "distributor": "Malabar Agro Mills",
+    "unit": "Pkt",
+    "costPrice": 120.0,
+    "price": 155.0,
+    "currentStock": 850,
+    "minAlertLevel": 40,
+    "totalAddedStock": 1100,
+    "gstRate": 12,
+    "icon": "cookie"
   },
   {
-    id: "prod_elec_6",
-    sku: "#F012214AK",
-    name: "Mic Wireless Clip On",
-    category: "Electronic",
-    distributor: "Tara Tekno",
-    unit: "Pkt",
-    price: 921.00,
-    currentStock: 521,
-    minAlertLevel: 40,
-    totalAddedStock: 800,
-    icon: "mic"
+    "id": "prod_food_6",
+    "sku": "#FMCG-MIXT-06",
+    "name": "Kerala Spicy Mixture (500g)",
+    "category": "Food Products",
+    "distributor": "Malabar Agro Mills",
+    "unit": "Pkt",
+    "costPrice": 95.0,
+    "price": 125.0,
+    "currentStock": 920,
+    "minAlertLevel": 40,
+    "totalAddedStock": 1200,
+    "gstRate": 12,
+    "icon": "cookie"
   },
   {
-    id: "prod_elec_7",
-    sku: "#F012214AN",
-    name: "Smart Wireless Sensor Pack",
-    category: "Electronic",
-    distributor: "Bala Bala Komp",
-    unit: "Box",
-    price: 75.00,
-    currentStock: 12713,
-    minAlertLevel: 100,
-    totalAddedStock: 15000,
-    icon: "cpu"
+    "id": "prod_food_7",
+    "sku": "#FMCG-COFFEE-07",
+    "name": "Pure Filter Coffee Powder (500g)",
+    "category": "Food Products",
+    "distributor": "Wayanad Plantations",
+    "unit": "Pkt",
+    "costPrice": 210.0,
+    "price": 260.0,
+    "currentStock": 640,
+    "minAlertLevel": 30,
+    "totalAddedStock": 800,
+    "gstRate": 5,
+    "icon": "coffee"
   },
   {
-    id: "prod_hl_1",
-    sku: "#F012214AL",
-    name: "Premium Cushion & Decor Set",
-    category: "Home Living",
-    distributor: "Jojo Optima",
-    unit: "Set",
-    price: 85.00,
-    currentStock: 7500,
-    minAlertLevel: 200,
-    totalAddedStock: 8000,
-    icon: "armchair"
+    "id": "prod_food_8",
+    "sku": "#FMCG-CHILLI-08",
+    "name": "Kashmiri Chilli Powder (1 Kg)",
+    "category": "Food Products",
+    "distributor": "Eastern Spices Hub",
+    "unit": "Pkt",
+    "costPrice": 280.0,
+    "price": 340.0,
+    "currentStock": 750,
+    "minAlertLevel": 30,
+    "totalAddedStock": 900,
+    "gstRate": 5,
+    "icon": "flame"
   },
   {
-    id: "prod_hl_2",
-    sku: "#F012214AM",
-    name: "Living Room Storage Organizer",
-    category: "Home Living",
-    distributor: "Jaya Solusindo",
-    unit: "Box",
-    price: 120.00,
-    currentStock: 5750,
-    minAlertLevel: 150,
-    totalAddedStock: 6500,
-    icon: "boxes"
+    "id": "prod_food_9",
+    "sku": "#FMCG-HALWA-09",
+    "name": "Calicut Black Halwa (1 Kg Box)",
+    "category": "Food Products",
+    "distributor": "Sweet City Bakers",
+    "unit": "Box",
+    "costPrice": 220.0,
+    "price": 290.0,
+    "currentStock": 0,
+    "minAlertLevel": 20,
+    "totalAddedStock": 400,
+    "gstRate": 5,
+    "icon": "cake"
   },
   {
-    id: "prod_1",
-    sku: "#F012214AO",
-    name: "Malabar Banana Chips (Special)",
-    category: "Snacks",
-    distributor: "Jojo Optima",
-    unit: "Pkt (200g)",
-    price: 80.00,
-    currentStock: 45,
-    minAlertLevel: 10,
-    totalAddedStock: 100,
-    icon: "utensils"
+    "id": "prod_food_10",
+    "sku": "#FMCG-CASHEW-10",
+    "name": "Roasted Cashew Nuts W320 (500g)",
+    "category": "Food Products",
+    "distributor": "Kollam Cashews Ltd",
+    "unit": "Box",
+    "costPrice": 380.0,
+    "price": 460.0,
+    "currentStock": 0,
+    "minAlertLevel": 25,
+    "totalAddedStock": 350,
+    "gstRate": 12,
+    "icon": "nuts"
   },
   {
-    id: "prod_2",
-    sku: "#F012214AP",
-    name: "Kerala Spicy Mixture (Premium)",
-    category: "Snacks",
-    distributor: "Jaya Solusindo",
-    unit: "Pkt (250g)",
-    price: 65.00,
-    currentStock: 30,
-    minAlertLevel: 10,
-    totalAddedStock: 80,
-    icon: "utensils"
+    "id": "prod_clean_1",
+    "sku": "#CLN-DET-11",
+    "name": "Heavy Duty Laundry Detergent (5 Kg)",
+    "category": "Cleaning Products",
+    "distributor": "Hygienix Solutions",
+    "unit": "Bag",
+    "costPrice": 320.0,
+    "price": 399.0,
+    "currentStock": 1600,
+    "minAlertLevel": 60,
+    "totalAddedStock": 2000,
+    "gstRate": 18,
+    "icon": "sparkles"
   },
   {
-    id: "prod_3",
-    sku: "#F012214AQ",
-    name: "Coconut Cookies Biscuit",
-    category: "Bakery",
-    distributor: "Bala Bala Komp",
-    unit: "Box (500g)",
-    price: 120.00,
-    currentStock: 18,
-    minAlertLevel: 5,
-    totalAddedStock: 50,
-    icon: "cookie"
+    "id": "prod_clean_2",
+    "sku": "#CLN-DISH-12",
+    "name": "Dishwash Gel Lemon Fresh (1 Litre)",
+    "category": "Cleaning Products",
+    "distributor": "CleanMax Care",
+    "unit": "Bottle",
+    "costPrice": 110.0,
+    "price": 145.0,
+    "currentStock": 2100,
+    "minAlertLevel": 80,
+    "totalAddedStock": 2600,
+    "gstRate": 18,
+    "icon": "shield"
   },
   {
-    id: "prod_4",
-    sku: "#F012214AR",
-    name: "Roasted Cashew Nuts",
-    category: "Nuts & Dry Fruits",
-    distributor: "Tara Tekno",
-    unit: "Pkt (100g)",
-    price: 150.00,
-    currentStock: 0, /* OUT OF STOCK */
-    minAlertLevel: 8,
-    totalAddedStock: 40,
-    icon: "package"
+    "id": "prod_clean_3",
+    "sku": "#CLN-FLOOR-13",
+    "name": "Pine Disinfectant Floor Cleaner (5L)",
+    "category": "Cleaning Products",
+    "distributor": "CleanMax Care",
+    "unit": "Can",
+    "costPrice": 290.0,
+    "price": 380.0,
+    "currentStock": 1350,
+    "minAlertLevel": 50,
+    "totalAddedStock": 1700,
+    "gstRate": 18,
+    "icon": "spray-can"
   },
   {
-    id: "prod_5",
-    sku: "#F012214AS",
-    name: "Pineapple Halwa (Calicut Special)",
-    category: "Sweets",
-    distributor: "Halimawan Group",
-    unit: "Box (500g)",
-    price: 140.00,
-    currentStock: 0, /* OUT OF STOCK */
-    minAlertLevel: 5,
-    totalAddedStock: 30,
-    icon: "package"
+    "id": "prod_clean_4",
+    "sku": "#CLN-TOILET-14",
+    "name": "Toilet Bowl Power Cleaner (500ml)",
+    "category": "Cleaning Products",
+    "distributor": "Hygienix Solutions",
+    "unit": "Bottle",
+    "costPrice": 62.0,
+    "price": 85.0,
+    "currentStock": 2800,
+    "minAlertLevel": 100,
+    "totalAddedStock": 3400,
+    "gstRate": 18,
+    "icon": "shield"
   },
   {
-    id: "prod_6",
-    sku: "#F012214AT",
-    name: "Crispy Butter Rusk",
-    category: "Bakery",
-    distributor: "Jojo Optima",
-    unit: "Pkt (300g)",
-    price: 50.00,
-    currentStock: 55,
-    minAlertLevel: 15,
-    totalAddedStock: 120,
-    icon: "cookie"
+    "id": "prod_clean_5",
+    "sku": "#CLN-GLASS-15",
+    "name": "Glass & Shiny Surface Cleaner (500ml)",
+    "category": "Cleaning Products",
+    "distributor": "CleanMax Care",
+    "unit": "Bottle",
+    "costPrice": 75.0,
+    "price": 99.0,
+    "currentStock": 1950,
+    "minAlertLevel": 75,
+    "totalAddedStock": 2400,
+    "gstRate": 18,
+    "icon": "spray-can"
+  },
+  {
+    "id": "prod_clean_6",
+    "sku": "#CLN-HAND-16",
+    "name": "Antibacterial Handwash Refill (5L)",
+    "category": "Cleaning Products",
+    "distributor": "Hygienix Solutions",
+    "unit": "Can",
+    "costPrice": 340.0,
+    "price": 440.0,
+    "currentStock": 980,
+    "minAlertLevel": 40,
+    "totalAddedStock": 1300,
+    "gstRate": 18,
+    "icon": "heart"
+  },
+  {
+    "id": "prod_clean_7",
+    "sku": "#CLN-MOP-17",
+    "name": "Spin Mop with Stainless Bucket",
+    "category": "Cleaning Products",
+    "distributor": "CleanMax Care",
+    "unit": "Set",
+    "costPrice": 480.0,
+    "price": 650.0,
+    "currentStock": 420,
+    "minAlertLevel": 25,
+    "totalAddedStock": 600,
+    "gstRate": 18,
+    "icon": "brush"
+  },
+  {
+    "id": "prod_clean_8",
+    "sku": "#CLN-BLEACH-18",
+    "name": "Bleach & Stain Remover (1 Litre)",
+    "category": "Cleaning Products",
+    "distributor": "Hygienix Solutions",
+    "unit": "Bottle",
+    "costPrice": 90.0,
+    "price": 125.0,
+    "currentStock": 1500,
+    "minAlertLevel": 50,
+    "totalAddedStock": 1800,
+    "gstRate": 18,
+    "icon": "zap"
   }
 ];
 
 const SEED_REJECTIONS = [
-  { id: "rej_1", channel: "Website", label: "Website", count: 100, color: "teal", description: "Website & online store returns" },
-  { id: "rej_2", channel: "Ebay", label: "Ebay", count: 50, color: "sky", description: "Ebay & transit damage rejections" },
-  { id: "rej_3", channel: "Amazon", label: "Amazon", count: 60, color: "navy", description: "Amazon returns & warehouse expiry" }
+  {
+    "id": "rej_1",
+    "channel": "Transit Damage",
+    "label": "Transit Damage",
+    "count": 85,
+    "color": "teal",
+    "description": "Crushed boxes or leaking containers during route transport"
+  },
+  {
+    "id": "rej_2",
+    "channel": "Expiry & Seal Breach",
+    "label": "Expiry / Seal Breach",
+    "count": 45,
+    "color": "sky",
+    "description": "Damaged seals or shelf expiration returns"
+  },
+  {
+    "id": "rej_3",
+    "channel": "Customer Rejection",
+    "label": "Retailer Return",
+    "count": 55,
+    "color": "navy",
+    "description": "Retail outlet overstock or incorrect order booked"
+  }
 ];
 
 const SEED_STOCK_LOGS = [
   {
-    id: "stock_log_1",
-    productId: "prod_1",
-    productName: "Malabar Banana Chips (Special)",
-    quantityAdded: 100,
-    addedByStaffId: "user_admin_001",
-    addedByName: "Super Admin",
-    addedAt: "2026-02-01",
-    notes: "Monthly inventory intake batch 1"
+    "id": "stock_log_1",
+    "productId": "prod_food_1",
+    "productName": "Premium Basmati Rice (5 Kg)",
+    "quantityAdded": 500,
+    "addedByStaffId": "user_admin_001",
+    "addedByName": "Super Admin",
+    "addedAt": "2026-10-10",
+    "notes": "Direct Mill Supply Intake Batch 1"
   },
   {
-    id: "stock_log_2",
-    productId: "prod_4",
-    productName: "Roasted Cashew Nuts",
-    quantityAdded: 40,
-    addedByStaffId: "user_admin_001",
-    addedByName: "Super Admin",
-    addedAt: "2026-02-05",
-    notes: "Dry fruits intake batch 1"
+    "id": "stock_log_2",
+    "productId": "prod_clean_1",
+    "productName": "Heavy Duty Laundry Detergent (5 Kg)",
+    "quantityAdded": 400,
+    "addedByStaffId": "user_admin_001",
+    "addedByName": "Super Admin",
+    "addedAt": "2026-10-15",
+    "notes": "Hygienix Factory Consignment"
+  },
+  {
+    "id": "stock_log_3",
+    "productId": "prod_clean_3",
+    "productName": "Pine Disinfectant Floor Cleaner (5L)",
+    "quantityAdded": 300,
+    "addedByStaffId": "user_admin_001",
+    "addedByName": "Super Admin",
+    "addedAt": "2026-10-18",
+    "notes": "CleanMax bulk dispatch intake"
   }
 ];
 
@@ -1160,825 +1266,124 @@ const SEED_ORDERS = [
   {
     "id": "ord_1001",
     "invoiceNumber": "INV-2026-1001",
+    "shopId": "shop_41",
+    "shopName": "New Kerala Store",
+    "shopAddress": "Ulliyeri, Kozhikode",
+    "shopPhone": "9846993607",
+    "routeId": "route_7",
+    "routeName": "Balussery Route",
+    "agentId": "user_agent_101",
+    "agentName": "Rahul K (Sales Agent)",
+    "agentUsername": "agent1",
+    "status": "PENDING",
+    "cancelReason": null,
+    "isGst": true,
+    "gstRate": 18,
+    "gstNumber": "32AABCS4257B1Z9",
+    "subtotalAmount": 4760.0,
+    "discountAmount": 345,
+    "gstAmount": 856.8,
+    "totalAmount": 5616.8,
+    "hasShortageItems": false,
+    "shortageItemsCount": 0,
+    "items": [
+      {
+        "productId": "prod_food_8",
+        "productName": "Kashmiri Chilli Powder (1 Kg)",
+        "quantity": 13,
+        "originalPrice": 340.0,
+        "unitPrice": 315.0,
+        "discountPerUnit": 25,
+        "subtotal": 4095.0,
+        "isShortage": false
+      },
+      {
+        "productId": "prod_clean_8",
+        "productName": "Bleach & Stain Remover (1 Litre)",
+        "quantity": 3,
+        "originalPrice": 125.0,
+        "unitPrice": 125.0,
+        "discountPerUnit": 0,
+        "subtotal": 375.0,
+        "isShortage": false
+      },
+      {
+        "productId": "prod_food_5",
+        "productName": "Malabar Special Banana Chips (500g)",
+        "quantity": 2,
+        "originalPrice": 155.0,
+        "unitPrice": 145.0,
+        "discountPerUnit": 10,
+        "subtotal": 290.0,
+        "isShortage": false
+      }
+    ],
+    "createdAt": "2026-10-24T09:57:00.000Z",
+    "billedAt": null,
+    "billedBy": null
+  },
+  {
+    "id": "ord_1002",
+    "invoiceNumber": "INV-2026-1002",
     "shopId": "shop_27",
     "shopName": "Iringal Craft & Spices",
     "shopAddress": "Vadakara Commercial Center, Kozhikode",
     "shopPhone": "9846534468",
     "routeId": "route_5",
     "routeName": "Vadakara Highway Route",
-    "agentId": "user_agent_101",
-    "agentName": "Rahul K (Sales Agent)",
-    "agentUsername": "agent1",
-    "status": "PENDING",
-    "cancelReason": null,
-    "hasGst": false,
-    "gstRate": 0,
-    "gstNumber": "",
-    "netAmount": 5715.0,
-    "gstAmount": 0.0,
-    "totalAmount": 5715.0,
-    "hasShortageItems": true,
-    "shortageItemsCount": 1,
-    "items": [
-      {
-        "productId": "prod_elec_3",
-        "productName": "Smart Indoor CCTV",
-        "quantity": 29,
-        "unitPrice": 50.0,
-        "subtotal": 1450.0,
-        "isShortage": false
-      },
-      {
-        "productId": "prod_5",
-        "productName": "Pineapple Halwa (Calicut Special)",
-        "quantity": 10,
-        "unitPrice": 140.0,
-        "subtotal": 1400.0,
-        "isShortage": true
-      },
-      {
-        "productId": "prod_elec_7",
-        "productName": "Smart Wireless Sensor Pack",
-        "quantity": 19,
-        "unitPrice": 75.0,
-        "subtotal": 1425.0,
-        "isShortage": false
-      },
-      {
-        "productId": "prod_3",
-        "productName": "Coconut Cookies Biscuit",
-        "quantity": 12,
-        "unitPrice": 120.0,
-        "subtotal": 1440.0,
-        "isShortage": false
-      }
-    ],
-    "createdAt": "2026-10-24T09:51:00",
-    "billedAt": null
-  },
-  {
-    "id": "ord_1120",
-    "invoiceNumber": "INV-2026-1120",
-    "shopId": "shop_55",
-    "shopName": "Nadakkavu High Street Store",
-    "shopAddress": "Vellayil, Kozhikode",
-    "shopPhone": "9846203758",
-    "routeId": "route_10",
-    "routeName": "Nadakkavu - Kannur Road Route",
-    "agentId": "user_agent_105",
-    "agentName": "Manoj V (Sales Agent)",
-    "agentUsername": "agent5",
-    "status": "PENDING",
-    "cancelReason": null,
-    "hasGst": true,
-    "gstRate": 12,
-    "gstNumber": "32AABCU9603R1ZM",
-    "netAmount": 2773.0,
-    "gstAmount": 332.76,
-    "totalAmount": 3105.76,
-    "hasShortageItems": false,
-    "shortageItemsCount": 0,
-    "items": [
-      {
-        "productId": "prod_hl_2",
-        "productName": "Living Room Storage Organizer",
-        "quantity": 21,
-        "unitPrice": 120.0,
-        "subtotal": 2520.0,
-        "isShortage": false
-      },
-      {
-        "productId": "prod_elec_5",
-        "productName": "Study Lamp Flexible",
-        "quantity": 23,
-        "unitPrice": 11.0,
-        "subtotal": 253.0,
-        "isShortage": false
-      }
-    ],
-    "createdAt": "2026-10-24T09:49:00",
-    "billedAt": null
-  },
-  {
-    "id": "ord_1081",
-    "invoiceNumber": "INV-2026-1081",
-    "shopId": "shop_39",
-    "shopName": "Ulliyeri Central Store",
-    "shopAddress": "Balussery Town, Kozhikode",
-    "shopPhone": "9846813344",
-    "routeId": "route_7",
-    "routeName": "Balussery Route",
-    "agentId": "user_agent_103",
-    "agentName": "Pradeep Kumar (Sales Agent)",
-    "agentUsername": "agent3",
-    "status": "PENDING",
-    "cancelReason": null,
-    "hasGst": false,
-    "gstRate": 0,
-    "gstNumber": "",
-    "netAmount": 3140.0,
-    "gstAmount": 0.0,
-    "totalAmount": 3140.0,
-    "hasShortageItems": false,
-    "shortageItemsCount": 0,
-    "items": [
-      {
-        "productId": "prod_6",
-        "productName": "Crispy Butter Rusk",
-        "quantity": 10,
-        "unitPrice": 50.0,
-        "subtotal": 500.0,
-        "isShortage": false
-      },
-      {
-        "productId": "prod_hl_2",
-        "productName": "Living Room Storage Organizer",
-        "quantity": 22,
-        "unitPrice": 120.0,
-        "subtotal": 2640.0,
-        "isShortage": false
-      }
-    ],
-    "createdAt": "2026-10-24T09:13:00",
-    "billedAt": null
-  },
-  {
-    "id": "ord_1104",
-    "invoiceNumber": "INV-2026-1104",
-    "shopId": "shop_47",
-    "shopName": "IIM Road Provision",
-    "shopAddress": "Medical College, Kozhikode",
-    "shopPhone": "9846416108",
-    "routeId": "route_8",
-    "routeName": "Kunnamangalam Metro Route",
-    "agentId": "user_agent_104",
-    "agentName": "Arun Kumar (Sales Agent)",
-    "agentUsername": "agent4",
-    "status": "PENDING",
-    "cancelReason": null,
-    "hasGst": true,
-    "gstRate": 12,
-    "gstNumber": "32AABCU9603R1ZM",
-    "netAmount": 4950.0,
-    "gstAmount": 594.0,
-    "totalAmount": 5544.0,
-    "hasShortageItems": false,
-    "shortageItemsCount": 0,
-    "items": [
-      {
-        "productId": "prod_elec_1",
-        "productName": "Philips Hair dryer 200",
-        "quantity": 45,
-        "unitPrice": 110.0,
-        "subtotal": 4950.0,
-        "isShortage": false
-      }
-    ],
-    "createdAt": "2026-10-24T09:10:00",
-    "billedAt": null
-  },
-  {
-    "id": "ord_1002",
-    "invoiceNumber": "INV-2026-1002",
-    "shopId": "shop_3",
-    "shopName": "SM Hyper Supermarket",
-    "shopAddress": "SM Street, Kozhikode",
-    "shopPhone": "9846718896",
-    "routeId": "route_1",
-    "routeName": "Calicut City Route",
-    "agentId": "user_agent_101",
-    "agentName": "Rahul K (Sales Agent)",
-    "agentUsername": "agent1",
-    "status": "PENDING",
-    "cancelReason": null,
-    "hasGst": true,
-    "gstRate": 12,
-    "gstNumber": "32AABCU9603R1ZM",
-    "netAmount": 5880.0,
-    "gstAmount": 705.6,
-    "totalAmount": 6585.6,
-    "hasShortageItems": false,
-    "shortageItemsCount": 0,
-    "items": [
-      {
-        "productId": "prod_hl_2",
-        "productName": "Living Room Storage Organizer",
-        "quantity": 49,
-        "unitPrice": 120.0,
-        "subtotal": 5880.0,
-        "isShortage": false
-      }
-    ],
-    "createdAt": "2026-10-24T08:21:00",
-    "billedAt": null
-  },
-  {
-    "id": "ord_1083",
-    "invoiceNumber": "INV-2026-1083",
-    "shopId": "shop_52",
-    "shopName": "Jewel Street Mart",
-    "shopAddress": "Eranhikkal, Kozhikode",
-    "shopPhone": "9846541311",
-    "routeId": "route_9",
-    "routeName": "Koduvally Gold Market Route",
-    "agentId": "user_agent_103",
-    "agentName": "Pradeep Kumar (Sales Agent)",
-    "agentUsername": "agent3",
-    "status": "BILLED",
-    "cancelReason": null,
-    "hasGst": true,
-    "gstRate": 18,
-    "gstNumber": "32AABCU9603R1ZM",
-    "netAmount": 3016.0,
-    "gstAmount": 542.88,
-    "totalAmount": 3558.88,
-    "hasShortageItems": false,
-    "shortageItemsCount": 0,
-    "items": [
-      {
-        "productId": "prod_elec_7",
-        "productName": "Smart Wireless Sensor Pack",
-        "quantity": 35,
-        "unitPrice": 75.0,
-        "subtotal": 2625.0,
-        "isShortage": false
-      },
-      {
-        "productId": "prod_elec_4",
-        "productName": "Mini Blender Juicer",
-        "quantity": 17,
-        "unitPrice": 23.0,
-        "subtotal": 391.0,
-        "isShortage": false
-      }
-    ],
-    "createdAt": "2026-10-24T08:19:00",
-    "billedAt": "2026-10-24T09:12:00"
-  },
-  {
-    "id": "ord_1132",
-    "invoiceNumber": "INV-2026-1132",
-    "shopId": "shop_36",
-    "shopName": "Mountain View Mart",
-    "shopAddress": "Adivaram, Kozhikode",
-    "shopPhone": "9846752259",
-    "routeId": "route_6",
-    "routeName": "Thamarassery Hill Route",
-    "agentId": "user_agent_106",
-    "agentName": "Nikhil Raj (Sales Agent)",
-    "agentUsername": "agent6",
-    "status": "PENDING",
-    "cancelReason": null,
-    "hasGst": true,
-    "gstRate": 12,
-    "gstNumber": "32AABCU9603R1ZM",
-    "netAmount": 3445.0,
-    "gstAmount": 413.4,
-    "totalAmount": 3858.4,
-    "hasShortageItems": false,
-    "shortageItemsCount": 0,
-    "items": [
-      {
-        "productId": "prod_elec_6",
-        "productName": "Mic Wireless Clip On",
-        "quantity": 1,
-        "unitPrice": 921.0,
-        "subtotal": 921.0,
-        "isShortage": false
-      },
-      {
-        "productId": "prod_hl_1",
-        "productName": "Premium Cushion & Decor Set",
-        "quantity": 13,
-        "unitPrice": 85.0,
-        "subtotal": 1105.0,
-        "isShortage": false
-      },
-      {
-        "productId": "prod_elec_5",
-        "productName": "Study Lamp Flexible",
-        "quantity": 29,
-        "unitPrice": 11.0,
-        "subtotal": 319.0,
-        "isShortage": false
-      },
-      {
-        "productId": "prod_elec_1",
-        "productName": "Philips Hair dryer 200",
-        "quantity": 10,
-        "unitPrice": 110.0,
-        "subtotal": 1100.0,
-        "isShortage": false
-      }
-    ],
-    "createdAt": "2026-10-24T06:19:00",
-    "billedAt": null
-  },
-  {
-    "id": "ord_1131",
-    "invoiceNumber": "INV-2026-1131",
-    "shopId": "shop_42",
-    "shopName": "Valley View Groceries",
-    "shopAddress": "Balussery Town, Kozhikode",
-    "shopPhone": "9846692286",
-    "routeId": "route_7",
-    "routeName": "Balussery Route",
-    "agentId": "user_agent_106",
-    "agentName": "Nikhil Raj (Sales Agent)",
-    "agentUsername": "agent6",
-    "status": "PENDING",
-    "cancelReason": null,
-    "hasGst": false,
-    "gstRate": 0,
-    "gstNumber": "",
-    "netAmount": 4450.0,
-    "gstAmount": 0.0,
-    "totalAmount": 4450.0,
-    "hasShortageItems": true,
-    "shortageItemsCount": 1,
-    "items": [
-      {
-        "productId": "prod_hl_1",
-        "productName": "Premium Cushion & Decor Set",
-        "quantity": 26,
-        "unitPrice": 85.0,
-        "subtotal": 2210.0,
-        "isShortage": false
-      },
-      {
-        "productId": "prod_5",
-        "productName": "Pineapple Halwa (Calicut Special)",
-        "quantity": 16,
-        "unitPrice": 140.0,
-        "subtotal": 2240.0,
-        "isShortage": true
-      }
-    ],
-    "createdAt": "2026-10-24T06:18:00",
-    "billedAt": null
-  },
-  {
-    "id": "ord_1103",
-    "invoiceNumber": "INV-2026-1103",
-    "shopId": "shop_45",
-    "shopName": "Chevayur Fresh Basket",
-    "shopAddress": "Kunnamangalam, Kozhikode",
-    "shopPhone": "9846304949",
-    "routeId": "route_8",
-    "routeName": "Kunnamangalam Metro Route",
-    "agentId": "user_agent_104",
-    "agentName": "Arun Kumar (Sales Agent)",
-    "agentUsername": "agent4",
-    "status": "PENDING",
-    "cancelReason": null,
-    "hasGst": false,
-    "gstRate": 0,
-    "gstNumber": "",
-    "netAmount": 3633.0,
-    "gstAmount": 0.0,
-    "totalAmount": 3633.0,
-    "hasShortageItems": true,
-    "shortageItemsCount": 1,
-    "items": [
-      {
-        "productId": "prod_hl_1",
-        "productName": "Premium Cushion & Decor Set",
-        "quantity": 20,
-        "unitPrice": 85.0,
-        "subtotal": 1700.0,
-        "isShortage": false
-      },
-      {
-        "productId": "prod_elec_5",
-        "productName": "Study Lamp Flexible",
-        "quantity": 23,
-        "unitPrice": 11.0,
-        "subtotal": 253.0,
-        "isShortage": false
-      },
-      {
-        "productId": "prod_5",
-        "productName": "Pineapple Halwa (Calicut Special)",
-        "quantity": 12,
-        "unitPrice": 140.0,
-        "subtotal": 1680.0,
-        "isShortage": true
-      }
-    ],
-    "createdAt": "2026-10-24T05:59:00",
-    "billedAt": null
-  },
-  {
-    "id": "ord_1119",
-    "invoiceNumber": "INV-2026-1119",
-    "shopId": "shop_12",
-    "shopName": "Marina Fresh Mart",
-    "shopAddress": "Kappad, Kozhikode",
-    "shopPhone": "9846385945",
-    "routeId": "route_2",
-    "routeName": "Koyilandy Coastal Route",
-    "agentId": "user_agent_105",
-    "agentName": "Manoj V (Sales Agent)",
-    "agentUsername": "agent5",
-    "status": "PENDING",
-    "cancelReason": null,
-    "hasGst": false,
-    "gstRate": 0,
-    "gstNumber": "",
-    "netAmount": 5142.0,
-    "gstAmount": 0.0,
-    "totalAmount": 5142.0,
-    "hasShortageItems": false,
-    "shortageItemsCount": 0,
-    "items": [
-      {
-        "productId": "prod_elec_1",
-        "productName": "Philips Hair dryer 200",
-        "quantity": 15,
-        "unitPrice": 110.0,
-        "subtotal": 1650.0,
-        "isShortage": false
-      },
-      {
-        "productId": "prod_elec_7",
-        "productName": "Smart Wireless Sensor Pack",
-        "quantity": 22,
-        "unitPrice": 75.0,
-        "subtotal": 1650.0,
-        "isShortage": false
-      },
-      {
-        "productId": "prod_elec_6",
-        "productName": "Mic Wireless Clip On",
-        "quantity": 2,
-        "unitPrice": 921.0,
-        "subtotal": 1842.0,
-        "isShortage": false
-      }
-    ],
-    "createdAt": "2026-10-24T05:55:00",
-    "billedAt": null
-  },
-  {
-    "id": "ord_1050",
-    "invoiceNumber": "INV-2026-1050",
-    "shopId": "shop_56",
-    "shopName": "Vellayil Coastal Provisions",
-    "shopAddress": "Nadakkavu, Kozhikode",
-    "shopPhone": "9846575261",
-    "routeId": "route_10",
-    "routeName": "Nadakkavu - Kannur Road Route",
-    "agentId": "user_agent_102",
-    "agentName": "Sujith M (Sales Agent)",
-    "agentUsername": "agent2",
-    "status": "PENDING",
-    "cancelReason": null,
-    "hasGst": true,
-    "gstRate": 12,
-    "gstNumber": "32AABCU9603R1ZM",
-    "netAmount": 3490.0,
-    "gstAmount": 418.8,
-    "totalAmount": 3908.8,
-    "hasShortageItems": false,
-    "shortageItemsCount": 0,
-    "items": [
-      {
-        "productId": "prod_3",
-        "productName": "Coconut Cookies Biscuit",
-        "quantity": 22,
-        "unitPrice": 120.0,
-        "subtotal": 2640.0,
-        "isShortage": false
-      },
-      {
-        "productId": "prod_6",
-        "productName": "Crispy Butter Rusk",
-        "quantity": 17,
-        "unitPrice": 50.0,
-        "subtotal": 850.0,
-        "isShortage": false
-      }
-    ],
-    "createdAt": "2026-10-24T05:51:00",
-    "billedAt": null
-  },
-  {
-    "id": "ord_1121",
-    "invoiceNumber": "INV-2026-1121",
-    "shopId": "shop_56",
-    "shopName": "Vellayil Coastal Provisions",
-    "shopAddress": "Nadakkavu, Kozhikode",
-    "shopPhone": "9846575261",
-    "routeId": "route_10",
-    "routeName": "Nadakkavu - Kannur Road Route",
-    "agentId": "user_agent_105",
-    "agentName": "Manoj V (Sales Agent)",
-    "agentUsername": "agent5",
-    "status": "BILLED",
-    "cancelReason": null,
-    "hasGst": true,
-    "gstRate": 18,
-    "gstNumber": "32AABCU9603R1ZM",
-    "netAmount": 5280.0,
-    "gstAmount": 950.4,
-    "totalAmount": 6230.4,
-    "hasShortageItems": true,
-    "shortageItemsCount": 1,
-    "items": [
-      {
-        "productId": "prod_5",
-        "productName": "Pineapple Halwa (Calicut Special)",
-        "quantity": 12,
-        "unitPrice": 140.0,
-        "subtotal": 1680.0,
-        "isShortage": true
-      },
-      {
-        "productId": "prod_elec_3",
-        "productName": "Smart Indoor CCTV",
-        "quantity": 33,
-        "unitPrice": 50.0,
-        "subtotal": 1650.0,
-        "isShortage": false
-      },
-      {
-        "productId": "prod_elec_2",
-        "productName": "HD Smart Tv T4501",
-        "quantity": 1,
-        "unitPrice": 1950.0,
-        "subtotal": 1950.0,
-        "isShortage": false
-      }
-    ],
-    "createdAt": "2026-10-24T05:23:00",
-    "billedAt": "2026-10-24T06:03:00"
-  },
-  {
-    "id": "ord_1051",
-    "invoiceNumber": "INV-2026-1051",
-    "shopId": "shop_58",
-    "shopName": "Pavangad Super Store",
-    "shopAddress": "Pavangad, Kozhikode",
-    "shopPhone": "9846200553",
-    "routeId": "route_10",
-    "routeName": "Nadakkavu - Kannur Road Route",
     "agentId": "user_agent_102",
     "agentName": "Sujith M (Sales Agent)",
     "agentUsername": "agent2",
     "status": "BILLED",
     "cancelReason": null,
-    "hasGst": true,
-    "gstRate": 18,
-    "gstNumber": "32AABCU9603R1ZM",
-    "netAmount": 4720.0,
-    "gstAmount": 849.6,
-    "totalAmount": 5569.6,
+    "isGst": true,
+    "gstRate": 12,
+    "gstNumber": "32AABCS5333B1Z1",
+    "subtotalAmount": 5085.0,
+    "discountAmount": 70,
+    "gstAmount": 610.2,
+    "totalAmount": 5695.2,
     "hasShortageItems": false,
     "shortageItemsCount": 0,
     "items": [
       {
-        "productId": "prod_hl_2",
-        "productName": "Living Room Storage Organizer",
-        "quantity": 11,
-        "unitPrice": 120.0,
-        "subtotal": 1320.0,
+        "productId": "prod_food_1",
+        "productName": "Premium Basmati Rice (5 Kg)",
+        "quantity": 7,
+        "originalPrice": 450.0,
+        "unitPrice": 440.0,
+        "discountPerUnit": 10,
+        "subtotal": 3080.0,
         "isShortage": false
       },
       {
-        "productId": "prod_hl_1",
-        "productName": "Premium Cushion & Decor Set",
-        "quantity": 16,
+        "productId": "prod_food_6",
+        "productName": "Kerala Spicy Mixture (500g)",
+        "quantity": 14,
+        "originalPrice": 125.0,
+        "unitPrice": 125.0,
+        "discountPerUnit": 0,
+        "subtotal": 1750.0,
+        "isShortage": false
+      },
+      {
+        "productId": "prod_clean_4",
+        "productName": "Toilet Bowl Power Cleaner (500ml)",
+        "quantity": 3,
+        "originalPrice": 85.0,
         "unitPrice": 85.0,
-        "subtotal": 1360.0,
-        "isShortage": false
-      },
-      {
-        "productId": "prod_elec_4",
-        "productName": "Mini Blender Juicer",
-        "quantity": 30,
-        "unitPrice": 23.0,
-        "subtotal": 690.0,
-        "isShortage": false
-      },
-      {
-        "productId": "prod_elec_3",
-        "productName": "Smart Indoor CCTV",
-        "quantity": 27,
-        "unitPrice": 50.0,
-        "subtotal": 1350.0,
+        "discountPerUnit": 0,
+        "subtotal": 255.0,
         "isShortage": false
       }
     ],
-    "createdAt": "2026-10-24T04:55:00",
-    "billedAt": "2026-10-24T05:39:00"
+    "createdAt": "2026-10-24T16:47:00.000Z",
+    "billedAt": "2026-10-24T17:30:00.000Z",
+    "billedBy": "Anjali P (Billing Desk)"
   },
   {
     "id": "ord_1003",
     "invoiceNumber": "INV-2026-1003",
-    "shopId": "shop_31",
-    "shopName": "Thamarassery Ghat Store",
-    "shopAddress": "Koduvally, Kozhikode",
-    "shopPhone": "9846640296",
-    "routeId": "route_6",
-    "routeName": "Thamarassery Hill Route",
-    "agentId": "user_agent_101",
-    "agentName": "Rahul K (Sales Agent)",
-    "agentUsername": "agent1",
-    "status": "BILLED",
-    "cancelReason": null,
-    "hasGst": true,
-    "gstRate": 18,
-    "gstNumber": "32AABCU9603R1ZM",
-    "netAmount": 5745.0,
-    "gstAmount": 1034.1,
-    "totalAmount": 6779.1,
-    "hasShortageItems": false,
-    "shortageItemsCount": 0,
-    "items": [
-      {
-        "productId": "prod_2",
-        "productName": "Kerala Spicy Mixture (Premium)",
-        "quantity": 22,
-        "unitPrice": 65.0,
-        "subtotal": 1430.0,
-        "isShortage": false
-      },
-      {
-        "productId": "prod_elec_7",
-        "productName": "Smart Wireless Sensor Pack",
-        "quantity": 19,
-        "unitPrice": 75.0,
-        "subtotal": 1425.0,
-        "isShortage": false
-      },
-      {
-        "productId": "prod_6",
-        "productName": "Crispy Butter Rusk",
-        "quantity": 29,
-        "unitPrice": 50.0,
-        "subtotal": 1450.0,
-        "isShortage": false
-      },
-      {
-        "productId": "prod_hl_2",
-        "productName": "Living Room Storage Organizer",
-        "quantity": 12,
-        "unitPrice": 120.0,
-        "subtotal": 1440.0,
-        "isShortage": false
-      }
-    ],
-    "createdAt": "2026-10-24T04:52:00",
-    "billedAt": "2026-10-24T05:31:00"
-  },
-  {
-    "id": "ord_1133",
-    "invoiceNumber": "INV-2026-1133",
-    "shopId": "shop_45",
-    "shopName": "Chevayur Fresh Basket",
-    "shopAddress": "Kunnamangalam, Kozhikode",
-    "shopPhone": "9846304949",
-    "routeId": "route_8",
-    "routeName": "Kunnamangalam Metro Route",
-    "agentId": "user_agent_106",
-    "agentName": "Nikhil Raj (Sales Agent)",
-    "agentUsername": "agent6",
-    "status": "BILLED",
-    "cancelReason": null,
-    "hasGst": true,
-    "gstRate": 18,
-    "gstNumber": "32AABCU9603R1ZM",
-    "netAmount": 460.0,
-    "gstAmount": 82.8,
-    "totalAmount": 542.8,
-    "hasShortageItems": false,
-    "shortageItemsCount": 0,
-    "items": [
-      {
-        "productId": "prod_elec_4",
-        "productName": "Mini Blender Juicer",
-        "quantity": 20,
-        "unitPrice": 23.0,
-        "subtotal": 460.0,
-        "isShortage": false
-      }
-    ],
-    "createdAt": "2026-10-24T03:58:00",
-    "billedAt": "2026-10-24T04:47:00"
-  },
-  {
-    "id": "ord_1049",
-    "invoiceNumber": "INV-2026-1049",
-    "shopId": "shop_37",
-    "shopName": "Balussery Town Supermarket",
-    "shopAddress": "Atholi, Kozhikode",
-    "shopPhone": "9846345775",
-    "routeId": "route_7",
-    "routeName": "Balussery Route",
-    "agentId": "user_agent_102",
-    "agentName": "Sujith M (Sales Agent)",
-    "agentUsername": "agent2",
-    "status": "PENDING",
-    "cancelReason": null,
-    "hasGst": false,
-    "gstRate": 0,
-    "gstNumber": "",
-    "netAmount": 4155.0,
-    "gstAmount": 0.0,
-    "totalAmount": 4155.0,
-    "hasShortageItems": true,
-    "shortageItemsCount": 1,
-    "items": [
-      {
-        "productId": "prod_elec_1",
-        "productName": "Philips Hair dryer 200",
-        "quantity": 16,
-        "unitPrice": 110.0,
-        "subtotal": 1760.0,
-        "isShortage": false
-      },
-      {
-        "productId": "prod_5",
-        "productName": "Pineapple Halwa (Calicut Special)",
-        "quantity": 13,
-        "unitPrice": 140.0,
-        "subtotal": 1820.0,
-        "isShortage": true
-      },
-      {
-        "productId": "prod_elec_4",
-        "productName": "Mini Blender Juicer",
-        "quantity": 25,
-        "unitPrice": 23.0,
-        "subtotal": 575.0,
-        "isShortage": false
-      }
-    ],
-    "createdAt": "2026-10-24T03:53:00",
-    "billedAt": null
-  },
-  {
-    "id": "ord_1082",
-    "invoiceNumber": "INV-2026-1082",
-    "shopId": "shop_46",
-    "shopName": "Campus Super Store",
-    "shopAddress": "Chevayur, Kozhikode",
-    "shopPhone": "9846531827",
-    "routeId": "route_8",
-    "routeName": "Kunnamangalam Metro Route",
-    "agentId": "user_agent_103",
-    "agentName": "Pradeep Kumar (Sales Agent)",
-    "agentUsername": "agent3",
-    "status": "PENDING",
-    "cancelReason": null,
-    "hasGst": true,
-    "gstRate": 12,
-    "gstNumber": "32AABCU9603R1ZM",
-    "netAmount": 5110.0,
-    "gstAmount": 613.2,
-    "totalAmount": 5723.2,
-    "hasShortageItems": true,
-    "shortageItemsCount": 1,
-    "items": [
-      {
-        "productId": "prod_elec_7",
-        "productName": "Smart Wireless Sensor Pack",
-        "quantity": 17,
-        "unitPrice": 75.0,
-        "subtotal": 1275.0,
-        "isShortage": false
-      },
-      {
-        "productId": "prod_hl_1",
-        "productName": "Premium Cushion & Decor Set",
-        "quantity": 15,
-        "unitPrice": 85.0,
-        "subtotal": 1275.0,
-        "isShortage": false
-      },
-      {
-        "productId": "prod_5",
-        "productName": "Pineapple Halwa (Calicut Special)",
-        "quantity": 9,
-        "unitPrice": 140.0,
-        "subtotal": 1260.0,
-        "isShortage": true
-      },
-      {
-        "productId": "prod_6",
-        "productName": "Crispy Butter Rusk",
-        "quantity": 26,
-        "unitPrice": 50.0,
-        "subtotal": 1300.0,
-        "isShortage": false
-      }
-    ],
-    "createdAt": "2026-10-24T03:44:00",
-    "billedAt": null
-  },
-  {
-    "id": "ord_1105",
-    "invoiceNumber": "INV-2026-1105",
     "shopId": "shop_47",
     "shopName": "IIM Road Provision",
     "shopAddress": "Medical College, Kozhikode",
@@ -1988,796 +1393,180 @@ const SEED_ORDERS = [
     "agentId": "user_agent_104",
     "agentName": "Arun Kumar (Sales Agent)",
     "agentUsername": "agent4",
-    "status": "BILLED",
+    "status": "PENDING",
     "cancelReason": null,
-    "hasGst": true,
-    "gstRate": 18,
-    "gstNumber": "32AABCU9603R1ZM",
-    "netAmount": 5263.0,
-    "gstAmount": 947.34,
-    "totalAmount": 6210.34,
-    "hasShortageItems": false,
-    "shortageItemsCount": 0,
-    "items": [
-      {
-        "productId": "prod_elec_3",
-        "productName": "Smart Indoor CCTV",
-        "quantity": 50,
-        "unitPrice": 50.0,
-        "subtotal": 2500.0,
-        "isShortage": false
-      },
-      {
-        "productId": "prod_elec_6",
-        "productName": "Mic Wireless Clip On",
-        "quantity": 3,
-        "unitPrice": 921.0,
-        "subtotal": 2763.0,
-        "isShortage": false
-      }
-    ],
-    "createdAt": "2026-10-24T03:08:00",
-    "billedAt": "2026-10-24T03:56:00"
-  },
-  {
-    "id": "ord_1054",
-    "invoiceNumber": "INV-2026-1054",
-    "shopId": "shop_54",
-    "shopName": "Gold Crest Provisions",
-    "shopAddress": "Koduvally Market, Kozhikode",
-    "shopPhone": "9846435145",
-    "routeId": "route_9",
-    "routeName": "Koduvally Gold Market Route",
-    "agentId": "user_agent_102",
-    "agentName": "Sujith M (Sales Agent)",
-    "agentUsername": "agent2",
-    "status": "BILLED",
-    "cancelReason": null,
-    "hasGst": true,
-    "gstRate": 5,
-    "gstNumber": "32AABCU9603R1ZM",
-    "netAmount": 5495.0,
-    "gstAmount": 274.75,
-    "totalAmount": 5769.75,
-    "hasShortageItems": false,
-    "shortageItemsCount": 0,
-    "items": [
-      {
-        "productId": "prod_hl_1",
-        "productName": "Premium Cushion & Decor Set",
-        "quantity": 21,
-        "unitPrice": 85.0,
-        "subtotal": 1785.0,
-        "isShortage": false
-      },
-      {
-        "productId": "prod_elec_2",
-        "productName": "HD Smart Tv T4501",
-        "quantity": 1,
-        "unitPrice": 1950.0,
-        "subtotal": 1950.0,
-        "isShortage": false
-      },
-      {
-        "productId": "prod_1",
-        "productName": "Malabar Banana Chips (Special)",
-        "quantity": 22,
-        "unitPrice": 80.0,
-        "subtotal": 1760.0,
-        "isShortage": false
-      }
-    ],
-    "createdAt": "2026-10-23T10:09:00",
-    "billedAt": "2026-10-23T10:56:00"
-  },
-  {
-    "id": "ord_1134",
-    "invoiceNumber": "INV-2026-1134",
-    "shopId": "shop_45",
-    "shopName": "Chevayur Fresh Basket",
-    "shopAddress": "Kunnamangalam, Kozhikode",
-    "shopPhone": "9846304949",
-    "routeId": "route_8",
-    "routeName": "Kunnamangalam Metro Route",
-    "agentId": "user_agent_106",
-    "agentName": "Nikhil Raj (Sales Agent)",
-    "agentUsername": "agent6",
-    "status": "BILLED",
-    "cancelReason": null,
-    "hasGst": false,
+    "isGst": false,
     "gstRate": 0,
     "gstNumber": "",
-    "netAmount": 4450.0,
+    "subtotalAmount": 4343.0,
+    "discountAmount": 125,
     "gstAmount": 0.0,
-    "totalAmount": 4450.0,
+    "totalAmount": 4343.0,
     "hasShortageItems": true,
     "shortageItemsCount": 1,
     "items": [
       {
-        "productId": "prod_4",
-        "productName": "Roasted Cashew Nuts",
-        "quantity": 15,
-        "unitPrice": 150.0,
-        "subtotal": 2250.0,
+        "productId": "prod_food_3",
+        "productName": "Refined Sunflower Cooking Oil (1L)",
+        "quantity": 11,
+        "originalPrice": 138.0,
+        "unitPrice": 133.0,
+        "discountPerUnit": 5,
+        "subtotal": 1463.0,
+        "isShortage": false
+      },
+      {
+        "productId": "prod_food_10",
+        "productName": "Roasted Cashew Nuts W320 (500g)",
+        "quantity": 2,
+        "originalPrice": 460.0,
+        "unitPrice": 460.0,
+        "discountPerUnit": 0,
+        "subtotal": 920.0,
         "isShortage": true
       },
       {
-        "productId": "prod_6",
-        "productName": "Crispy Butter Rusk",
-        "quantity": 44,
-        "unitPrice": 50.0,
-        "subtotal": 2200.0,
+        "productId": "prod_clean_2",
+        "productName": "Dishwash Gel Lemon Fresh (1 Litre)",
+        "quantity": 14,
+        "originalPrice": 145.0,
+        "unitPrice": 140.0,
+        "discountPerUnit": 5,
+        "subtotal": 1960.0,
         "isShortage": false
       }
     ],
-    "createdAt": "2026-10-23T09:54:00",
-    "billedAt": "2026-10-23T10:19:00"
-  },
-  {
-    "id": "ord_1085",
-    "invoiceNumber": "INV-2026-1085",
-    "shopId": "shop_10",
-    "shopName": "Koyilandy General Store",
-    "shopAddress": "Moodadi, Kozhikode",
-    "shopPhone": "9846791683",
-    "routeId": "route_2",
-    "routeName": "Koyilandy Coastal Route",
-    "agentId": "user_agent_103",
-    "agentName": "Pradeep Kumar (Sales Agent)",
-    "agentUsername": "agent3",
-    "status": "BILLED",
-    "cancelReason": null,
-    "hasGst": true,
-    "gstRate": 18,
-    "gstNumber": "32AABCU9603R1ZM",
-    "netAmount": 5895.0,
-    "gstAmount": 1061.1,
-    "totalAmount": 6956.1,
-    "hasShortageItems": true,
-    "shortageItemsCount": 1,
-    "items": [
-      {
-        "productId": "prod_4",
-        "productName": "Roasted Cashew Nuts",
-        "quantity": 9,
-        "unitPrice": 150.0,
-        "subtotal": 1350.0,
-        "isShortage": true
-      },
-      {
-        "productId": "prod_elec_2",
-        "productName": "HD Smart Tv T4501",
-        "quantity": 1,
-        "unitPrice": 1950.0,
-        "subtotal": 1950.0,
-        "isShortage": false
-      },
-      {
-        "productId": "prod_hl_1",
-        "productName": "Premium Cushion & Decor Set",
-        "quantity": 15,
-        "unitPrice": 85.0,
-        "subtotal": 1275.0,
-        "isShortage": false
-      },
-      {
-        "productId": "prod_elec_1",
-        "productName": "Philips Hair dryer 200",
-        "quantity": 12,
-        "unitPrice": 110.0,
-        "subtotal": 1320.0,
-        "isShortage": false
-      }
-    ],
-    "createdAt": "2026-10-23T09:09:00",
-    "billedAt": "2026-10-23T09:50:00"
-  },
-  {
-    "id": "ord_1136",
-    "invoiceNumber": "INV-2026-1136",
-    "shopId": "shop_26",
-    "shopName": "Payyoli Express Store",
-    "shopAddress": "Iringal, Kozhikode",
-    "shopPhone": "9846664795",
-    "routeId": "route_5",
-    "routeName": "Vadakara Highway Route",
-    "agentId": "user_agent_106",
-    "agentName": "Nikhil Raj (Sales Agent)",
-    "agentUsername": "agent6",
-    "status": "BILLED",
-    "cancelReason": null,
-    "hasGst": true,
-    "gstRate": 5,
-    "gstNumber": "32AABCU9603R1ZM",
-    "netAmount": 2365.0,
-    "gstAmount": 118.25,
-    "totalAmount": 2483.25,
-    "hasShortageItems": false,
-    "shortageItemsCount": 0,
-    "items": [
-      {
-        "productId": "prod_elec_1",
-        "productName": "Philips Hair dryer 200",
-        "quantity": 20,
-        "unitPrice": 110.0,
-        "subtotal": 2200.0,
-        "isShortage": false
-      },
-      {
-        "productId": "prod_elec_5",
-        "productName": "Study Lamp Flexible",
-        "quantity": 15,
-        "unitPrice": 11.0,
-        "subtotal": 165.0,
-        "isShortage": false
-      }
-    ],
-    "createdAt": "2026-10-23T09:09:00",
-    "billedAt": "2026-10-23T09:40:00"
-  },
-  {
-    "id": "ord_1124",
-    "invoiceNumber": "INV-2026-1124",
-    "shopId": "shop_48",
-    "shopName": "Cyberpark Daily Needs",
-    "shopAddress": "Kunnamangalam, Kozhikode",
-    "shopPhone": "9846769675",
-    "routeId": "route_8",
-    "routeName": "Kunnamangalam Metro Route",
-    "agentId": "user_agent_105",
-    "agentName": "Manoj V (Sales Agent)",
-    "agentUsername": "agent5",
-    "status": "BILLED",
-    "cancelReason": null,
-    "hasGst": true,
-    "gstRate": 5,
-    "gstNumber": "32AABCU9603R1ZM",
-    "netAmount": 4480.0,
-    "gstAmount": 224.0,
-    "totalAmount": 4704.0,
-    "hasShortageItems": false,
-    "shortageItemsCount": 0,
-    "items": [
-      {
-        "productId": "prod_elec_1",
-        "productName": "Philips Hair dryer 200",
-        "quantity": 23,
-        "unitPrice": 110.0,
-        "subtotal": 2530.0,
-        "isShortage": false
-      },
-      {
-        "productId": "prod_elec_2",
-        "productName": "HD Smart Tv T4501",
-        "quantity": 1,
-        "unitPrice": 1950.0,
-        "subtotal": 1950.0,
-        "isShortage": false
-      }
-    ],
-    "createdAt": "2026-10-23T08:54:00",
-    "billedAt": "2026-10-23T09:18:00"
-  },
-  {
-    "id": "ord_1084",
-    "invoiceNumber": "INV-2026-1084",
-    "shopId": "shop_32",
-    "shopName": "Wayanad View Provision",
-    "shopAddress": "Thamarassery, Kozhikode",
-    "shopPhone": "9846696026",
-    "routeId": "route_6",
-    "routeName": "Thamarassery Hill Route",
-    "agentId": "user_agent_103",
-    "agentName": "Pradeep Kumar (Sales Agent)",
-    "agentUsername": "agent3",
-    "status": "BILLED",
-    "cancelReason": null,
-    "hasGst": false,
-    "gstRate": 0,
-    "gstNumber": "",
-    "netAmount": 4085.0,
-    "gstAmount": 0.0,
-    "totalAmount": 4085.0,
-    "hasShortageItems": false,
-    "shortageItemsCount": 0,
-    "items": [
-      {
-        "productId": "prod_6",
-        "productName": "Crispy Butter Rusk",
-        "quantity": 29,
-        "unitPrice": 50.0,
-        "subtotal": 1450.0,
-        "isShortage": false
-      },
-      {
-        "productId": "prod_hl_1",
-        "productName": "Premium Cushion & Decor Set",
-        "quantity": 31,
-        "unitPrice": 85.0,
-        "subtotal": 2635.0,
-        "isShortage": false
-      }
-    ],
-    "createdAt": "2026-10-23T08:21:00",
-    "billedAt": "2026-10-23T09:12:00"
+    "createdAt": "2026-10-24T17:17:00.000Z",
+    "billedAt": null,
+    "billedBy": null
   },
   {
     "id": "ord_1004",
     "invoiceNumber": "INV-2026-1004",
-    "shopId": "shop_17",
-    "shopName": "Highway Corner Mart",
-    "shopAddress": "Ramanattukara, Kozhikode",
-    "shopPhone": "9846922555",
-    "routeId": "route_3",
-    "routeName": "Feroke - Ramanattukara Route",
-    "agentId": "user_agent_101",
-    "agentName": "Rahul K (Sales Agent)",
-    "agentUsername": "agent1",
-    "status": "BILLED",
+    "shopId": "shop_25",
+    "shopName": "Vadakara Central Hypermarket",
+    "shopAddress": "Payyoli, Kozhikode",
+    "shopPhone": "9846234021",
+    "routeId": "route_5",
+    "routeName": "Vadakara Highway Route",
+    "agentId": "user_agent_103",
+    "agentName": "Pradeep Kumar (Sales Agent)",
+    "agentUsername": "agent3",
+    "status": "PENDING",
     "cancelReason": null,
-    "hasGst": false,
-    "gstRate": 0,
-    "gstNumber": "",
-    "netAmount": 1200.0,
-    "gstAmount": 0.0,
-    "totalAmount": 1200.0,
+    "isGst": true,
+    "gstRate": 5,
+    "gstNumber": "32AABCS8573B1Z7",
+    "subtotalAmount": 10190.0,
+    "discountAmount": 120,
+    "gstAmount": 509.5,
+    "totalAmount": 10699.5,
     "hasShortageItems": false,
     "shortageItemsCount": 0,
     "items": [
       {
-        "productId": "prod_1",
-        "productName": "Malabar Banana Chips (Special)",
-        "quantity": 15,
-        "unitPrice": 80.0,
-        "subtotal": 1200.0,
-        "isShortage": false
-      }
-    ],
-    "createdAt": "2026-10-23T07:23:00",
-    "billedAt": "2026-10-23T08:15:00"
-  },
-  {
-    "id": "ord_1052",
-    "invoiceNumber": "INV-2026-1052",
-    "shopId": "shop_55",
-    "shopName": "Nadakkavu High Street Store",
-    "shopAddress": "Vellayil, Kozhikode",
-    "shopPhone": "9846203758",
-    "routeId": "route_10",
-    "routeName": "Nadakkavu - Kannur Road Route",
-    "agentId": "user_agent_102",
-    "agentName": "Sujith M (Sales Agent)",
-    "agentUsername": "agent2",
-    "status": "BILLED",
-    "cancelReason": null,
-    "hasGst": false,
-    "gstRate": 0,
-    "gstNumber": "",
-    "netAmount": 1031.0,
-    "gstAmount": 0.0,
-    "totalAmount": 1031.0,
-    "hasShortageItems": false,
-    "shortageItemsCount": 0,
-    "items": [
-      {
-        "productId": "prod_elec_5",
-        "productName": "Study Lamp Flexible",
-        "quantity": 21,
-        "unitPrice": 11.0,
-        "subtotal": 231.0,
+        "productId": "prod_food_6",
+        "productName": "Kerala Spicy Mixture (500g)",
+        "quantity": 5,
+        "originalPrice": 125.0,
+        "unitPrice": 125.0,
+        "discountPerUnit": 0,
+        "subtotal": 625.0,
         "isShortage": false
       },
       {
-        "productId": "prod_elec_3",
-        "productName": "Smart Indoor CCTV",
-        "quantity": 16,
-        "unitPrice": 50.0,
-        "subtotal": 800.0,
-        "isShortage": false
-      }
-    ],
-    "createdAt": "2026-10-23T07:16:00",
-    "billedAt": "2026-10-23T08:10:00"
-  },
-  {
-    "id": "ord_1106",
-    "invoiceNumber": "INV-2026-1106",
-    "shopId": "shop_13",
-    "shopName": "Feroke River Mart",
-    "shopAddress": "Feroke Town, Kozhikode",
-    "shopPhone": "9846476662",
-    "routeId": "route_3",
-    "routeName": "Feroke - Ramanattukara Route",
-    "agentId": "user_agent_104",
-    "agentName": "Arun Kumar (Sales Agent)",
-    "agentUsername": "agent4",
-    "status": "BILLED",
-    "cancelReason": null,
-    "hasGst": false,
-    "gstRate": 0,
-    "gstNumber": "",
-    "netAmount": 4950.0,
-    "gstAmount": 0.0,
-    "totalAmount": 4950.0,
-    "hasShortageItems": true,
-    "shortageItemsCount": 1,
-    "items": [
-      {
-        "productId": "prod_elec_1",
-        "productName": "Philips Hair dryer 200",
-        "quantity": 15,
-        "unitPrice": 110.0,
-        "subtotal": 1650.0,
-        "isShortage": false
-      },
-      {
-        "productId": "prod_4",
-        "productName": "Roasted Cashew Nuts",
-        "quantity": 11,
-        "unitPrice": 150.0,
-        "subtotal": 1650.0,
-        "isShortage": true
-      },
-      {
-        "productId": "prod_6",
-        "productName": "Crispy Butter Rusk",
-        "quantity": 33,
-        "unitPrice": 50.0,
-        "subtotal": 1650.0,
-        "isShortage": false
-      }
-    ],
-    "createdAt": "2026-10-23T07:15:00",
-    "billedAt": "2026-10-23T07:38:00"
-  },
-  {
-    "id": "ord_1135",
-    "invoiceNumber": "INV-2026-1135",
-    "shopId": "shop_3",
-    "shopName": "SM Hyper Supermarket",
-    "shopAddress": "SM Street, Kozhikode",
-    "shopPhone": "9846718896",
-    "routeId": "route_1",
-    "routeName": "Calicut City Route",
-    "agentId": "user_agent_106",
-    "agentName": "Nikhil Raj (Sales Agent)",
-    "agentUsername": "agent6",
-    "status": "BILLED",
-    "cancelReason": null,
-    "hasGst": true,
-    "gstRate": 18,
-    "gstNumber": "32AABCU9603R1ZM",
-    "netAmount": 5280.0,
-    "gstAmount": 950.4,
-    "totalAmount": 6230.4,
-    "hasShortageItems": false,
-    "shortageItemsCount": 0,
-    "items": [
-      {
-        "productId": "prod_hl_1",
-        "productName": "Premium Cushion & Decor Set",
+        "productId": "prod_clean_2",
+        "productName": "Dishwash Gel Lemon Fresh (1 Litre)",
         "quantity": 13,
-        "unitPrice": 85.0,
-        "subtotal": 1105.0,
+        "originalPrice": 145.0,
+        "unitPrice": 145.0,
+        "discountPerUnit": 0,
+        "subtotal": 1885.0,
         "isShortage": false
       },
       {
-        "productId": "prod_2",
-        "productName": "Kerala Spicy Mixture (Premium)",
-        "quantity": 17,
-        "unitPrice": 65.0,
-        "subtotal": 1105.0,
-        "isShortage": false
-      },
-      {
-        "productId": "prod_elec_2",
-        "productName": "HD Smart Tv T4501",
-        "quantity": 1,
-        "unitPrice": 1950.0,
-        "subtotal": 1950.0,
-        "isShortage": false
-      },
-      {
-        "productId": "prod_1",
-        "productName": "Malabar Banana Chips (Special)",
-        "quantity": 14,
-        "unitPrice": 80.0,
-        "subtotal": 1120.0,
+        "productId": "prod_clean_7",
+        "productName": "Spin Mop with Stainless Bucket",
+        "quantity": 12,
+        "originalPrice": 650.0,
+        "unitPrice": 640.0,
+        "discountPerUnit": 10,
+        "subtotal": 7680.0,
         "isShortage": false
       }
     ],
-    "createdAt": "2026-10-23T07:01:00",
-    "billedAt": "2026-10-23T07:18:00"
-  },
-  {
-    "id": "ord_1107",
-    "invoiceNumber": "INV-2026-1107",
-    "shopId": "shop_54",
-    "shopName": "Gold Crest Provisions",
-    "shopAddress": "Koduvally Market, Kozhikode",
-    "shopPhone": "9846435145",
-    "routeId": "route_9",
-    "routeName": "Koduvally Gold Market Route",
-    "agentId": "user_agent_104",
-    "agentName": "Arun Kumar (Sales Agent)",
-    "agentUsername": "agent4",
-    "status": "BILLED",
-    "cancelReason": null,
-    "hasGst": true,
-    "gstRate": 18,
-    "gstNumber": "32AABCU9603R1ZM",
-    "netAmount": 5040.0,
-    "gstAmount": 907.2,
-    "totalAmount": 5947.2,
-    "hasShortageItems": false,
-    "shortageItemsCount": 0,
-    "items": [
-      {
-        "productId": "prod_3",
-        "productName": "Coconut Cookies Biscuit",
-        "quantity": 42,
-        "unitPrice": 120.0,
-        "subtotal": 5040.0,
-        "isShortage": false
-      }
-    ],
-    "createdAt": "2026-10-23T04:43:00",
-    "billedAt": "2026-10-23T05:35:00"
-  },
-  {
-    "id": "ord_1053",
-    "invoiceNumber": "INV-2026-1053",
-    "shopId": "shop_57",
-    "shopName": "Puthiyangadi Beach Mart",
-    "shopAddress": "Puthiyangadi, Kozhikode",
-    "shopPhone": "9846150549",
-    "routeId": "route_10",
-    "routeName": "Nadakkavu - Kannur Road Route",
-    "agentId": "user_agent_102",
-    "agentName": "Sujith M (Sales Agent)",
-    "agentUsername": "agent2",
-    "status": "BILLED",
-    "cancelReason": null,
-    "hasGst": true,
-    "gstRate": 18,
-    "gstNumber": "32AABCU9603R1ZM",
-    "netAmount": 4965.0,
-    "gstAmount": 893.7,
-    "totalAmount": 5858.7,
-    "hasShortageItems": true,
-    "shortageItemsCount": 1,
-    "items": [
-      {
-        "productId": "prod_hl_2",
-        "productName": "Living Room Storage Organizer",
-        "quantity": 11,
-        "unitPrice": 120.0,
-        "subtotal": 1320.0,
-        "isShortage": false
-      },
-      {
-        "productId": "prod_elec_2",
-        "productName": "HD Smart Tv T4501",
-        "quantity": 1,
-        "unitPrice": 1950.0,
-        "subtotal": 1950.0,
-        "isShortage": false
-      },
-      {
-        "productId": "prod_elec_4",
-        "productName": "Mini Blender Juicer",
-        "quantity": 15,
-        "unitPrice": 23.0,
-        "subtotal": 345.0,
-        "isShortage": false
-      },
-      {
-        "productId": "prod_4",
-        "productName": "Roasted Cashew Nuts",
-        "quantity": 9,
-        "unitPrice": 150.0,
-        "subtotal": 1350.0,
-        "isShortage": true
-      }
-    ],
-    "createdAt": "2026-10-23T04:23:00",
-    "billedAt": "2026-10-23T04:59:00"
+    "createdAt": "2026-10-24T16:50:00.000Z",
+    "billedAt": null,
+    "billedBy": null
   },
   {
     "id": "ord_1005",
     "invoiceNumber": "INV-2026-1005",
-    "shopId": "shop_34",
-    "shopName": "Adivaram Spices Hub",
-    "shopAddress": "Koduvally, Kozhikode",
-    "shopPhone": "9846444352",
-    "routeId": "route_6",
-    "routeName": "Thamarassery Hill Route",
-    "agentId": "user_agent_101",
-    "agentName": "Rahul K (Sales Agent)",
-    "agentUsername": "agent1",
-    "status": "BILLED",
+    "shopId": "shop_18",
+    "shopName": "Sunrise Wholesale Mart",
+    "shopAddress": "Pantheerankavu, Kozhikode",
+    "shopPhone": "9846833241",
+    "routeId": "route_3",
+    "routeName": "Feroke - Ramanattukara Route",
+    "agentId": "user_agent_106",
+    "agentName": "Nikhil Raj (Sales Agent)",
+    "agentUsername": "agent6",
+    "status": "PENDING",
     "cancelReason": null,
-    "hasGst": true,
+    "isGst": true,
     "gstRate": 18,
-    "gstNumber": "32AABCU9603R1ZM",
-    "netAmount": 6230.0,
-    "gstAmount": 1121.4,
-    "totalAmount": 7351.4,
-    "hasShortageItems": true,
-    "shortageItemsCount": 1,
-    "items": [
-      {
-        "productId": "prod_elec_2",
-        "productName": "HD Smart Tv T4501",
-        "quantity": 1,
-        "unitPrice": 1950.0,
-        "subtotal": 1950.0,
-        "isShortage": false
-      },
-      {
-        "productId": "prod_3",
-        "productName": "Coconut Cookies Biscuit",
-        "quantity": 12,
-        "unitPrice": 120.0,
-        "subtotal": 1440.0,
-        "isShortage": false
-      },
-      {
-        "productId": "prod_hl_2",
-        "productName": "Living Room Storage Organizer",
-        "quantity": 12,
-        "unitPrice": 120.0,
-        "subtotal": 1440.0,
-        "isShortage": false
-      },
-      {
-        "productId": "prod_5",
-        "productName": "Pineapple Halwa (Calicut Special)",
-        "quantity": 10,
-        "unitPrice": 140.0,
-        "subtotal": 1400.0,
-        "isShortage": true
-      }
-    ],
-    "createdAt": "2026-10-23T03:53:00",
-    "billedAt": "2026-10-23T04:21:00"
-  },
-  {
-    "id": "ord_1122",
-    "invoiceNumber": "INV-2026-1122",
-    "shopId": "shop_35",
-    "shopName": "Koduvally Valley Bakers",
-    "shopAddress": "Thamarassery, Kozhikode",
-    "shopPhone": "9846178699",
-    "routeId": "route_6",
-    "routeName": "Thamarassery Hill Route",
-    "agentId": "user_agent_105",
-    "agentName": "Manoj V (Sales Agent)",
-    "agentUsername": "agent5",
-    "status": "BILLED",
-    "cancelReason": null,
-    "hasGst": false,
-    "gstRate": 0,
-    "gstNumber": "",
-    "netAmount": 4945.0,
-    "gstAmount": 0.0,
-    "totalAmount": 4945.0,
+    "gstNumber": "32AABCS3340B1Z5",
+    "subtotalAmount": 8073.0,
+    "discountAmount": 220,
+    "gstAmount": 1453.14,
+    "totalAmount": 9526.14,
     "hasShortageItems": false,
     "shortageItemsCount": 0,
     "items": [
       {
-        "productId": "prod_1",
-        "productName": "Malabar Banana Chips (Special)",
-        "quantity": 31,
-        "unitPrice": 80.0,
-        "subtotal": 2480.0,
+        "productId": "prod_clean_1",
+        "productName": "Heavy Duty Laundry Detergent (5 Kg)",
+        "quantity": 2,
+        "originalPrice": 399.0,
+        "unitPrice": 399.0,
+        "discountPerUnit": 0,
+        "subtotal": 798.0,
         "isShortage": false
       },
       {
-        "productId": "prod_hl_1",
-        "productName": "Premium Cushion & Decor Set",
-        "quantity": 29,
-        "unitPrice": 85.0,
-        "subtotal": 2465.0,
+        "productId": "prod_food_2",
+        "productName": "Chakki Fresh Wheat Atta (10 Kg)",
+        "quantity": 8,
+        "originalPrice": 395.0,
+        "unitPrice": 385.0,
+        "discountPerUnit": 10,
+        "subtotal": 3080.0,
         "isShortage": false
-      }
-    ],
-    "createdAt": "2026-10-23T03:18:00",
-    "billedAt": "2026-10-23T04:05:00"
-  },
-  {
-    "id": "ord_1108",
-    "invoiceNumber": "INV-2026-1108",
-    "shopId": "shop_59",
-    "shopName": "Kannur Road Wholesale",
-    "shopAddress": "Vellayil, Kozhikode",
-    "shopPhone": "9846494111",
-    "routeId": "route_10",
-    "routeName": "Nadakkavu - Kannur Road Route",
-    "agentId": "user_agent_104",
-    "agentName": "Arun Kumar (Sales Agent)",
-    "agentUsername": "agent4",
-    "status": "BILLED",
-    "cancelReason": null,
-    "hasGst": true,
-    "gstRate": 5,
-    "gstNumber": "32AABCU9603R1ZM",
-    "netAmount": 2250.0,
-    "gstAmount": 112.5,
-    "totalAmount": 2362.5,
-    "hasShortageItems": false,
-    "shortageItemsCount": 0,
-    "items": [
+      },
       {
-        "productId": "prod_elec_7",
-        "productName": "Smart Wireless Sensor Pack",
-        "quantity": 30,
-        "unitPrice": 75.0,
-        "subtotal": 2250.0,
-        "isShortage": false
-      }
-    ],
-    "createdAt": "2026-10-23T02:48:00",
-    "billedAt": "2026-10-23T03:29:00"
-  },
-  {
-    "id": "ord_1086",
-    "invoiceNumber": "INV-2026-1086",
-    "shopId": "shop_42",
-    "shopName": "Valley View Groceries",
-    "shopAddress": "Balussery Town, Kozhikode",
-    "shopPhone": "9846692286",
-    "routeId": "route_7",
-    "routeName": "Balussery Route",
-    "agentId": "user_agent_103",
-    "agentName": "Pradeep Kumar (Sales Agent)",
-    "agentUsername": "agent3",
-    "status": "BILLED",
-    "cancelReason": null,
-    "hasGst": true,
-    "gstRate": 5,
-    "gstNumber": "32AABCU9603R1ZM",
-    "netAmount": 3513.0,
-    "gstAmount": 175.65,
-    "totalAmount": 3688.65,
-    "hasShortageItems": true,
-    "shortageItemsCount": 1,
-    "items": [
-      {
-        "productId": "prod_3",
-        "productName": "Coconut Cookies Biscuit",
+        "productId": "prod_food_8",
+        "productName": "Kashmiri Chilli Powder (1 Kg)",
         "quantity": 11,
-        "unitPrice": 120.0,
-        "subtotal": 1320.0,
+        "originalPrice": 340.0,
+        "unitPrice": 340.0,
+        "discountPerUnit": 0,
+        "subtotal": 3740.0,
         "isShortage": false
       },
       {
-        "productId": "prod_4",
-        "productName": "Roasted Cashew Nuts",
-        "quantity": 9,
-        "unitPrice": 150.0,
-        "subtotal": 1350.0,
-        "isShortage": true
-      },
-      {
-        "productId": "prod_elec_5",
-        "productName": "Study Lamp Flexible",
-        "quantity": 16,
-        "unitPrice": 11.0,
-        "subtotal": 176.0,
-        "isShortage": false
-      },
-      {
-        "productId": "prod_elec_4",
-        "productName": "Mini Blender Juicer",
-        "quantity": 29,
-        "unitPrice": 23.0,
-        "subtotal": 667.0,
+        "productId": "prod_clean_4",
+        "productName": "Toilet Bowl Power Cleaner (500ml)",
+        "quantity": 7,
+        "originalPrice": 85.0,
+        "unitPrice": 65.0,
+        "discountPerUnit": 20,
+        "subtotal": 455.0,
         "isShortage": false
       }
     ],
-    "createdAt": "2026-10-23T02:18:00",
-    "billedAt": "2026-10-23T02:36:00"
+    "createdAt": "2026-10-24T17:24:00.000Z",
+    "billedAt": null,
+    "billedBy": null
   },
   {
     "id": "ord_1006",
@@ -2788,876 +1577,364 @@ const SEED_ORDERS = [
     "shopPhone": "9846558483",
     "routeId": "route_2",
     "routeName": "Koyilandy Coastal Route",
-    "agentId": "user_agent_101",
-    "agentName": "Rahul K (Sales Agent)",
-    "agentUsername": "agent1",
-    "status": "BILLED",
+    "agentId": "user_agent_102",
+    "agentName": "Sujith M (Sales Agent)",
+    "agentUsername": "agent2",
+    "status": "PENDING",
     "cancelReason": null,
-    "hasGst": true,
-    "gstRate": 5,
-    "gstNumber": "32AABCU9603R1ZM",
-    "netAmount": 2200.0,
-    "gstAmount": 110.0,
-    "totalAmount": 2310.0,
+    "isGst": false,
+    "gstRate": 0,
+    "gstNumber": "",
+    "subtotalAmount": 2380.0,
+    "discountAmount": 0,
+    "gstAmount": 0.0,
+    "totalAmount": 2380.0,
     "hasShortageItems": false,
     "shortageItemsCount": 0,
     "items": [
       {
-        "productId": "prod_elec_1",
-        "productName": "Philips Hair dryer 200",
-        "quantity": 20,
-        "unitPrice": 110.0,
-        "subtotal": 2200.0,
-        "isShortage": false
-      }
-    ],
-    "createdAt": "2026-10-23T02:16:00",
-    "billedAt": "2026-10-23T02:53:00"
-  },
-  {
-    "id": "ord_1123",
-    "invoiceNumber": "INV-2026-1123",
-    "shopId": "shop_30",
-    "shopName": "Malabar Coast Retailers",
-    "shopAddress": "Vadakara Commercial Center, Kozhikode",
-    "shopPhone": "9846662325",
-    "routeId": "route_5",
-    "routeName": "Vadakara Highway Route",
-    "agentId": "user_agent_105",
-    "agentName": "Manoj V (Sales Agent)",
-    "agentUsername": "agent5",
-    "status": "BILLED",
-    "cancelReason": null,
-    "hasGst": true,
-    "gstRate": 18,
-    "gstNumber": "32AABCU9603R1ZM",
-    "netAmount": 4500.0,
-    "gstAmount": 810.0,
-    "totalAmount": 5310.0,
-    "hasShortageItems": true,
-    "shortageItemsCount": 1,
-    "items": [
-      {
-        "productId": "prod_4",
-        "productName": "Roasted Cashew Nuts",
-        "quantity": 17,
-        "unitPrice": 150.0,
-        "subtotal": 2550.0,
-        "isShortage": true
-      },
-      {
-        "productId": "prod_elec_2",
-        "productName": "HD Smart Tv T4501",
-        "quantity": 1,
-        "unitPrice": 1950.0,
-        "subtotal": 1950.0,
-        "isShortage": false
-      }
-    ],
-    "createdAt": "2026-10-23T01:43:00",
-    "billedAt": "2026-10-23T02:05:00"
-  },
-  {
-    "id": "ord_1098",
-    "invoiceNumber": "INV-2026-1098",
-    "shopId": "shop_30",
-    "shopName": "Malabar Coast Retailers",
-    "shopAddress": "Vadakara Commercial Center, Kozhikode",
-    "shopPhone": "9846662325",
-    "routeId": "route_5",
-    "routeName": "Vadakara Highway Route",
-    "agentId": "user_agent_103",
-    "agentName": "Pradeep Kumar (Sales Agent)",
-    "agentUsername": "agent3",
-    "status": "BILLED",
-    "cancelReason": null,
-    "hasGst": true,
-    "gstRate": 5,
-    "gstNumber": "32AABCU9603R1ZM",
-    "netAmount": 5875.0,
-    "gstAmount": 293.75,
-    "totalAmount": 6168.75,
-    "hasShortageItems": true,
-    "shortageItemsCount": 1,
-    "items": [
-      {
-        "productId": "prod_6",
-        "productName": "Crispy Butter Rusk",
-        "quantity": 26,
-        "unitPrice": 50.0,
-        "subtotal": 1300.0,
-        "isShortage": false
-      },
-      {
-        "productId": "prod_elec_2",
-        "productName": "HD Smart Tv T4501",
-        "quantity": 1,
-        "unitPrice": 1950.0,
-        "subtotal": 1950.0,
-        "isShortage": false
-      },
-      {
-        "productId": "prod_4",
-        "productName": "Roasted Cashew Nuts",
-        "quantity": 9,
-        "unitPrice": 150.0,
-        "subtotal": 1350.0,
-        "isShortage": true
-      },
-      {
-        "productId": "prod_hl_1",
-        "productName": "Premium Cushion & Decor Set",
-        "quantity": 15,
+        "productId": "prod_clean_4",
+        "productName": "Toilet Bowl Power Cleaner (500ml)",
+        "quantity": 5,
+        "originalPrice": 85.0,
         "unitPrice": 85.0,
-        "subtotal": 1275.0,
+        "discountPerUnit": 0,
+        "subtotal": 425.0,
+        "isShortage": false
+      },
+      {
+        "productId": "prod_clean_3",
+        "productName": "Pine Disinfectant Floor Cleaner (5L)",
+        "quantity": 4,
+        "originalPrice": 380.0,
+        "unitPrice": 380.0,
+        "discountPerUnit": 0,
+        "subtotal": 1520.0,
+        "isShortage": false
+      },
+      {
+        "productId": "prod_clean_2",
+        "productName": "Dishwash Gel Lemon Fresh (1 Litre)",
+        "quantity": 3,
+        "originalPrice": 145.0,
+        "unitPrice": 145.0,
+        "discountPerUnit": 0,
+        "subtotal": 435.0,
         "isShortage": false
       }
     ],
-    "createdAt": "2026-10-22T09:00:00",
-    "billedAt": "2026-10-22T09:41:00"
+    "createdAt": "2026-10-24T17:44:00.000Z",
+    "billedAt": null,
+    "billedBy": null
   },
   {
-    "id": "ord_1048",
-    "invoiceNumber": "INV-2026-1048",
-    "shopId": "shop_58",
-    "shopName": "Pavangad Super Store",
-    "shopAddress": "Pavangad, Kozhikode",
-    "shopPhone": "9846200553",
-    "routeId": "route_10",
-    "routeName": "Nadakkavu - Kannur Road Route",
-    "agentId": "user_agent_101",
-    "agentName": "Rahul K (Sales Agent)",
-    "agentUsername": "agent1",
-    "status": "BILLED",
+    "id": "ord_1007",
+    "invoiceNumber": "INV-2026-1007",
+    "shopId": "shop_41",
+    "shopName": "New Kerala Store",
+    "shopAddress": "Ulliyeri, Kozhikode",
+    "shopPhone": "9846993607",
+    "routeId": "route_7",
+    "routeName": "Balussery Route",
+    "agentId": "user_agent_102",
+    "agentName": "Sujith M (Sales Agent)",
+    "agentUsername": "agent2",
+    "status": "PENDING",
     "cancelReason": null,
-    "hasGst": true,
-    "gstRate": 5,
-    "gstNumber": "32AABCU9603R1ZM",
-    "netAmount": 4068.0,
-    "gstAmount": 203.4,
-    "totalAmount": 4271.4,
+    "isGst": false,
+    "gstRate": 0,
+    "gstNumber": "",
+    "subtotalAmount": 5180.0,
+    "discountAmount": 250,
+    "gstAmount": 0.0,
+    "totalAmount": 5180.0,
     "hasShortageItems": false,
     "shortageItemsCount": 0,
     "items": [
       {
-        "productId": "prod_elec_2",
-        "productName": "HD Smart Tv T4501",
-        "quantity": 1,
-        "unitPrice": 1950.0,
-        "subtotal": 1950.0,
+        "productId": "prod_clean_3",
+        "productName": "Pine Disinfectant Floor Cleaner (5L)",
+        "quantity": 11,
+        "originalPrice": 380.0,
+        "unitPrice": 380.0,
+        "discountPerUnit": 0,
+        "subtotal": 4180.0,
         "isShortage": false
       },
       {
-        "productId": "prod_elec_6",
-        "productName": "Mic Wireless Clip On",
-        "quantity": 2,
-        "unitPrice": 921.0,
-        "subtotal": 1842.0,
-        "isShortage": false
-      },
-      {
-        "productId": "prod_elec_4",
-        "productName": "Mini Blender Juicer",
-        "quantity": 12,
-        "unitPrice": 23.0,
-        "subtotal": 276.0,
+        "productId": "prod_clean_8",
+        "productName": "Bleach & Stain Remover (1 Litre)",
+        "quantity": 10,
+        "originalPrice": 125.0,
+        "unitPrice": 100.0,
+        "discountPerUnit": 25,
+        "subtotal": 1000.0,
         "isShortage": false
       }
     ],
-    "createdAt": "2026-10-22T08:20:00",
-    "billedAt": "2026-10-22T09:09:00"
+    "createdAt": "2026-10-24T15:48:00.000Z",
+    "billedAt": null,
+    "billedBy": null
   },
   {
-    "id": "ord_1088",
-    "invoiceNumber": "INV-2026-1088",
-    "shopId": "shop_48",
-    "shopName": "Cyberpark Daily Needs",
-    "shopAddress": "Kunnamangalam, Kozhikode",
-    "shopPhone": "9846769675",
-    "routeId": "route_8",
-    "routeName": "Kunnamangalam Metro Route",
-    "agentId": "user_agent_103",
-    "agentName": "Pradeep Kumar (Sales Agent)",
-    "agentUsername": "agent3",
-    "status": "BILLED",
-    "cancelReason": null,
-    "hasGst": true,
-    "gstRate": 12,
-    "gstNumber": "32AABCU9603R1ZM",
-    "netAmount": 5235.0,
-    "gstAmount": 628.2,
-    "totalAmount": 5863.2,
-    "hasShortageItems": false,
-    "shortageItemsCount": 0,
-    "items": [
-      {
-        "productId": "prod_2",
-        "productName": "Kerala Spicy Mixture (Premium)",
-        "quantity": 40,
-        "unitPrice": 65.0,
-        "subtotal": 2600.0,
-        "isShortage": false
-      },
-      {
-        "productId": "prod_hl_1",
-        "productName": "Premium Cushion & Decor Set",
-        "quantity": 31,
-        "unitPrice": 85.0,
-        "subtotal": 2635.0,
-        "isShortage": false
-      }
-    ],
-    "createdAt": "2026-10-22T07:44:00",
-    "billedAt": "2026-10-22T08:17:00"
-  },
-  {
-    "id": "ord_1092",
-    "invoiceNumber": "INV-2026-1092",
+    "id": "ord_1008",
+    "invoiceNumber": "INV-2026-1008",
     "shopId": "shop_44",
     "shopName": "Medical College Corner Store",
     "shopAddress": "Medical College, Kozhikode",
     "shopPhone": "9846923285",
     "routeId": "route_8",
     "routeName": "Kunnamangalam Metro Route",
-    "agentId": "user_agent_103",
-    "agentName": "Pradeep Kumar (Sales Agent)",
-    "agentUsername": "agent3",
-    "status": "BILLED",
-    "cancelReason": null,
-    "hasGst": true,
-    "gstRate": 5,
-    "gstNumber": "32AABCU9603R1ZM",
-    "netAmount": 1725.0,
-    "gstAmount": 86.25,
-    "totalAmount": 1811.25,
-    "hasShortageItems": false,
-    "shortageItemsCount": 0,
-    "items": [
-      {
-        "productId": "prod_elec_7",
-        "productName": "Smart Wireless Sensor Pack",
-        "quantity": 23,
-        "unitPrice": 75.0,
-        "subtotal": 1725.0,
-        "isShortage": false
-      }
-    ],
-    "createdAt": "2026-10-22T07:12:00",
-    "billedAt": "2026-10-22T08:07:00"
-  },
-  {
-    "id": "ord_1022",
-    "invoiceNumber": "INV-2026-1022",
-    "shopId": "shop_15",
-    "shopName": "Chaliyam Fresh Provisions",
-    "shopAddress": "Pantheerankavu, Kozhikode",
-    "shopPhone": "9846724817",
-    "routeId": "route_3",
-    "routeName": "Feroke - Ramanattukara Route",
-    "agentId": "user_agent_101",
-    "agentName": "Rahul K (Sales Agent)",
-    "agentUsername": "agent1",
-    "status": "BILLED",
-    "cancelReason": null,
-    "hasGst": false,
-    "gstRate": 0,
-    "gstNumber": "",
-    "netAmount": 5752.0,
-    "gstAmount": 0.0,
-    "totalAmount": 5752.0,
-    "hasShortageItems": true,
-    "shortageItemsCount": 2,
-    "items": [
-      {
-        "productId": "prod_4",
-        "productName": "Roasted Cashew Nuts",
-        "quantity": 13,
-        "unitPrice": 150.0,
-        "subtotal": 1950.0,
-        "isShortage": true
-      },
-      {
-        "productId": "prod_5",
-        "productName": "Pineapple Halwa (Calicut Special)",
-        "quantity": 14,
-        "unitPrice": 140.0,
-        "subtotal": 1960.0,
-        "isShortage": true
-      },
-      {
-        "productId": "prod_elec_6",
-        "productName": "Mic Wireless Clip On",
-        "quantity": 2,
-        "unitPrice": 921.0,
-        "subtotal": 1842.0,
-        "isShortage": false
-      }
-    ],
-    "createdAt": "2026-10-22T04:04:00",
-    "billedAt": "2026-10-22T04:50:00"
-  },
-  {
-    "id": "ord_1038",
-    "invoiceNumber": "INV-2026-1038",
-    "shopId": "shop_40",
-    "shopName": "Evergreen Daily Market",
-    "shopAddress": "Atholi, Kozhikode",
-    "shopPhone": "9846140869",
-    "routeId": "route_7",
-    "routeName": "Balussery Route",
-    "agentId": "user_agent_101",
-    "agentName": "Rahul K (Sales Agent)",
-    "agentUsername": "agent1",
-    "status": "BILLED",
-    "cancelReason": null,
-    "hasGst": true,
-    "gstRate": 12,
-    "gstNumber": "32AABCU9603R1ZM",
-    "netAmount": 5526.0,
-    "gstAmount": 663.12,
-    "totalAmount": 6189.12,
-    "hasShortageItems": false,
-    "shortageItemsCount": 0,
-    "items": [
-      {
-        "productId": "prod_elec_6",
-        "productName": "Mic Wireless Clip On",
-        "quantity": 6,
-        "unitPrice": 921.0,
-        "subtotal": 5526.0,
-        "isShortage": false
-      }
-    ],
-    "createdAt": "2026-10-21T08:52:00",
-    "billedAt": "2026-10-21T09:33:00"
-  },
-  {
-    "id": "ord_1030",
-    "invoiceNumber": "INV-2026-1030",
-    "shopId": "shop_6",
-    "shopName": "City Centre Mart",
-    "shopAddress": "Mavoor Road, Kozhikode",
-    "shopPhone": "9846876838",
-    "routeId": "route_1",
-    "routeName": "Calicut City Route",
-    "agentId": "user_agent_101",
-    "agentName": "Rahul K (Sales Agent)",
-    "agentUsername": "agent1",
-    "status": "BILLED",
-    "cancelReason": null,
-    "hasGst": true,
-    "gstRate": 5,
-    "gstNumber": "32AABCU9603R1ZM",
-    "netAmount": 650.0,
-    "gstAmount": 32.5,
-    "totalAmount": 682.5,
-    "hasShortageItems": false,
-    "shortageItemsCount": 0,
-    "items": [
-      {
-        "productId": "prod_elec_3",
-        "productName": "Smart Indoor CCTV",
-        "quantity": 13,
-        "unitPrice": 50.0,
-        "subtotal": 650.0,
-        "isShortage": false
-      }
-    ],
-    "createdAt": "2026-10-21T06:18:00",
-    "billedAt": "2026-10-21T07:18:00"
-  },
-  {
-    "id": "ord_1072",
-    "invoiceNumber": "INV-2026-1072",
-    "shopId": "shop_33",
-    "shopName": "Hilltop Fresh Mart",
-    "shopAddress": "Adivaram, Kozhikode",
-    "shopPhone": "9846697609",
-    "routeId": "route_6",
-    "routeName": "Thamarassery Hill Route",
-    "agentId": "user_agent_102",
-    "agentName": "Sujith M (Sales Agent)",
-    "agentUsername": "agent2",
-    "status": "BILLED",
-    "cancelReason": null,
-    "hasGst": true,
-    "gstRate": 5,
-    "gstNumber": "32AABCU9603R1ZM",
-    "netAmount": 1190.0,
-    "gstAmount": 59.5,
-    "totalAmount": 1249.5,
-    "hasShortageItems": false,
-    "shortageItemsCount": 0,
-    "items": [
-      {
-        "productId": "prod_hl_1",
-        "productName": "Premium Cushion & Decor Set",
-        "quantity": 14,
-        "unitPrice": 85.0,
-        "subtotal": 1190.0,
-        "isShortage": false
-      }
-    ],
-    "createdAt": "2026-10-21T04:25:00",
-    "billedAt": "2026-10-21T04:51:00"
-  },
-  {
-    "id": "ord_1137",
-    "invoiceNumber": "INV-2026-1137",
-    "shopId": "shop_39",
-    "shopName": "Ulliyeri Central Store",
-    "shopAddress": "Balussery Town, Kozhikode",
-    "shopPhone": "9846813344",
-    "routeId": "route_7",
-    "routeName": "Balussery Route",
     "agentId": "user_agent_106",
     "agentName": "Nikhil Raj (Sales Agent)",
     "agentUsername": "agent6",
-    "status": "BILLED",
+    "status": "PENDING",
     "cancelReason": null,
-    "hasGst": false,
+    "isGst": false,
     "gstRate": 0,
     "gstNumber": "",
-    "netAmount": 3169.0,
+    "subtotalAmount": 10887.0,
+    "discountAmount": 110,
     "gstAmount": 0.0,
-    "totalAmount": 3169.0,
-    "hasShortageItems": false,
-    "shortageItemsCount": 0,
+    "totalAmount": 10887.0,
+    "hasShortageItems": true,
+    "shortageItemsCount": 1,
     "items": [
       {
-        "productId": "prod_elec_4",
-        "productName": "Mini Blender Juicer",
+        "productId": "prod_food_9",
+        "productName": "Calicut Black Halwa (1 Kg Box)",
+        "quantity": 8,
+        "originalPrice": 290.0,
+        "unitPrice": 285.0,
+        "discountPerUnit": 5,
+        "subtotal": 2280.0,
+        "isShortage": true
+      },
+      {
+        "productId": "prod_clean_1",
+        "productName": "Heavy Duty Laundry Detergent (5 Kg)",
         "quantity": 13,
-        "unitPrice": 23.0,
-        "subtotal": 299.0,
+        "originalPrice": 399.0,
+        "unitPrice": 399.0,
+        "discountPerUnit": 0,
+        "subtotal": 5187.0,
         "isShortage": false
       },
       {
-        "productId": "prod_3",
-        "productName": "Coconut Cookies Biscuit",
-        "quantity": 12,
-        "unitPrice": 120.0,
-        "subtotal": 1440.0,
-        "isShortage": false
-      },
-      {
-        "productId": "prod_elec_1",
-        "productName": "Philips Hair dryer 200",
-        "quantity": 13,
-        "unitPrice": 110.0,
-        "subtotal": 1430.0,
-        "isShortage": false
-      }
-    ],
-    "createdAt": "2026-10-21T03:49:00",
-    "billedAt": "2026-10-21T04:23:00"
-  },
-  {
-    "id": "ord_1113",
-    "invoiceNumber": "INV-2026-1113",
-    "shopId": "shop_29",
-    "shopName": "Grand Bazaar Provisions",
-    "shopAddress": "Iringal, Kozhikode",
-    "shopPhone": "9846706156",
-    "routeId": "route_5",
-    "routeName": "Vadakara Highway Route",
-    "agentId": "user_agent_104",
-    "agentName": "Arun Kumar (Sales Agent)",
-    "agentUsername": "agent4",
-    "status": "BILLED",
-    "cancelReason": null,
-    "hasGst": true,
-    "gstRate": 18,
-    "gstNumber": "32AABCU9603R1ZM",
-    "netAmount": 176.0,
-    "gstAmount": 31.68,
-    "totalAmount": 207.68,
-    "hasShortageItems": false,
-    "shortageItemsCount": 0,
-    "items": [
-      {
-        "productId": "prod_elec_5",
-        "productName": "Study Lamp Flexible",
-        "quantity": 16,
-        "unitPrice": 11.0,
-        "subtotal": 176.0,
-        "isShortage": false
-      }
-    ],
-    "createdAt": "2026-10-21T02:18:00",
-    "billedAt": "2026-10-21T02:42:00"
-  },
-  {
-    "id": "ord_1047",
-    "invoiceNumber": "INV-2026-1047",
-    "shopId": "shop_23",
-    "shopName": "Meenchanda Daily Needs",
-    "shopAddress": "Kallayi, Kozhikode",
-    "shopPhone": "9846747392",
-    "routeId": "route_4",
-    "routeName": "Beypore Port Route",
-    "agentId": "user_agent_101",
-    "agentName": "Rahul K (Sales Agent)",
-    "agentUsername": "agent1",
-    "status": "BILLED",
-    "cancelReason": null,
-    "hasGst": true,
-    "gstRate": 18,
-    "gstNumber": "32AABCU9603R1ZM",
-    "netAmount": 4840.0,
-    "gstAmount": 871.2,
-    "totalAmount": 5711.2,
-    "hasShortageItems": false,
-    "shortageItemsCount": 0,
-    "items": [
-      {
-        "productId": "prod_hl_1",
-        "productName": "Premium Cushion & Decor Set",
-        "quantity": 34,
-        "unitPrice": 85.0,
-        "subtotal": 2890.0,
-        "isShortage": false
-      },
-      {
-        "productId": "prod_elec_2",
-        "productName": "HD Smart Tv T4501",
-        "quantity": 1,
-        "unitPrice": 1950.0,
-        "subtotal": 1950.0,
-        "isShortage": false
-      }
-    ],
-    "createdAt": "2026-10-20T09:21:00",
-    "billedAt": "2026-10-20T10:02:00"
-  },
-  {
-    "id": "ord_1069",
-    "invoiceNumber": "INV-2026-1069",
-    "shopId": "shop_23",
-    "shopName": "Meenchanda Daily Needs",
-    "shopAddress": "Kallayi, Kozhikode",
-    "shopPhone": "9846747392",
-    "routeId": "route_4",
-    "routeName": "Beypore Port Route",
-    "agentId": "user_agent_102",
-    "agentName": "Sujith M (Sales Agent)",
-    "agentUsername": "agent2",
-    "status": "BILLED",
-    "cancelReason": null,
-    "hasGst": true,
-    "gstRate": 18,
-    "gstNumber": "32AABCU9603R1ZM",
-    "netAmount": 4112.0,
-    "gstAmount": 740.16,
-    "totalAmount": 4852.16,
-    "hasShortageItems": false,
-    "shortageItemsCount": 0,
-    "items": [
-      {
-        "productId": "prod_2",
-        "productName": "Kerala Spicy Mixture (Premium)",
-        "quantity": 20,
-        "unitPrice": 65.0,
-        "subtotal": 1300.0,
-        "isShortage": false
-      },
-      {
-        "productId": "prod_elec_1",
-        "productName": "Philips Hair dryer 200",
-        "quantity": 12,
-        "unitPrice": 110.0,
+        "productId": "prod_food_4",
+        "productName": "Pure Coconut Oil Special (1L)",
+        "quantity": 6,
+        "originalPrice": 220.0,
+        "unitPrice": 220.0,
+        "discountPerUnit": 0,
         "subtotal": 1320.0,
         "isShortage": false
       },
       {
-        "productId": "prod_1",
-        "productName": "Malabar Banana Chips (Special)",
-        "quantity": 17,
-        "unitPrice": 80.0,
-        "subtotal": 1360.0,
-        "isShortage": false
-      },
-      {
-        "productId": "prod_elec_5",
-        "productName": "Study Lamp Flexible",
-        "quantity": 12,
-        "unitPrice": 11.0,
-        "subtotal": 132.0,
+        "productId": "prod_food_5",
+        "productName": "Malabar Special Banana Chips (500g)",
+        "quantity": 14,
+        "originalPrice": 155.0,
+        "unitPrice": 150.0,
+        "discountPerUnit": 5,
+        "subtotal": 2100.0,
         "isShortage": false
       }
     ],
-    "createdAt": "2026-10-20T07:43:00",
-    "billedAt": "2026-10-20T08:41:00"
+    "createdAt": "2026-10-24T10:53:00.000Z",
+    "billedAt": null,
+    "billedBy": null
   },
   {
-    "id": "ord_1125",
-    "invoiceNumber": "INV-2026-1125",
-    "shopId": "shop_3",
-    "shopName": "SM Hyper Supermarket",
-    "shopAddress": "SM Street, Kozhikode",
-    "shopPhone": "9846718896",
-    "routeId": "route_1",
-    "routeName": "Calicut City Route",
-    "agentId": "user_agent_105",
-    "agentName": "Manoj V (Sales Agent)",
-    "agentUsername": "agent5",
-    "status": "BILLED",
+    "id": "ord_1009",
+    "invoiceNumber": "INV-2026-1009",
+    "shopId": "shop_54",
+    "shopName": "Gold Crest Provisions",
+    "shopAddress": "Koduvally Market, Kozhikode",
+    "shopPhone": "9846435145",
+    "routeId": "route_9",
+    "routeName": "Koduvally Gold Market Route",
+    "agentId": "user_agent_106",
+    "agentName": "Nikhil Raj (Sales Agent)",
+    "agentUsername": "agent6",
+    "status": "PENDING",
     "cancelReason": null,
-    "hasGst": false,
-    "gstRate": 0,
-    "gstNumber": "",
-    "netAmount": 1200.0,
-    "gstAmount": 0.0,
-    "totalAmount": 1200.0,
+    "isGst": true,
+    "gstRate": 5,
+    "gstNumber": "32AABCS6038B1Z4",
+    "subtotalAmount": 2110.0,
+    "discountAmount": 350,
+    "gstAmount": 105.5,
+    "totalAmount": 2215.5,
     "hasShortageItems": false,
     "shortageItemsCount": 0,
     "items": [
       {
-        "productId": "prod_6",
-        "productName": "Crispy Butter Rusk",
-        "quantity": 24,
-        "unitPrice": 50.0,
-        "subtotal": 1200.0,
+        "productId": "prod_food_5",
+        "productName": "Malabar Special Banana Chips (500g)",
+        "quantity": 14,
+        "originalPrice": 155.0,
+        "unitPrice": 130.0,
+        "discountPerUnit": 25,
+        "subtotal": 1820.0,
+        "isShortage": false
+      },
+      {
+        "productId": "prod_clean_2",
+        "productName": "Dishwash Gel Lemon Fresh (1 Litre)",
+        "quantity": 2,
+        "originalPrice": 145.0,
+        "unitPrice": 145.0,
+        "discountPerUnit": 0,
+        "subtotal": 290.0,
         "isShortage": false
       }
     ],
-    "createdAt": "2026-10-20T07:22:00",
-    "billedAt": "2026-10-20T08:09:00"
+    "createdAt": "2026-10-24T17:48:00.000Z",
+    "billedAt": null,
+    "billedBy": null
   },
   {
-    "id": "ord_1117",
-    "invoiceNumber": "INV-2026-1117",
-    "shopId": "shop_19",
-    "shopName": "Beypore Port Provisions",
-    "shopAddress": "Kallayi, Kozhikode",
-    "shopPhone": "9846327681",
-    "routeId": "route_4",
-    "routeName": "Beypore Port Route",
-    "agentId": "user_agent_104",
-    "agentName": "Arun Kumar (Sales Agent)",
-    "agentUsername": "agent4",
-    "status": "BILLED",
-    "cancelReason": null,
-    "hasGst": true,
-    "gstRate": 18,
-    "gstNumber": "32AABCU9603R1ZM",
-    "netAmount": 4910.0,
-    "gstAmount": 883.8,
-    "totalAmount": 5793.8,
-    "hasShortageItems": false,
-    "shortageItemsCount": 0,
-    "items": [
-      {
-        "productId": "prod_elec_3",
-        "productName": "Smart Indoor CCTV",
-        "quantity": 25,
-        "unitPrice": 50.0,
-        "subtotal": 1250.0,
-        "isShortage": false
-      },
-      {
-        "productId": "prod_6",
-        "productName": "Crispy Butter Rusk",
-        "quantity": 25,
-        "unitPrice": 50.0,
-        "subtotal": 1250.0,
-        "isShortage": false
-      },
-      {
-        "productId": "prod_hl_2",
-        "productName": "Living Room Storage Organizer",
-        "quantity": 10,
-        "unitPrice": 120.0,
-        "subtotal": 1200.0,
-        "isShortage": false
-      },
-      {
-        "productId": "prod_elec_1",
-        "productName": "Philips Hair dryer 200",
-        "quantity": 11,
-        "unitPrice": 110.0,
-        "subtotal": 1210.0,
-        "isShortage": false
-      }
-    ],
-    "createdAt": "2026-10-20T05:19:00",
-    "billedAt": "2026-10-20T05:34:00"
-  },
-  {
-    "id": "ord_1093",
-    "invoiceNumber": "INV-2026-1093",
+    "id": "ord_1010",
+    "invoiceNumber": "INV-2026-1010",
     "shopId": "shop_4",
     "shopName": "Metro Bakers & Cafe",
     "shopAddress": "Mananchira, Kozhikode",
     "shopPhone": "9846180114",
     "routeId": "route_1",
     "routeName": "Calicut City Route",
-    "agentId": "user_agent_103",
-    "agentName": "Pradeep Kumar (Sales Agent)",
-    "agentUsername": "agent3",
-    "status": "BILLED",
-    "cancelReason": null,
-    "hasGst": false,
-    "gstRate": 0,
-    "gstNumber": "",
-    "netAmount": 550.0,
-    "gstAmount": 0.0,
-    "totalAmount": 550.0,
-    "hasShortageItems": false,
-    "shortageItemsCount": 0,
-    "items": [
-      {
-        "productId": "prod_6",
-        "productName": "Crispy Butter Rusk",
-        "quantity": 11,
-        "unitPrice": 50.0,
-        "subtotal": 550.0,
-        "isShortage": false
-      }
-    ],
-    "createdAt": "2026-10-19T10:02:00",
-    "billedAt": "2026-10-19T10:30:00"
-  },
-  {
-    "id": "ord_1112",
-    "invoiceNumber": "INV-2026-1112",
-    "shopId": "shop_53",
-    "shopName": "Prestige Food Point",
-    "shopAddress": "Kakkodi, Kozhikode",
-    "shopPhone": "9846876125",
-    "routeId": "route_9",
-    "routeName": "Koduvally Gold Market Route",
-    "agentId": "user_agent_104",
-    "agentName": "Arun Kumar (Sales Agent)",
-    "agentUsername": "agent4",
-    "status": "BILLED",
-    "cancelReason": null,
-    "hasGst": false,
-    "gstRate": 0,
-    "gstNumber": "",
-    "netAmount": 529.0,
-    "gstAmount": 0.0,
-    "totalAmount": 529.0,
-    "hasShortageItems": false,
-    "shortageItemsCount": 0,
-    "items": [
-      {
-        "productId": "prod_elec_4",
-        "productName": "Mini Blender Juicer",
-        "quantity": 23,
-        "unitPrice": 23.0,
-        "subtotal": 529.0,
-        "isShortage": false
-      }
-    ],
-    "createdAt": "2026-10-19T08:44:00",
-    "billedAt": "2026-10-19T09:11:00"
-  },
-  {
-    "id": "ord_1116",
-    "invoiceNumber": "INV-2026-1116",
-    "shopId": "shop_22",
-    "shopName": "Arakkinar Super Store",
-    "shopAddress": "Beypore Harbour, Kozhikode",
-    "shopPhone": "9846654497",
-    "routeId": "route_4",
-    "routeName": "Beypore Port Route",
-    "agentId": "user_agent_104",
-    "agentName": "Arun Kumar (Sales Agent)",
-    "agentUsername": "agent4",
-    "status": "BILLED",
-    "cancelReason": null,
-    "hasGst": true,
-    "gstRate": 12,
-    "gstNumber": "32AABCU9603R1ZM",
-    "netAmount": 5080.0,
-    "gstAmount": 609.6,
-    "totalAmount": 5689.6,
-    "hasShortageItems": true,
-    "shortageItemsCount": 1,
-    "items": [
-      {
-        "productId": "prod_4",
-        "productName": "Roasted Cashew Nuts",
-        "quantity": 17,
-        "unitPrice": 150.0,
-        "subtotal": 2550.0,
-        "isShortage": true
-      },
-      {
-        "productId": "prod_elec_1",
-        "productName": "Philips Hair dryer 200",
-        "quantity": 23,
-        "unitPrice": 110.0,
-        "subtotal": 2530.0,
-        "isShortage": false
-      }
-    ],
-    "createdAt": "2026-10-19T06:01:00",
-    "billedAt": "2026-10-19T06:28:00"
-  },
-  {
-    "id": "ord_1068",
-    "invoiceNumber": "INV-2026-1068",
-    "shopId": "shop_28",
-    "shopName": "Kottakkal Agencies Vadakara",
-    "shopAddress": "Payyoli, Kozhikode",
-    "shopPhone": "9846266752",
-    "routeId": "route_5",
-    "routeName": "Vadakara Highway Route",
     "agentId": "user_agent_102",
     "agentName": "Sujith M (Sales Agent)",
     "agentUsername": "agent2",
     "status": "BILLED",
     "cancelReason": null,
-    "hasGst": true,
-    "gstRate": 12,
-    "gstNumber": "32AABCU9603R1ZM",
-    "netAmount": 4921.0,
-    "gstAmount": 590.52,
-    "totalAmount": 5511.52,
+    "isGst": false,
+    "gstRate": 0,
+    "gstNumber": "",
+    "subtotalAmount": 11985.0,
+    "discountAmount": 250,
+    "gstAmount": 0.0,
+    "totalAmount": 11985.0,
     "hasShortageItems": false,
     "shortageItemsCount": 0,
     "items": [
       {
-        "productId": "prod_elec_6",
-        "productName": "Mic Wireless Clip On",
-        "quantity": 1,
-        "unitPrice": 921.0,
-        "subtotal": 921.0,
+        "productId": "prod_clean_6",
+        "productName": "Antibacterial Handwash Refill (5L)",
+        "quantity": 12,
+        "originalPrice": 440.0,
+        "unitPrice": 440.0,
+        "discountPerUnit": 0,
+        "subtotal": 5280.0,
         "isShortage": false
       },
       {
-        "productId": "prod_elec_3",
-        "productName": "Smart Indoor CCTV",
-        "quantity": 27,
-        "unitPrice": 50.0,
-        "subtotal": 1350.0,
+        "productId": "prod_food_3",
+        "productName": "Refined Sunflower Cooking Oil (1L)",
+        "quantity": 10,
+        "originalPrice": 138.0,
+        "unitPrice": 113.0,
+        "discountPerUnit": 25,
+        "subtotal": 1130.0,
         "isShortage": false
       },
       {
-        "productId": "prod_6",
-        "productName": "Crispy Butter Rusk",
-        "quantity": 27,
-        "unitPrice": 50.0,
-        "subtotal": 1350.0,
+        "productId": "prod_food_5",
+        "productName": "Malabar Special Banana Chips (500g)",
+        "quantity": 15,
+        "originalPrice": 155.0,
+        "unitPrice": 155.0,
+        "discountPerUnit": 0,
+        "subtotal": 2325.0,
         "isShortage": false
       },
       {
-        "productId": "prod_2",
-        "productName": "Kerala Spicy Mixture (Premium)",
-        "quantity": 20,
-        "unitPrice": 65.0,
-        "subtotal": 1300.0,
+        "productId": "prod_clean_7",
+        "productName": "Spin Mop with Stainless Bucket",
+        "quantity": 5,
+        "originalPrice": 650.0,
+        "unitPrice": 650.0,
+        "discountPerUnit": 0,
+        "subtotal": 3250.0,
         "isShortage": false
       }
     ],
-    "createdAt": "2026-10-18T07:01:00",
-    "billedAt": "2026-10-18T07:38:00"
+    "createdAt": "2026-10-24T10:15:00.000Z",
+    "billedAt": "2026-10-24T17:30:00.000Z",
+    "billedBy": "Anjali P (Billing Desk)"
   },
   {
-    "id": "ord_1100",
-    "invoiceNumber": "INV-2026-1100",
+    "id": "ord_1011",
+    "invoiceNumber": "INV-2026-1011",
+    "shopId": "shop_13",
+    "shopName": "Feroke River Mart",
+    "shopAddress": "Feroke Town, Kozhikode",
+    "shopPhone": "9846476662",
+    "routeId": "route_3",
+    "routeName": "Feroke - Ramanattukara Route",
+    "agentId": "user_agent_106",
+    "agentName": "Nikhil Raj (Sales Agent)",
+    "agentUsername": "agent6",
+    "status": "PENDING",
+    "cancelReason": null,
+    "isGst": true,
+    "gstRate": 5,
+    "gstNumber": "32AABCS2160B1Z9",
+    "subtotalAmount": 4878.0,
+    "discountAmount": 85,
+    "gstAmount": 243.9,
+    "totalAmount": 5121.9,
+    "hasShortageItems": false,
+    "shortageItemsCount": 0,
+    "items": [
+      {
+        "productId": "prod_clean_2",
+        "productName": "Dishwash Gel Lemon Fresh (1 Litre)",
+        "quantity": 5,
+        "originalPrice": 145.0,
+        "unitPrice": 130.0,
+        "discountPerUnit": 15,
+        "subtotal": 650.0,
+        "isShortage": false
+      },
+      {
+        "productId": "prod_clean_5",
+        "productName": "Glass & Shiny Surface Cleaner (500ml)",
+        "quantity": 2,
+        "originalPrice": 99.0,
+        "unitPrice": 99.0,
+        "discountPerUnit": 0,
+        "subtotal": 198.0,
+        "isShortage": false
+      },
+      {
+        "productId": "prod_clean_7",
+        "productName": "Spin Mop with Stainless Bucket",
+        "quantity": 5,
+        "originalPrice": 650.0,
+        "unitPrice": 650.0,
+        "discountPerUnit": 0,
+        "subtotal": 3250.0,
+        "isShortage": false
+      },
+      {
+        "productId": "prod_food_2",
+        "productName": "Chakki Fresh Wheat Atta (10 Kg)",
+        "quantity": 2,
+        "originalPrice": 395.0,
+        "unitPrice": 390.0,
+        "discountPerUnit": 5,
+        "subtotal": 780.0,
+        "isShortage": false
+      }
+    ],
+    "createdAt": "2026-10-24T13:35:00.000Z",
+    "billedAt": null,
+    "billedBy": null
+  },
+  {
+    "id": "ord_1012",
+    "invoiceNumber": "INV-2026-1012",
     "shopId": "shop_16",
     "shopName": "Modern Food World",
     "shopAddress": "Feroke Town, Kozhikode",
@@ -3669,2222 +1946,487 @@ const SEED_ORDERS = [
     "agentUsername": "agent3",
     "status": "BILLED",
     "cancelReason": null,
-    "hasGst": true,
-    "gstRate": 12,
-    "gstNumber": "32AABCU9603R1ZM",
-    "netAmount": 5471.0,
-    "gstAmount": 656.52,
-    "totalAmount": 6127.52,
-    "hasShortageItems": false,
-    "shortageItemsCount": 0,
-    "items": [
-      {
-        "productId": "prod_elec_6",
-        "productName": "Mic Wireless Clip On",
-        "quantity": 1,
-        "unitPrice": 921.0,
-        "subtotal": 921.0,
-        "isShortage": false
-      },
-      {
-        "productId": "prod_1",
-        "productName": "Malabar Banana Chips (Special)",
-        "quantity": 16,
-        "unitPrice": 80.0,
-        "subtotal": 1280.0,
-        "isShortage": false
-      },
-      {
-        "productId": "prod_hl_2",
-        "productName": "Living Room Storage Organizer",
-        "quantity": 11,
-        "unitPrice": 120.0,
-        "subtotal": 1320.0,
-        "isShortage": false
-      },
-      {
-        "productId": "prod_elec_2",
-        "productName": "HD Smart Tv T4501",
-        "quantity": 1,
-        "unitPrice": 1950.0,
-        "subtotal": 1950.0,
-        "isShortage": false
-      }
-    ],
-    "createdAt": "2026-10-18T05:18:00",
-    "billedAt": "2026-10-18T05:38:00"
-  },
-  {
-    "id": "ord_1130",
-    "invoiceNumber": "INV-2026-1130",
-    "shopId": "shop_15",
-    "shopName": "Chaliyam Fresh Provisions",
-    "shopAddress": "Pantheerankavu, Kozhikode",
-    "shopPhone": "9846724817",
-    "routeId": "route_3",
-    "routeName": "Feroke - Ramanattukara Route",
-    "agentId": "user_agent_105",
-    "agentName": "Manoj V (Sales Agent)",
-    "agentUsername": "agent5",
-    "status": "BILLED",
-    "cancelReason": null,
-    "hasGst": true,
-    "gstRate": 5,
-    "gstNumber": "32AABCU9603R1ZM",
-    "netAmount": 3253.0,
-    "gstAmount": 162.65,
-    "totalAmount": 3415.65,
-    "hasShortageItems": false,
-    "shortageItemsCount": 0,
-    "items": [
-      {
-        "productId": "prod_1",
-        "productName": "Malabar Banana Chips (Special)",
-        "quantity": 16,
-        "unitPrice": 80.0,
-        "subtotal": 1280.0,
-        "isShortage": false
-      },
-      {
-        "productId": "prod_elec_5",
-        "productName": "Study Lamp Flexible",
-        "quantity": 18,
-        "unitPrice": 11.0,
-        "subtotal": 198.0,
-        "isShortage": false
-      },
-      {
-        "productId": "prod_elec_4",
-        "productName": "Mini Blender Juicer",
-        "quantity": 25,
-        "unitPrice": 23.0,
-        "subtotal": 575.0,
-        "isShortage": false
-      },
-      {
-        "productId": "prod_hl_2",
-        "productName": "Living Room Storage Organizer",
-        "quantity": 10,
-        "unitPrice": 120.0,
-        "subtotal": 1200.0,
-        "isShortage": false
-      }
-    ],
-    "createdAt": "2026-10-17T05:00:00",
-    "billedAt": "2026-10-17T05:44:00"
-  },
-  {
-    "id": "ord_1114",
-    "invoiceNumber": "INV-2026-1114",
-    "shopId": "shop_48",
-    "shopName": "Cyberpark Daily Needs",
-    "shopAddress": "Kunnamangalam, Kozhikode",
-    "shopPhone": "9846769675",
-    "routeId": "route_8",
-    "routeName": "Kunnamangalam Metro Route",
-    "agentId": "user_agent_104",
-    "agentName": "Arun Kumar (Sales Agent)",
-    "agentUsername": "agent4",
-    "status": "BILLED",
-    "cancelReason": null,
-    "hasGst": true,
-    "gstRate": 5,
-    "gstNumber": "32AABCU9603R1ZM",
-    "netAmount": 4940.0,
-    "gstAmount": 247.0,
-    "totalAmount": 5187.0,
-    "hasShortageItems": false,
-    "shortageItemsCount": 0,
-    "items": [
-      {
-        "productId": "prod_hl_2",
-        "productName": "Living Room Storage Organizer",
-        "quantity": 10,
-        "unitPrice": 120.0,
-        "subtotal": 1200.0,
-        "isShortage": false
-      },
-      {
-        "productId": "prod_1",
-        "productName": "Malabar Banana Chips (Special)",
-        "quantity": 16,
-        "unitPrice": 80.0,
-        "subtotal": 1280.0,
-        "isShortage": false
-      },
-      {
-        "productId": "prod_6",
-        "productName": "Crispy Butter Rusk",
-        "quantity": 25,
-        "unitPrice": 50.0,
-        "subtotal": 1250.0,
-        "isShortage": false
-      },
-      {
-        "productId": "prod_elec_1",
-        "productName": "Philips Hair dryer 200",
-        "quantity": 11,
-        "unitPrice": 110.0,
-        "subtotal": 1210.0,
-        "isShortage": false
-      }
-    ],
-    "createdAt": "2026-10-17T00:45:00",
-    "billedAt": "2026-10-17T01:30:00"
-  },
-  {
-    "id": "ord_1129",
-    "invoiceNumber": "INV-2026-1129",
-    "shopId": "shop_27",
-    "shopName": "Iringal Craft & Spices",
-    "shopAddress": "Vadakara Commercial Center, Kozhikode",
-    "shopPhone": "9846534468",
-    "routeId": "route_5",
-    "routeName": "Vadakara Highway Route",
-    "agentId": "user_agent_105",
-    "agentName": "Manoj V (Sales Agent)",
-    "agentUsername": "agent5",
-    "status": "BILLED",
-    "cancelReason": null,
-    "hasGst": true,
+    "isGst": true,
     "gstRate": 18,
-    "gstNumber": "32AABCU9603R1ZM",
-    "netAmount": 4990.0,
-    "gstAmount": 898.2,
-    "totalAmount": 5888.2,
+    "gstNumber": "32AABCS2612B1Z1",
+    "subtotalAmount": 9295.0,
+    "discountAmount": 100,
+    "gstAmount": 1673.1,
+    "totalAmount": 10968.1,
     "hasShortageItems": false,
     "shortageItemsCount": 0,
     "items": [
       {
-        "productId": "prod_3",
-        "productName": "Coconut Cookies Biscuit",
-        "quantity": 21,
-        "unitPrice": 120.0,
-        "subtotal": 2520.0,
+        "productId": "prod_food_5",
+        "productName": "Malabar Special Banana Chips (500g)",
+        "quantity": 9,
+        "originalPrice": 155.0,
+        "unitPrice": 155.0,
+        "discountPerUnit": 0,
+        "subtotal": 1395.0,
         "isShortage": false
       },
       {
-        "productId": "prod_2",
-        "productName": "Kerala Spicy Mixture (Premium)",
-        "quantity": 38,
-        "unitPrice": 65.0,
-        "subtotal": 2470.0,
+        "productId": "prod_clean_6",
+        "productName": "Antibacterial Handwash Refill (5L)",
+        "quantity": 5,
+        "originalPrice": 440.0,
+        "unitPrice": 420.0,
+        "discountPerUnit": 20,
+        "subtotal": 2100.0,
+        "isShortage": false
+      },
+      {
+        "productId": "prod_food_8",
+        "productName": "Kashmiri Chilli Powder (1 Kg)",
+        "quantity": 7,
+        "originalPrice": 340.0,
+        "unitPrice": 340.0,
+        "discountPerUnit": 0,
+        "subtotal": 2380.0,
+        "isShortage": false
+      },
+      {
+        "productId": "prod_clean_3",
+        "productName": "Pine Disinfectant Floor Cleaner (5L)",
+        "quantity": 9,
+        "originalPrice": 380.0,
+        "unitPrice": 380.0,
+        "discountPerUnit": 0,
+        "subtotal": 3420.0,
         "isShortage": false
       }
     ],
-    "createdAt": "2026-10-16T09:20:00",
-    "billedAt": "2026-10-16T09:50:00"
+    "createdAt": "2026-10-24T16:23:00.000Z",
+    "billedAt": "2026-10-24T17:30:00.000Z",
+    "billedBy": "Anjali P (Billing Desk)"
   },
   {
-    "id": "ord_1024",
-    "invoiceNumber": "INV-2026-1024",
-    "shopId": "shop_59",
-    "shopName": "Kannur Road Wholesale",
-    "shopAddress": "Vellayil, Kozhikode",
-    "shopPhone": "9846494111",
-    "routeId": "route_10",
-    "routeName": "Nadakkavu - Kannur Road Route",
-    "agentId": "user_agent_101",
-    "agentName": "Rahul K (Sales Agent)",
-    "agentUsername": "agent1",
-    "status": "BILLED",
-    "cancelReason": null,
-    "hasGst": true,
-    "gstRate": 5,
-    "gstNumber": "32AABCU9603R1ZM",
-    "netAmount": 5805.0,
-    "gstAmount": 290.25,
-    "totalAmount": 6095.25,
-    "hasShortageItems": false,
-    "shortageItemsCount": 0,
-    "items": [
-      {
-        "productId": "prod_hl_2",
-        "productName": "Living Room Storage Organizer",
-        "quantity": 24,
-        "unitPrice": 120.0,
-        "subtotal": 2880.0,
-        "isShortage": false
-      },
-      {
-        "productId": "prod_2",
-        "productName": "Kerala Spicy Mixture (Premium)",
-        "quantity": 45,
-        "unitPrice": 65.0,
-        "subtotal": 2925.0,
-        "isShortage": false
-      }
-    ],
-    "createdAt": "2026-10-16T09:03:00",
-    "billedAt": "2026-10-16T10:03:00"
-  },
-  {
-    "id": "ord_1074",
-    "invoiceNumber": "INV-2026-1074",
-    "shopId": "shop_34",
-    "shopName": "Adivaram Spices Hub",
-    "shopAddress": "Koduvally, Kozhikode",
-    "shopPhone": "9846444352",
-    "routeId": "route_6",
-    "routeName": "Thamarassery Hill Route",
-    "agentId": "user_agent_102",
-    "agentName": "Sujith M (Sales Agent)",
-    "agentUsername": "agent2",
-    "status": "BILLED",
-    "cancelReason": null,
-    "hasGst": true,
-    "gstRate": 12,
-    "gstNumber": "32AABCU9603R1ZM",
-    "netAmount": 4135.0,
-    "gstAmount": 496.2,
-    "totalAmount": 4631.2,
-    "hasShortageItems": false,
-    "shortageItemsCount": 0,
-    "items": [
-      {
-        "productId": "prod_elec_7",
-        "productName": "Smart Wireless Sensor Pack",
-        "quantity": 24,
-        "unitPrice": 75.0,
-        "subtotal": 1800.0,
-        "isShortage": false
-      },
-      {
-        "productId": "prod_1",
-        "productName": "Malabar Banana Chips (Special)",
-        "quantity": 22,
-        "unitPrice": 80.0,
-        "subtotal": 1760.0,
-        "isShortage": false
-      },
-      {
-        "productId": "prod_elec_4",
-        "productName": "Mini Blender Juicer",
-        "quantity": 25,
-        "unitPrice": 23.0,
-        "subtotal": 575.0,
-        "isShortage": false
-      }
-    ],
-    "createdAt": "2026-10-16T08:47:00",
-    "billedAt": "2026-10-16T09:12:00"
-  },
-  {
-    "id": "ord_1080",
-    "invoiceNumber": "INV-2026-1080",
-    "shopId": "shop_14",
-    "shopName": "Ramanattukara Junction Store",
-    "shopAddress": "Ramanattukara, Kozhikode",
-    "shopPhone": "9846270928",
-    "routeId": "route_3",
-    "routeName": "Feroke - Ramanattukara Route",
-    "agentId": "user_agent_102",
-    "agentName": "Sujith M (Sales Agent)",
-    "agentUsername": "agent2",
-    "status": "BILLED",
-    "cancelReason": null,
-    "hasGst": true,
-    "gstRate": 12,
-    "gstNumber": "32AABCU9603R1ZM",
-    "netAmount": 2025.0,
-    "gstAmount": 243.0,
-    "totalAmount": 2268.0,
-    "hasShortageItems": false,
-    "shortageItemsCount": 0,
-    "items": [
-      {
-        "productId": "prod_elec_7",
-        "productName": "Smart Wireless Sensor Pack",
-        "quantity": 27,
-        "unitPrice": 75.0,
-        "subtotal": 2025.0,
-        "isShortage": false
-      }
-    ],
-    "createdAt": "2026-10-16T05:03:00",
-    "billedAt": "2026-10-16T05:24:00"
-  },
-  {
-    "id": "ord_1059",
-    "invoiceNumber": "INV-2026-1059",
-    "shopId": "shop_48",
-    "shopName": "Cyberpark Daily Needs",
-    "shopAddress": "Kunnamangalam, Kozhikode",
-    "shopPhone": "9846769675",
-    "routeId": "route_8",
-    "routeName": "Kunnamangalam Metro Route",
-    "agentId": "user_agent_102",
-    "agentName": "Sujith M (Sales Agent)",
-    "agentUsername": "agent2",
-    "status": "BILLED",
-    "cancelReason": null,
-    "hasGst": true,
-    "gstRate": 18,
-    "gstNumber": "32AABCU9603R1ZM",
-    "netAmount": 2948.0,
-    "gstAmount": 530.64,
-    "totalAmount": 3478.64,
-    "hasShortageItems": false,
-    "shortageItemsCount": 0,
-    "items": [
-      {
-        "productId": "prod_elec_5",
-        "productName": "Study Lamp Flexible",
-        "quantity": 28,
-        "unitPrice": 11.0,
-        "subtotal": 308.0,
-        "isShortage": false
-      },
-      {
-        "productId": "prod_1",
-        "productName": "Malabar Banana Chips (Special)",
-        "quantity": 33,
-        "unitPrice": 80.0,
-        "subtotal": 2640.0,
-        "isShortage": false
-      }
-    ],
-    "createdAt": "2026-10-16T01:09:00",
-    "billedAt": "2026-10-16T01:49:00"
-  },
-  {
-    "id": "ord_1094",
-    "invoiceNumber": "INV-2026-1094",
-    "shopId": "shop_51",
-    "shopName": "Kakkodi Junction Market",
-    "shopAddress": "Koduvally Market, Kozhikode",
-    "shopPhone": "9846949482",
-    "routeId": "route_9",
-    "routeName": "Koduvally Gold Market Route",
-    "agentId": "user_agent_103",
-    "agentName": "Pradeep Kumar (Sales Agent)",
-    "agentUsername": "agent3",
-    "status": "BILLED",
-    "cancelReason": null,
-    "hasGst": true,
-    "gstRate": 12,
-    "gstNumber": "32AABCU9603R1ZM",
-    "netAmount": 5240.0,
-    "gstAmount": 628.8,
-    "totalAmount": 5868.8,
-    "hasShortageItems": false,
-    "shortageItemsCount": 0,
-    "items": [
-      {
-        "productId": "prod_elec_1",
-        "productName": "Philips Hair dryer 200",
-        "quantity": 24,
-        "unitPrice": 110.0,
-        "subtotal": 2640.0,
-        "isShortage": false
-      },
-      {
-        "productId": "prod_2",
-        "productName": "Kerala Spicy Mixture (Premium)",
-        "quantity": 40,
-        "unitPrice": 65.0,
-        "subtotal": 2600.0,
-        "isShortage": false
-      }
-    ],
-    "createdAt": "2026-10-15T07:57:00",
-    "billedAt": "2026-10-15T08:20:00"
-  },
-  {
-    "id": "ord_1026",
-    "invoiceNumber": "INV-2026-1026",
-    "shopId": "shop_57",
-    "shopName": "Puthiyangadi Beach Mart",
-    "shopAddress": "Puthiyangadi, Kozhikode",
-    "shopPhone": "9846150549",
-    "routeId": "route_10",
-    "routeName": "Nadakkavu - Kannur Road Route",
-    "agentId": "user_agent_101",
-    "agentName": "Rahul K (Sales Agent)",
-    "agentUsername": "agent1",
-    "status": "BILLED",
-    "cancelReason": null,
-    "hasGst": true,
-    "gstRate": 12,
-    "gstNumber": "32AABCU9603R1ZM",
-    "netAmount": 5720.0,
-    "gstAmount": 686.4,
-    "totalAmount": 6406.4,
-    "hasShortageItems": true,
-    "shortageItemsCount": 1,
-    "items": [
-      {
-        "productId": "prod_5",
-        "productName": "Pineapple Halwa (Calicut Special)",
-        "quantity": 10,
-        "unitPrice": 140.0,
-        "subtotal": 1400.0,
-        "isShortage": true
-      },
-      {
-        "productId": "prod_elec_3",
-        "productName": "Smart Indoor CCTV",
-        "quantity": 29,
-        "unitPrice": 50.0,
-        "subtotal": 1450.0,
-        "isShortage": false
-      },
-      {
-        "productId": "prod_3",
-        "productName": "Coconut Cookies Biscuit",
-        "quantity": 12,
-        "unitPrice": 120.0,
-        "subtotal": 1440.0,
-        "isShortage": false
-      },
-      {
-        "productId": "prod_2",
-        "productName": "Kerala Spicy Mixture (Premium)",
-        "quantity": 22,
-        "unitPrice": 65.0,
-        "subtotal": 1430.0,
-        "isShortage": false
-      }
-    ],
-    "createdAt": "2026-10-15T04:06:00",
-    "billedAt": "2026-10-15T04:35:00"
-  },
-  {
-    "id": "ord_1070",
-    "invoiceNumber": "INV-2026-1070",
-    "shopId": "shop_19",
-    "shopName": "Beypore Port Provisions",
-    "shopAddress": "Kallayi, Kozhikode",
-    "shopPhone": "9846327681",
-    "routeId": "route_4",
-    "routeName": "Beypore Port Route",
-    "agentId": "user_agent_102",
-    "agentName": "Sujith M (Sales Agent)",
-    "agentUsername": "agent2",
-    "status": "BILLED",
-    "cancelReason": null,
-    "hasGst": false,
-    "gstRate": 0,
-    "gstNumber": "",
-    "netAmount": 2000.0,
-    "gstAmount": 0.0,
-    "totalAmount": 2000.0,
-    "hasShortageItems": false,
-    "shortageItemsCount": 0,
-    "items": [
-      {
-        "productId": "prod_1",
-        "productName": "Malabar Banana Chips (Special)",
-        "quantity": 25,
-        "unitPrice": 80.0,
-        "subtotal": 2000.0,
-        "isShortage": false
-      }
-    ],
-    "createdAt": "2026-10-14T08:07:00",
-    "billedAt": "2026-10-14T08:36:00"
-  },
-  {
-    "id": "ord_1128",
-    "invoiceNumber": "INV-2026-1128",
-    "shopId": "shop_1",
-    "shopName": "Royal Bakers & Cool Bar",
-    "shopAddress": "Palayam, Kozhikode",
-    "shopPhone": "9846384043",
-    "routeId": "route_1",
-    "routeName": "Calicut City Route",
-    "agentId": "user_agent_105",
-    "agentName": "Manoj V (Sales Agent)",
-    "agentUsername": "agent5",
-    "status": "BILLED",
-    "cancelReason": null,
-    "hasGst": false,
-    "gstRate": 0,
-    "gstNumber": "",
-    "netAmount": 5192.0,
-    "gstAmount": 0.0,
-    "totalAmount": 5192.0,
-    "hasShortageItems": false,
-    "shortageItemsCount": 0,
-    "items": [
-      {
-        "productId": "prod_elec_7",
-        "productName": "Smart Wireless Sensor Pack",
-        "quantity": 22,
-        "unitPrice": 75.0,
-        "subtotal": 1650.0,
-        "isShortage": false
-      },
-      {
-        "productId": "prod_hl_1",
-        "productName": "Premium Cushion & Decor Set",
-        "quantity": 20,
-        "unitPrice": 85.0,
-        "subtotal": 1700.0,
-        "isShortage": false
-      },
-      {
-        "productId": "prod_elec_6",
-        "productName": "Mic Wireless Clip On",
-        "quantity": 2,
-        "unitPrice": 921.0,
-        "subtotal": 1842.0,
-        "isShortage": false
-      }
-    ],
-    "createdAt": "2026-10-14T04:03:00",
-    "billedAt": "2026-10-14T04:20:00"
-  },
-  {
-    "id": "ord_1109",
-    "invoiceNumber": "INV-2026-1109",
-    "shopId": "shop_33",
-    "shopName": "Hilltop Fresh Mart",
-    "shopAddress": "Adivaram, Kozhikode",
-    "shopPhone": "9846697609",
-    "routeId": "route_6",
-    "routeName": "Thamarassery Hill Route",
-    "agentId": "user_agent_104",
-    "agentName": "Arun Kumar (Sales Agent)",
-    "agentUsername": "agent4",
-    "status": "BILLED",
-    "cancelReason": null,
-    "hasGst": false,
-    "gstRate": 0,
-    "gstNumber": "",
-    "netAmount": 5050.0,
-    "gstAmount": 0.0,
-    "totalAmount": 5050.0,
-    "hasShortageItems": false,
-    "shortageItemsCount": 0,
-    "items": [
-      {
-        "productId": "prod_elec_1",
-        "productName": "Philips Hair dryer 200",
-        "quantity": 23,
-        "unitPrice": 110.0,
-        "subtotal": 2530.0,
-        "isShortage": false
-      },
-      {
-        "productId": "prod_hl_2",
-        "productName": "Living Room Storage Organizer",
-        "quantity": 21,
-        "unitPrice": 120.0,
-        "subtotal": 2520.0,
-        "isShortage": false
-      }
-    ],
-    "createdAt": "2026-10-13T07:17:00",
-    "billedAt": "2026-10-13T07:44:00"
-  },
-  {
-    "id": "ord_1087",
-    "invoiceNumber": "INV-2026-1087",
-    "shopId": "shop_37",
-    "shopName": "Balussery Town Supermarket",
-    "shopAddress": "Atholi, Kozhikode",
-    "shopPhone": "9846345775",
-    "routeId": "route_7",
-    "routeName": "Balussery Route",
-    "agentId": "user_agent_103",
-    "agentName": "Pradeep Kumar (Sales Agent)",
-    "agentUsername": "agent3",
-    "status": "BILLED",
-    "cancelReason": null,
-    "hasGst": false,
-    "gstRate": 0,
-    "gstNumber": "",
-    "netAmount": 5423.0,
-    "gstAmount": 0.0,
-    "totalAmount": 5423.0,
-    "hasShortageItems": true,
-    "shortageItemsCount": 1,
-    "items": [
-      {
-        "productId": "prod_5",
-        "productName": "Pineapple Halwa (Calicut Special)",
-        "quantity": 19,
-        "unitPrice": 140.0,
-        "subtotal": 2660.0,
-        "isShortage": true
-      },
-      {
-        "productId": "prod_elec_6",
-        "productName": "Mic Wireless Clip On",
-        "quantity": 3,
-        "unitPrice": 921.0,
-        "subtotal": 2763.0,
-        "isShortage": false
-      }
-    ],
-    "createdAt": "2026-10-13T00:54:00",
-    "billedAt": "2026-10-13T01:41:00"
-  },
-  {
-    "id": "ord_1042",
-    "invoiceNumber": "INV-2026-1042",
-    "shopId": "shop_12",
-    "shopName": "Marina Fresh Mart",
-    "shopAddress": "Kappad, Kozhikode",
-    "shopPhone": "9846385945",
-    "routeId": "route_2",
-    "routeName": "Koyilandy Coastal Route",
-    "agentId": "user_agent_101",
-    "agentName": "Rahul K (Sales Agent)",
-    "agentUsername": "agent1",
-    "status": "BILLED",
-    "cancelReason": null,
-    "hasGst": true,
-    "gstRate": 5,
-    "gstNumber": "32AABCU9603R1ZM",
-    "netAmount": 5855.0,
-    "gstAmount": 292.75,
-    "totalAmount": 6147.75,
-    "hasShortageItems": true,
-    "shortageItemsCount": 1,
-    "items": [
-      {
-        "productId": "prod_hl_1",
-        "productName": "Premium Cushion & Decor Set",
-        "quantity": 23,
-        "unitPrice": 85.0,
-        "subtotal": 1955.0,
-        "isShortage": false
-      },
-      {
-        "productId": "prod_4",
-        "productName": "Roasted Cashew Nuts",
-        "quantity": 13,
-        "unitPrice": 150.0,
-        "subtotal": 1950.0,
-        "isShortage": true
-      },
-      {
-        "productId": "prod_elec_3",
-        "productName": "Smart Indoor CCTV",
-        "quantity": 39,
-        "unitPrice": 50.0,
-        "subtotal": 1950.0,
-        "isShortage": false
-      }
-    ],
-    "createdAt": "2026-10-12T09:42:00",
-    "billedAt": "2026-10-12T10:10:00"
-  },
-  {
-    "id": "ord_1014",
-    "invoiceNumber": "INV-2026-1014",
-    "shopId": "shop_34",
-    "shopName": "Adivaram Spices Hub",
-    "shopAddress": "Koduvally, Kozhikode",
-    "shopPhone": "9846444352",
-    "routeId": "route_6",
-    "routeName": "Thamarassery Hill Route",
-    "agentId": "user_agent_101",
-    "agentName": "Rahul K (Sales Agent)",
-    "agentUsername": "agent1",
-    "status": "BILLED",
-    "cancelReason": null,
-    "hasGst": true,
-    "gstRate": 12,
-    "gstNumber": "32AABCU9603R1ZM",
-    "netAmount": 5860.0,
-    "gstAmount": 703.2,
-    "totalAmount": 6563.2,
-    "hasShortageItems": false,
-    "shortageItemsCount": 0,
-    "items": [
-      {
-        "productId": "prod_hl_1",
-        "productName": "Premium Cushion & Decor Set",
-        "quantity": 34,
-        "unitPrice": 85.0,
-        "subtotal": 2890.0,
-        "isShortage": false
-      },
-      {
-        "productId": "prod_elec_1",
-        "productName": "Philips Hair dryer 200",
-        "quantity": 27,
-        "unitPrice": 110.0,
-        "subtotal": 2970.0,
-        "isShortage": false
-      }
-    ],
-    "createdAt": "2026-10-12T06:17:00",
-    "billedAt": "2026-10-12T06:49:00"
-  },
-  {
-    "id": "ord_1029",
-    "invoiceNumber": "INV-2026-1029",
-    "shopId": "shop_4",
-    "shopName": "Metro Bakers & Cafe",
-    "shopAddress": "Mananchira, Kozhikode",
-    "shopPhone": "9846180114",
-    "routeId": "route_1",
-    "routeName": "Calicut City Route",
-    "agentId": "user_agent_101",
-    "agentName": "Rahul K (Sales Agent)",
-    "agentUsername": "agent1",
-    "status": "BILLED",
-    "cancelReason": null,
-    "hasGst": true,
-    "gstRate": 18,
-    "gstNumber": "32AABCU9603R1ZM",
-    "netAmount": 4570.0,
-    "gstAmount": 822.6,
-    "totalAmount": 5392.6,
-    "hasShortageItems": true,
-    "shortageItemsCount": 1,
-    "items": [
-      {
-        "productId": "prod_1",
-        "productName": "Malabar Banana Chips (Special)",
-        "quantity": 24,
-        "unitPrice": 80.0,
-        "subtotal": 1920.0,
-        "isShortage": false
-      },
-      {
-        "productId": "prod_5",
-        "productName": "Pineapple Halwa (Calicut Special)",
-        "quantity": 14,
-        "unitPrice": 140.0,
-        "subtotal": 1960.0,
-        "isShortage": true
-      },
-      {
-        "productId": "prod_elec_4",
-        "productName": "Mini Blender Juicer",
-        "quantity": 30,
-        "unitPrice": 23.0,
-        "subtotal": 690.0,
-        "isShortage": false
-      }
-    ],
-    "createdAt": "2026-10-12T04:41:00",
-    "billedAt": "2026-10-12T05:22:00"
-  },
-  {
-    "id": "ord_1127",
-    "invoiceNumber": "INV-2026-1127",
-    "shopId": "shop_11",
-    "shopName": "Highway Provision Hub",
-    "shopAddress": "Elathur, Kozhikode",
-    "shopPhone": "9846410216",
-    "routeId": "route_2",
-    "routeName": "Koyilandy Coastal Route",
-    "agentId": "user_agent_105",
-    "agentName": "Manoj V (Sales Agent)",
-    "agentUsername": "agent5",
-    "status": "BILLED",
-    "cancelReason": null,
-    "hasGst": true,
-    "gstRate": 18,
-    "gstNumber": "32AABCU9603R1ZM",
-    "netAmount": 5040.0,
-    "gstAmount": 907.2,
-    "totalAmount": 5947.2,
-    "hasShortageItems": false,
-    "shortageItemsCount": 0,
-    "items": [
-      {
-        "productId": "prod_hl_2",
-        "productName": "Living Room Storage Organizer",
-        "quantity": 42,
-        "unitPrice": 120.0,
-        "subtotal": 5040.0,
-        "isShortage": false
-      }
-    ],
-    "createdAt": "2026-10-12T04:20:00",
-    "billedAt": "2026-10-12T04:44:00"
-  },
-  {
-    "id": "ord_1045",
-    "invoiceNumber": "INV-2026-1045",
-    "shopId": "shop_46",
-    "shopName": "Campus Super Store",
-    "shopAddress": "Chevayur, Kozhikode",
-    "shopPhone": "9846531827",
-    "routeId": "route_8",
-    "routeName": "Kunnamangalam Metro Route",
-    "agentId": "user_agent_101",
-    "agentName": "Rahul K (Sales Agent)",
-    "agentUsername": "agent1",
-    "status": "BILLED",
-    "cancelReason": null,
-    "hasGst": true,
-    "gstRate": 18,
-    "gstNumber": "32AABCU9603R1ZM",
-    "netAmount": 1360.0,
-    "gstAmount": 244.8,
-    "totalAmount": 1604.8,
-    "hasShortageItems": false,
-    "shortageItemsCount": 0,
-    "items": [
-      {
-        "productId": "prod_1",
-        "productName": "Malabar Banana Chips (Special)",
-        "quantity": 17,
-        "unitPrice": 80.0,
-        "subtotal": 1360.0,
-        "isShortage": false
-      }
-    ],
-    "createdAt": "2026-10-12T03:55:00",
-    "billedAt": "2026-10-12T04:33:00"
-  },
-  {
-    "id": "ord_1011",
-    "invoiceNumber": "INV-2026-1011",
-    "shopId": "shop_5",
-    "shopName": "Malabar Spices & Dryfruits",
-    "shopAddress": "Palayam, Kozhikode",
-    "shopPhone": "9846490301",
-    "routeId": "route_1",
-    "routeName": "Calicut City Route",
-    "agentId": "user_agent_101",
-    "agentName": "Rahul K (Sales Agent)",
-    "agentUsername": "agent1",
-    "status": "BILLED",
-    "cancelReason": null,
-    "hasGst": true,
-    "gstRate": 18,
-    "gstNumber": "32AABCU9603R1ZM",
-    "netAmount": 4821.0,
-    "gstAmount": 867.78,
-    "totalAmount": 5688.78,
-    "hasShortageItems": false,
-    "shortageItemsCount": 0,
-    "items": [
-      {
-        "productId": "prod_6",
-        "productName": "Crispy Butter Rusk",
-        "quantity": 29,
-        "unitPrice": 50.0,
-        "subtotal": 1450.0,
-        "isShortage": false
-      },
-      {
-        "productId": "prod_elec_7",
-        "productName": "Smart Wireless Sensor Pack",
-        "quantity": 19,
-        "unitPrice": 75.0,
-        "subtotal": 1425.0,
-        "isShortage": false
-      },
-      {
-        "productId": "prod_elec_4",
-        "productName": "Mini Blender Juicer",
-        "quantity": 22,
-        "unitPrice": 23.0,
-        "subtotal": 506.0,
-        "isShortage": false
-      },
-      {
-        "productId": "prod_1",
-        "productName": "Malabar Banana Chips (Special)",
-        "quantity": 18,
-        "unitPrice": 80.0,
-        "subtotal": 1440.0,
-        "isShortage": false
-      }
-    ],
-    "createdAt": "2026-10-12T03:15:00",
-    "billedAt": "2026-10-12T04:01:00"
-  },
-  {
-    "id": "ord_1063",
-    "invoiceNumber": "INV-2026-1063",
-    "shopId": "shop_9",
-    "shopName": "Seaside Daily Needs",
-    "shopAddress": "Koyilandy Town, Kozhikode",
-    "shopPhone": "9846558483",
-    "routeId": "route_2",
-    "routeName": "Koyilandy Coastal Route",
-    "agentId": "user_agent_102",
-    "agentName": "Sujith M (Sales Agent)",
-    "agentUsername": "agent2",
-    "status": "BILLED",
-    "cancelReason": null,
-    "hasGst": true,
-    "gstRate": 18,
-    "gstNumber": "32AABCU9603R1ZM",
-    "netAmount": 4001.0,
-    "gstAmount": 720.18,
-    "totalAmount": 4721.18,
-    "hasShortageItems": false,
-    "shortageItemsCount": 0,
-    "items": [
-      {
-        "productId": "prod_elec_6",
-        "productName": "Mic Wireless Clip On",
-        "quantity": 2,
-        "unitPrice": 921.0,
-        "subtotal": 1842.0,
-        "isShortage": false
-      },
-      {
-        "productId": "prod_elec_2",
-        "productName": "HD Smart Tv T4501",
-        "quantity": 1,
-        "unitPrice": 1950.0,
-        "subtotal": 1950.0,
-        "isShortage": false
-      },
-      {
-        "productId": "prod_elec_5",
-        "productName": "Study Lamp Flexible",
-        "quantity": 19,
-        "unitPrice": 11.0,
-        "subtotal": 209.0,
-        "isShortage": false
-      }
-    ],
-    "createdAt": "2026-10-12T02:48:00",
-    "billedAt": "2026-10-12T03:46:00"
-  },
-  {
-    "id": "ord_1012",
-    "invoiceNumber": "INV-2026-1012",
-    "shopId": "shop_11",
-    "shopName": "Highway Provision Hub",
-    "shopAddress": "Elathur, Kozhikode",
-    "shopPhone": "9846410216",
-    "routeId": "route_2",
-    "routeName": "Koyilandy Coastal Route",
-    "agentId": "user_agent_101",
-    "agentName": "Rahul K (Sales Agent)",
-    "agentUsername": "agent1",
-    "status": "BILLED",
-    "cancelReason": null,
-    "hasGst": true,
-    "gstRate": 5,
-    "gstNumber": "32AABCU9603R1ZM",
-    "netAmount": 3681.0,
-    "gstAmount": 184.05,
-    "totalAmount": 3865.05,
-    "hasShortageItems": false,
-    "shortageItemsCount": 0,
-    "items": [
-      {
-        "productId": "prod_elec_4",
-        "productName": "Mini Blender Juicer",
-        "quantity": 30,
-        "unitPrice": 23.0,
-        "subtotal": 690.0,
-        "isShortage": false
-      },
-      {
-        "productId": "prod_3",
-        "productName": "Coconut Cookies Biscuit",
-        "quantity": 12,
-        "unitPrice": 120.0,
-        "subtotal": 1440.0,
-        "isShortage": false
-      },
-      {
-        "productId": "prod_2",
-        "productName": "Kerala Spicy Mixture (Premium)",
-        "quantity": 22,
-        "unitPrice": 65.0,
-        "subtotal": 1430.0,
-        "isShortage": false
-      },
-      {
-        "productId": "prod_elec_5",
-        "productName": "Study Lamp Flexible",
-        "quantity": 11,
-        "unitPrice": 11.0,
-        "subtotal": 121.0,
-        "isShortage": false
-      }
-    ],
-    "createdAt": "2026-10-12T01:00:00",
-    "billedAt": "2026-10-12T01:38:00"
-  },
-  {
-    "id": "ord_1040",
-    "invoiceNumber": "INV-2026-1040",
-    "shopId": "shop_60",
-    "shopName": "North Malabar Traders",
-    "shopAddress": "Nadakkavu, Kozhikode",
-    "shopPhone": "9846314287",
-    "routeId": "route_10",
-    "routeName": "Nadakkavu - Kannur Road Route",
-    "agentId": "user_agent_101",
-    "agentName": "Rahul K (Sales Agent)",
-    "agentUsername": "agent1",
-    "status": "BILLED",
-    "cancelReason": null,
-    "hasGst": false,
-    "gstRate": 0,
-    "gstNumber": "",
-    "netAmount": 5688.0,
-    "gstAmount": 0.0,
-    "totalAmount": 5688.0,
-    "hasShortageItems": false,
-    "shortageItemsCount": 0,
-    "items": [
-      {
-        "productId": "prod_2",
-        "productName": "Kerala Spicy Mixture (Premium)",
-        "quantity": 45,
-        "unitPrice": 65.0,
-        "subtotal": 2925.0,
-        "isShortage": false
-      },
-      {
-        "productId": "prod_elec_6",
-        "productName": "Mic Wireless Clip On",
-        "quantity": 3,
-        "unitPrice": 921.0,
-        "subtotal": 2763.0,
-        "isShortage": false
-      }
-    ],
-    "createdAt": "2026-10-11T07:18:00",
-    "billedAt": "2026-10-11T08:01:00"
-  },
-  {
-    "id": "ord_1101",
-    "invoiceNumber": "INV-2026-1101",
-    "shopId": "shop_60",
-    "shopName": "North Malabar Traders",
-    "shopAddress": "Nadakkavu, Kozhikode",
-    "shopPhone": "9846314287",
-    "routeId": "route_10",
-    "routeName": "Nadakkavu - Kannur Road Route",
-    "agentId": "user_agent_103",
-    "agentName": "Pradeep Kumar (Sales Agent)",
-    "agentUsername": "agent3",
-    "status": "BILLED",
-    "cancelReason": null,
-    "hasGst": true,
-    "gstRate": 18,
-    "gstNumber": "32AABCU9603R1ZM",
-    "netAmount": 820.0,
-    "gstAmount": 147.6,
-    "totalAmount": 967.6,
-    "hasShortageItems": false,
-    "shortageItemsCount": 0,
-    "items": [
-      {
-        "productId": "prod_elec_5",
-        "productName": "Study Lamp Flexible",
-        "quantity": 16,
-        "unitPrice": 11.0,
-        "subtotal": 176.0,
-        "isShortage": false
-      },
-      {
-        "productId": "prod_elec_4",
-        "productName": "Mini Blender Juicer",
-        "quantity": 28,
-        "unitPrice": 23.0,
-        "subtotal": 644.0,
-        "isShortage": false
-      }
-    ],
-    "createdAt": "2026-10-11T06:24:00",
-    "billedAt": "2026-10-11T07:24:00"
-  },
-  {
-    "id": "ord_1031",
-    "invoiceNumber": "INV-2026-1031",
-    "shopId": "shop_42",
-    "shopName": "Valley View Groceries",
-    "shopAddress": "Balussery Town, Kozhikode",
-    "shopPhone": "9846692286",
-    "routeId": "route_7",
-    "routeName": "Balussery Route",
-    "agentId": "user_agent_101",
-    "agentName": "Rahul K (Sales Agent)",
-    "agentUsername": "agent1",
-    "status": "BILLED",
-    "cancelReason": null,
-    "hasGst": false,
-    "gstRate": 0,
-    "gstNumber": "",
-    "netAmount": 437.0,
-    "gstAmount": 0.0,
-    "totalAmount": 437.0,
-    "hasShortageItems": false,
-    "shortageItemsCount": 0,
-    "items": [
-      {
-        "productId": "prod_elec_4",
-        "productName": "Mini Blender Juicer",
-        "quantity": 19,
-        "unitPrice": 23.0,
-        "subtotal": 437.0,
-        "isShortage": false
-      }
-    ],
-    "createdAt": "2026-10-11T04:17:00",
-    "billedAt": "2026-10-11T05:01:00"
-  },
-  {
-    "id": "ord_1023",
-    "invoiceNumber": "INV-2026-1023",
-    "shopId": "shop_52",
-    "shopName": "Jewel Street Mart",
-    "shopAddress": "Eranhikkal, Kozhikode",
-    "shopPhone": "9846541311",
-    "routeId": "route_9",
-    "routeName": "Koduvally Gold Market Route",
-    "agentId": "user_agent_101",
-    "agentName": "Rahul K (Sales Agent)",
-    "agentUsername": "agent1",
-    "status": "BILLED",
-    "cancelReason": null,
-    "hasGst": true,
-    "gstRate": 18,
-    "gstNumber": "32AABCU9603R1ZM",
-    "netAmount": 3379.0,
-    "gstAmount": 608.22,
-    "totalAmount": 3987.22,
-    "hasShortageItems": true,
-    "shortageItemsCount": 1,
-    "items": [
-      {
-        "productId": "prod_elec_4",
-        "productName": "Mini Blender Juicer",
-        "quantity": 23,
-        "unitPrice": 23.0,
-        "subtotal": 529.0,
-        "isShortage": false
-      },
-      {
-        "productId": "prod_4",
-        "productName": "Roasted Cashew Nuts",
-        "quantity": 19,
-        "unitPrice": 150.0,
-        "subtotal": 2850.0,
-        "isShortage": true
-      }
-    ],
-    "createdAt": "2026-10-11T02:50:00",
-    "billedAt": "2026-10-11T03:11:00"
-  },
-  {
-    "id": "ord_1055",
-    "invoiceNumber": "INV-2026-1055",
-    "shopId": "shop_14",
-    "shopName": "Ramanattukara Junction Store",
-    "shopAddress": "Ramanattukara, Kozhikode",
-    "shopPhone": "9846270928",
-    "routeId": "route_3",
-    "routeName": "Feroke - Ramanattukara Route",
-    "agentId": "user_agent_102",
-    "agentName": "Sujith M (Sales Agent)",
-    "agentUsername": "agent2",
-    "status": "BILLED",
-    "cancelReason": null,
-    "hasGst": false,
-    "gstRate": 0,
-    "gstNumber": "",
-    "netAmount": 5300.0,
-    "gstAmount": 0.0,
-    "totalAmount": 5300.0,
-    "hasShortageItems": true,
-    "shortageItemsCount": 1,
-    "items": [
-      {
-        "productId": "prod_5",
-        "productName": "Pineapple Halwa (Calicut Special)",
-        "quantity": 19,
-        "unitPrice": 140.0,
-        "subtotal": 2660.0,
-        "isShortage": true
-      },
-      {
-        "productId": "prod_3",
-        "productName": "Coconut Cookies Biscuit",
-        "quantity": 22,
-        "unitPrice": 120.0,
-        "subtotal": 2640.0,
-        "isShortage": false
-      }
-    ],
-    "createdAt": "2026-10-11T02:16:00",
-    "billedAt": "2026-10-11T03:07:00"
-  },
-  {
-    "id": "ord_1067",
-    "invoiceNumber": "INV-2026-1067",
-    "shopId": "shop_27",
-    "shopName": "Iringal Craft & Spices",
-    "shopAddress": "Vadakara Commercial Center, Kozhikode",
-    "shopPhone": "9846534468",
-    "routeId": "route_5",
-    "routeName": "Vadakara Highway Route",
-    "agentId": "user_agent_102",
-    "agentName": "Sujith M (Sales Agent)",
-    "agentUsername": "agent2",
-    "status": "BILLED",
-    "cancelReason": null,
-    "hasGst": false,
-    "gstRate": 0,
-    "gstNumber": "",
-    "netAmount": 2550.0,
-    "gstAmount": 0.0,
-    "totalAmount": 2550.0,
-    "hasShortageItems": false,
-    "shortageItemsCount": 0,
-    "items": [
-      {
-        "productId": "prod_hl_1",
-        "productName": "Premium Cushion & Decor Set",
-        "quantity": 30,
-        "unitPrice": 85.0,
-        "subtotal": 2550.0,
-        "isShortage": false
-      }
-    ],
-    "createdAt": "2026-10-10T07:08:00",
-    "billedAt": "2026-10-10T07:36:00"
-  },
-  {
-    "id": "ord_1079",
-    "invoiceNumber": "INV-2026-1079",
-    "shopId": "shop_40",
-    "shopName": "Evergreen Daily Market",
-    "shopAddress": "Atholi, Kozhikode",
-    "shopPhone": "9846140869",
-    "routeId": "route_7",
-    "routeName": "Balussery Route",
-    "agentId": "user_agent_102",
-    "agentName": "Sujith M (Sales Agent)",
-    "agentUsername": "agent2",
-    "status": "BILLED",
-    "cancelReason": null,
-    "hasGst": false,
-    "gstRate": 0,
-    "gstNumber": "",
-    "netAmount": 5403.0,
-    "gstAmount": 0.0,
-    "totalAmount": 5403.0,
-    "hasShortageItems": false,
-    "shortageItemsCount": 0,
-    "items": [
-      {
-        "productId": "prod_elec_6",
-        "productName": "Mic Wireless Clip On",
-        "quantity": 3,
-        "unitPrice": 921.0,
-        "subtotal": 2763.0,
-        "isShortage": false
-      },
-      {
-        "productId": "prod_elec_1",
-        "productName": "Philips Hair dryer 200",
-        "quantity": 24,
-        "unitPrice": 110.0,
-        "subtotal": 2640.0,
-        "isShortage": false
-      }
-    ],
-    "createdAt": "2026-10-10T05:04:00",
-    "billedAt": "2026-10-10T05:40:00"
-  },
-  {
-    "id": "ord_1076",
-    "invoiceNumber": "INV-2026-1076",
+    "id": "ord_1013",
+    "invoiceNumber": "INV-2026-1013",
     "shopId": "shop_26",
     "shopName": "Payyoli Express Store",
     "shopAddress": "Iringal, Kozhikode",
     "shopPhone": "9846664795",
     "routeId": "route_5",
     "routeName": "Vadakara Highway Route",
-    "agentId": "user_agent_102",
-    "agentName": "Sujith M (Sales Agent)",
-    "agentUsername": "agent2",
-    "status": "BILLED",
+    "agentId": "user_agent_106",
+    "agentName": "Nikhil Raj (Sales Agent)",
+    "agentUsername": "agent6",
+    "status": "PENDING",
     "cancelReason": null,
-    "hasGst": false,
-    "gstRate": 0,
-    "gstNumber": "",
-    "netAmount": 3932.0,
-    "gstAmount": 0.0,
-    "totalAmount": 3932.0,
-    "hasShortageItems": false,
-    "shortageItemsCount": 0,
-    "items": [
-      {
-        "productId": "prod_elec_6",
-        "productName": "Mic Wireless Clip On",
-        "quantity": 2,
-        "unitPrice": 921.0,
-        "subtotal": 1842.0,
-        "isShortage": false
-      },
-      {
-        "productId": "prod_elec_5",
-        "productName": "Study Lamp Flexible",
-        "quantity": 30,
-        "unitPrice": 11.0,
-        "subtotal": 330.0,
-        "isShortage": false
-      },
-      {
-        "productId": "prod_1",
-        "productName": "Malabar Banana Chips (Special)",
-        "quantity": 22,
-        "unitPrice": 80.0,
-        "subtotal": 1760.0,
-        "isShortage": false
-      }
-    ],
-    "createdAt": "2026-10-10T03:25:00",
-    "billedAt": "2026-10-10T04:07:00"
-  },
-  {
-    "id": "ord_1021",
-    "invoiceNumber": "INV-2026-1021",
-    "shopId": "shop_34",
-    "shopName": "Adivaram Spices Hub",
-    "shopAddress": "Koduvally, Kozhikode",
-    "shopPhone": "9846444352",
-    "routeId": "route_6",
-    "routeName": "Thamarassery Hill Route",
-    "agentId": "user_agent_101",
-    "agentName": "Rahul K (Sales Agent)",
-    "agentUsername": "agent1",
-    "status": "BILLED",
-    "cancelReason": null,
-    "hasGst": true,
-    "gstRate": 18,
-    "gstNumber": "32AABCU9603R1ZM",
-    "netAmount": 5790.0,
-    "gstAmount": 1042.2,
-    "totalAmount": 6832.2,
-    "hasShortageItems": true,
-    "shortageItemsCount": 1,
-    "items": [
-      {
-        "productId": "prod_3",
-        "productName": "Coconut Cookies Biscuit",
-        "quantity": 16,
-        "unitPrice": 120.0,
-        "subtotal": 1920.0,
-        "isShortage": false
-      },
-      {
-        "productId": "prod_4",
-        "productName": "Roasted Cashew Nuts",
-        "quantity": 13,
-        "unitPrice": 150.0,
-        "subtotal": 1950.0,
-        "isShortage": true
-      },
-      {
-        "productId": "prod_hl_2",
-        "productName": "Living Room Storage Organizer",
-        "quantity": 16,
-        "unitPrice": 120.0,
-        "subtotal": 1920.0,
-        "isShortage": false
-      }
-    ],
-    "createdAt": "2026-10-09T09:09:00",
-    "billedAt": "2026-10-09T10:09:00"
-  },
-  {
-    "id": "ord_1075",
-    "invoiceNumber": "INV-2026-1075",
-    "shopId": "shop_9",
-    "shopName": "Seaside Daily Needs",
-    "shopAddress": "Koyilandy Town, Kozhikode",
-    "shopPhone": "9846558483",
-    "routeId": "route_2",
-    "routeName": "Koyilandy Coastal Route",
-    "agentId": "user_agent_102",
-    "agentName": "Sujith M (Sales Agent)",
-    "agentUsername": "agent2",
-    "status": "BILLED",
-    "cancelReason": null,
-    "hasGst": true,
-    "gstRate": 18,
-    "gstNumber": "32AABCU9603R1ZM",
-    "netAmount": 4453.0,
-    "gstAmount": 801.54,
-    "totalAmount": 5254.54,
-    "hasShortageItems": true,
-    "shortageItemsCount": 2,
-    "items": [
-      {
-        "productId": "prod_elec_4",
-        "productName": "Mini Blender Juicer",
-        "quantity": 21,
-        "unitPrice": 23.0,
-        "subtotal": 483.0,
-        "isShortage": false
-      },
-      {
-        "productId": "prod_1",
-        "productName": "Malabar Banana Chips (Special)",
-        "quantity": 17,
-        "unitPrice": 80.0,
-        "subtotal": 1360.0,
-        "isShortage": false
-      },
-      {
-        "productId": "prod_5",
-        "productName": "Pineapple Halwa (Calicut Special)",
-        "quantity": 9,
-        "unitPrice": 140.0,
-        "subtotal": 1260.0,
-        "isShortage": true
-      },
-      {
-        "productId": "prod_4",
-        "productName": "Roasted Cashew Nuts",
-        "quantity": 9,
-        "unitPrice": 150.0,
-        "subtotal": 1350.0,
-        "isShortage": true
-      }
-    ],
-    "createdAt": "2026-10-09T05:59:00",
-    "billedAt": "2026-10-09T06:58:00"
-  },
-  {
-    "id": "ord_1099",
-    "invoiceNumber": "INV-2026-1099",
-    "shopId": "shop_42",
-    "shopName": "Valley View Groceries",
-    "shopAddress": "Balussery Town, Kozhikode",
-    "shopPhone": "9846692286",
-    "routeId": "route_7",
-    "routeName": "Balussery Route",
-    "agentId": "user_agent_103",
-    "agentName": "Pradeep Kumar (Sales Agent)",
-    "agentUsername": "agent3",
-    "status": "BILLED",
-    "cancelReason": null,
-    "hasGst": false,
-    "gstRate": 0,
-    "gstNumber": "",
-    "netAmount": 886.0,
-    "gstAmount": 0.0,
-    "totalAmount": 886.0,
-    "hasShortageItems": false,
-    "shortageItemsCount": 0,
-    "items": [
-      {
-        "productId": "prod_elec_4",
-        "productName": "Mini Blender Juicer",
-        "quantity": 28,
-        "unitPrice": 23.0,
-        "subtotal": 644.0,
-        "isShortage": false
-      },
-      {
-        "productId": "prod_elec_5",
-        "productName": "Study Lamp Flexible",
-        "quantity": 22,
-        "unitPrice": 11.0,
-        "subtotal": 242.0,
-        "isShortage": false
-      }
-    ],
-    "createdAt": "2026-10-09T05:12:00",
-    "billedAt": "2026-10-09T06:05:00"
-  },
-  {
-    "id": "ord_1041",
-    "invoiceNumber": "INV-2026-1041",
-    "shopId": "shop_28",
-    "shopName": "Kottakkal Agencies Vadakara",
-    "shopAddress": "Payyoli, Kozhikode",
-    "shopPhone": "9846266752",
-    "routeId": "route_5",
-    "routeName": "Vadakara Highway Route",
-    "agentId": "user_agent_101",
-    "agentName": "Rahul K (Sales Agent)",
-    "agentUsername": "agent1",
-    "status": "BILLED",
-    "cancelReason": null,
-    "hasGst": true,
-    "gstRate": 18,
-    "gstNumber": "32AABCU9603R1ZM",
-    "netAmount": 5790.0,
-    "gstAmount": 1042.2,
-    "totalAmount": 6832.2,
-    "hasShortageItems": false,
-    "shortageItemsCount": 0,
-    "items": [
-      {
-        "productId": "prod_elec_7",
-        "productName": "Smart Wireless Sensor Pack",
-        "quantity": 26,
-        "unitPrice": 75.0,
-        "subtotal": 1950.0,
-        "isShortage": false
-      },
-      {
-        "productId": "prod_1",
-        "productName": "Malabar Banana Chips (Special)",
-        "quantity": 24,
-        "unitPrice": 80.0,
-        "subtotal": 1920.0,
-        "isShortage": false
-      },
-      {
-        "productId": "prod_3",
-        "productName": "Coconut Cookies Biscuit",
-        "quantity": 16,
-        "unitPrice": 120.0,
-        "subtotal": 1920.0,
-        "isShortage": false
-      }
-    ],
-    "createdAt": "2026-10-09T05:10:00",
-    "billedAt": "2026-10-09T05:38:00"
-  },
-  {
-    "id": "ord_1046",
-    "invoiceNumber": "INV-2026-1046",
-    "shopId": "shop_50",
-    "shopName": "Eranhikkal Spices & Bakery",
-    "shopAddress": "Kakkodi, Kozhikode",
-    "shopPhone": "9846112916",
-    "routeId": "route_9",
-    "routeName": "Koduvally Gold Market Route",
-    "agentId": "user_agent_101",
-    "agentName": "Rahul K (Sales Agent)",
-    "agentUsername": "agent1",
-    "status": "BILLED",
-    "cancelReason": null,
-    "hasGst": false,
-    "gstRate": 0,
-    "gstNumber": "",
-    "netAmount": 5820.0,
-    "gstAmount": 0.0,
-    "totalAmount": 5820.0,
-    "hasShortageItems": false,
-    "shortageItemsCount": 0,
-    "items": [
-      {
-        "productId": "prod_3",
-        "productName": "Coconut Cookies Biscuit",
-        "quantity": 16,
-        "unitPrice": 120.0,
-        "subtotal": 1920.0,
-        "isShortage": false
-      },
-      {
-        "productId": "prod_6",
-        "productName": "Crispy Butter Rusk",
-        "quantity": 39,
-        "unitPrice": 50.0,
-        "subtotal": 1950.0,
-        "isShortage": false
-      },
-      {
-        "productId": "prod_elec_7",
-        "productName": "Smart Wireless Sensor Pack",
-        "quantity": 26,
-        "unitPrice": 75.0,
-        "subtotal": 1950.0,
-        "isShortage": false
-      }
-    ],
-    "createdAt": "2026-10-09T03:00:00",
-    "billedAt": "2026-10-09T03:31:00"
-  },
-  {
-    "id": "ord_1025",
-    "invoiceNumber": "INV-2026-1025",
-    "shopId": "shop_42",
-    "shopName": "Valley View Groceries",
-    "shopAddress": "Balussery Town, Kozhikode",
-    "shopPhone": "9846692286",
-    "routeId": "route_7",
-    "routeName": "Balussery Route",
-    "agentId": "user_agent_101",
-    "agentName": "Rahul K (Sales Agent)",
-    "agentUsername": "agent1",
-    "status": "BILLED",
-    "cancelReason": null,
-    "hasGst": false,
-    "gstRate": 0,
-    "gstNumber": "",
-    "netAmount": 5850.0,
-    "gstAmount": 0.0,
-    "totalAmount": 5850.0,
-    "hasShortageItems": false,
-    "shortageItemsCount": 0,
-    "items": [
-      {
-        "productId": "prod_elec_7",
-        "productName": "Smart Wireless Sensor Pack",
-        "quantity": 26,
-        "unitPrice": 75.0,
-        "subtotal": 1950.0,
-        "isShortage": false
-      },
-      {
-        "productId": "prod_2",
-        "productName": "Kerala Spicy Mixture (Premium)",
-        "quantity": 30,
-        "unitPrice": 65.0,
-        "subtotal": 1950.0,
-        "isShortage": false
-      },
-      {
-        "productId": "prod_elec_2",
-        "productName": "HD Smart Tv T4501",
-        "quantity": 1,
-        "unitPrice": 1950.0,
-        "subtotal": 1950.0,
-        "isShortage": false
-      }
-    ],
-    "createdAt": "2026-10-09T02:03:00",
-    "billedAt": "2026-10-09T02:56:00"
-  },
-  {
-    "id": "ord_1036",
-    "invoiceNumber": "INV-2026-1036",
-    "shopId": "shop_9",
-    "shopName": "Seaside Daily Needs",
-    "shopAddress": "Koyilandy Town, Kozhikode",
-    "shopPhone": "9846558483",
-    "routeId": "route_2",
-    "routeName": "Koyilandy Coastal Route",
-    "agentId": "user_agent_101",
-    "agentName": "Rahul K (Sales Agent)",
-    "agentUsername": "agent1",
-    "status": "BILLED",
-    "cancelReason": null,
-    "hasGst": true,
+    "isGst": true,
     "gstRate": 5,
-    "gstNumber": "32AABCU9603R1ZM",
-    "netAmount": 176.0,
-    "gstAmount": 8.8,
-    "totalAmount": 184.8,
+    "gstNumber": "32AABCS2604B1Z1",
+    "subtotalAmount": 3440.0,
+    "discountAmount": 160,
+    "gstAmount": 172.0,
+    "totalAmount": 3612.0,
     "hasShortageItems": false,
     "shortageItemsCount": 0,
     "items": [
       {
-        "productId": "prod_elec_5",
-        "productName": "Study Lamp Flexible",
-        "quantity": 16,
-        "unitPrice": 11.0,
-        "subtotal": 176.0,
-        "isShortage": false
-      }
-    ],
-    "createdAt": "2026-10-09T01:08:00",
-    "billedAt": "2026-10-09T01:31:00"
-  },
-  {
-    "id": "ord_1096",
-    "invoiceNumber": "INV-2026-1096",
-    "shopId": "shop_27",
-    "shopName": "Iringal Craft & Spices",
-    "shopAddress": "Vadakara Commercial Center, Kozhikode",
-    "shopPhone": "9846534468",
-    "routeId": "route_5",
-    "routeName": "Vadakara Highway Route",
-    "agentId": "user_agent_103",
-    "agentName": "Pradeep Kumar (Sales Agent)",
-    "agentUsername": "agent3",
-    "status": "BILLED",
-    "cancelReason": null,
-    "hasGst": false,
-    "gstRate": 0,
-    "gstNumber": "",
-    "netAmount": 3330.0,
-    "gstAmount": 0.0,
-    "totalAmount": 3330.0,
-    "hasShortageItems": false,
-    "shortageItemsCount": 0,
-    "items": [
-      {
-        "productId": "prod_elec_4",
-        "productName": "Mini Blender Juicer",
-        "quantity": 30,
-        "unitPrice": 23.0,
-        "subtotal": 690.0,
+        "productId": "prod_food_7",
+        "productName": "Pure Filter Coffee Powder (500g)",
+        "quantity": 10,
+        "originalPrice": 260.0,
+        "unitPrice": 260.0,
+        "discountPerUnit": 0,
+        "subtotal": 2600.0,
         "isShortage": false
       },
       {
-        "productId": "prod_hl_2",
-        "productName": "Living Room Storage Organizer",
-        "quantity": 22,
-        "unitPrice": 120.0,
-        "subtotal": 2640.0,
+        "productId": "prod_clean_8",
+        "productName": "Bleach & Stain Remover (1 Litre)",
+        "quantity": 8,
+        "originalPrice": 125.0,
+        "unitPrice": 105.0,
+        "discountPerUnit": 20,
+        "subtotal": 840.0,
         "isShortage": false
       }
     ],
-    "createdAt": "2026-10-08T09:58:00",
-    "billedAt": "2026-10-08T10:38:00"
+    "createdAt": "2026-10-24T14:16:00.000Z",
+    "billedAt": null,
+    "billedBy": null
   },
   {
-    "id": "ord_1071",
-    "invoiceNumber": "INV-2026-1071",
-    "shopId": "shop_25",
-    "shopName": "Vadakara Central Hypermarket",
-    "shopAddress": "Payyoli, Kozhikode",
-    "shopPhone": "9846234021",
-    "routeId": "route_5",
-    "routeName": "Vadakara Highway Route",
-    "agentId": "user_agent_102",
-    "agentName": "Sujith M (Sales Agent)",
-    "agentUsername": "agent2",
-    "status": "BILLED",
+    "id": "ord_1014",
+    "invoiceNumber": "INV-2026-1014",
+    "shopId": "shop_42",
+    "shopName": "Valley View Groceries",
+    "shopAddress": "Balussery Town, Kozhikode",
+    "shopPhone": "9846692286",
+    "routeId": "route_7",
+    "routeName": "Balussery Route",
+    "agentId": "user_agent_105",
+    "agentName": "Manoj V (Sales Agent)",
+    "agentUsername": "agent5",
+    "status": "PENDING",
     "cancelReason": null,
-    "hasGst": true,
-    "gstRate": 18,
-    "gstNumber": "32AABCU9603R1ZM",
-    "netAmount": 1040.0,
-    "gstAmount": 187.2,
-    "totalAmount": 1227.2,
-    "hasShortageItems": false,
-    "shortageItemsCount": 0,
-    "items": [
-      {
-        "productId": "prod_1",
-        "productName": "Malabar Banana Chips (Special)",
-        "quantity": 13,
-        "unitPrice": 80.0,
-        "subtotal": 1040.0,
-        "isShortage": false
-      }
-    ],
-    "createdAt": "2026-10-08T08:44:00",
-    "billedAt": "2026-10-08T09:16:00"
-  },
-  {
-    "id": "ord_1056",
-    "invoiceNumber": "INV-2026-1056",
-    "shopId": "shop_36",
-    "shopName": "Mountain View Mart",
-    "shopAddress": "Adivaram, Kozhikode",
-    "shopPhone": "9846752259",
-    "routeId": "route_6",
-    "routeName": "Thamarassery Hill Route",
-    "agentId": "user_agent_102",
-    "agentName": "Sujith M (Sales Agent)",
-    "agentUsername": "agent2",
-    "status": "BILLED",
-    "cancelReason": null,
-    "hasGst": true,
+    "isGst": true,
     "gstRate": 12,
-    "gstNumber": "32AABCU9603R1ZM",
-    "netAmount": 5428.0,
-    "gstAmount": 651.36,
-    "totalAmount": 6079.36,
+    "gstNumber": "32AABCS7396B1Z5",
+    "subtotalAmount": 2400.0,
+    "discountAmount": 0,
+    "gstAmount": 288.0,
+    "totalAmount": 2688.0,
     "hasShortageItems": false,
     "shortageItemsCount": 0,
     "items": [
       {
-        "productId": "prod_2",
-        "productName": "Kerala Spicy Mixture (Premium)",
-        "quantity": 41,
-        "unitPrice": 65.0,
-        "subtotal": 2665.0,
+        "productId": "prod_food_6",
+        "productName": "Kerala Spicy Mixture (500g)",
+        "quantity": 9,
+        "originalPrice": 125.0,
+        "unitPrice": 125.0,
+        "discountPerUnit": 0,
+        "subtotal": 1125.0,
         "isShortage": false
       },
       {
-        "productId": "prod_elec_6",
-        "productName": "Mic Wireless Clip On",
-        "quantity": 3,
-        "unitPrice": 921.0,
-        "subtotal": 2763.0,
+        "productId": "prod_clean_4",
+        "productName": "Toilet Bowl Power Cleaner (500ml)",
+        "quantity": 15,
+        "originalPrice": 85.0,
+        "unitPrice": 85.0,
+        "discountPerUnit": 0,
+        "subtotal": 1275.0,
         "isShortage": false
       }
     ],
-    "createdAt": "2026-10-08T05:06:00",
-    "billedAt": "2026-10-08T05:51:00"
-  },
-  {
-    "id": "ord_1078",
-    "invoiceNumber": "INV-2026-1078",
-    "shopId": "shop_36",
-    "shopName": "Mountain View Mart",
-    "shopAddress": "Adivaram, Kozhikode",
-    "shopPhone": "9846752259",
-    "routeId": "route_6",
-    "routeName": "Thamarassery Hill Route",
-    "agentId": "user_agent_102",
-    "agentName": "Sujith M (Sales Agent)",
-    "agentUsername": "agent2",
-    "status": "BILLED",
-    "cancelReason": null,
-    "hasGst": true,
-    "gstRate": 5,
-    "gstNumber": "32AABCU9603R1ZM",
-    "netAmount": 5280.0,
-    "gstAmount": 264.0,
-    "totalAmount": 5544.0,
-    "hasShortageItems": false,
-    "shortageItemsCount": 0,
-    "items": [
-      {
-        "productId": "prod_elec_1",
-        "productName": "Philips Hair dryer 200",
-        "quantity": 48,
-        "unitPrice": 110.0,
-        "subtotal": 5280.0,
-        "isShortage": false
-      }
-    ],
-    "createdAt": "2026-10-08T02:05:00",
-    "billedAt": "2026-10-08T02:48:00"
+    "createdAt": "2026-10-24T09:15:00.000Z",
+    "billedAt": null,
+    "billedBy": null
   },
   {
     "id": "ord_1015",
     "invoiceNumber": "INV-2026-1015",
-    "shopId": "shop_48",
-    "shopName": "Cyberpark Daily Needs",
-    "shopAddress": "Kunnamangalam, Kozhikode",
-    "shopPhone": "9846769675",
-    "routeId": "route_8",
-    "routeName": "Kunnamangalam Metro Route",
-    "agentId": "user_agent_101",
-    "agentName": "Rahul K (Sales Agent)",
-    "agentUsername": "agent1",
-    "status": "BILLED",
+    "shopId": "shop_60",
+    "shopName": "North Malabar Traders",
+    "shopAddress": "Nadakkavu, Kozhikode",
+    "shopPhone": "9846314287",
+    "routeId": "route_10",
+    "routeName": "Nadakkavu - Kannur Road Route",
+    "agentId": "user_agent_104",
+    "agentName": "Arun Kumar (Sales Agent)",
+    "agentUsername": "agent4",
+    "status": "PENDING",
     "cancelReason": null,
-    "hasGst": true,
+    "isGst": true,
     "gstRate": 18,
-    "gstNumber": "32AABCU9603R1ZM",
-    "netAmount": 5880.0,
-    "gstAmount": 1058.4,
-    "totalAmount": 6938.4,
-    "hasShortageItems": true,
-    "shortageItemsCount": 1,
-    "items": [
-      {
-        "productId": "prod_5",
-        "productName": "Pineapple Halwa (Calicut Special)",
-        "quantity": 42,
-        "unitPrice": 140.0,
-        "subtotal": 5880.0,
-        "isShortage": true
-      }
-    ],
-    "createdAt": "2026-10-07T09:12:00",
-    "billedAt": "2026-10-07T09:41:00"
-  },
-  {
-    "id": "ord_1033",
-    "invoiceNumber": "INV-2026-1033",
-    "shopId": "shop_29",
-    "shopName": "Grand Bazaar Provisions",
-    "shopAddress": "Iringal, Kozhikode",
-    "shopPhone": "9846706156",
-    "routeId": "route_5",
-    "routeName": "Vadakara Highway Route",
-    "agentId": "user_agent_101",
-    "agentName": "Rahul K (Sales Agent)",
-    "agentUsername": "agent1",
-    "status": "BILLED",
-    "cancelReason": null,
-    "hasGst": true,
-    "gstRate": 18,
-    "gstNumber": "32AABCU9603R1ZM",
-    "netAmount": 1840.0,
-    "gstAmount": 331.2,
-    "totalAmount": 2171.2,
+    "gstNumber": "32AABCS1931B1Z9",
+    "subtotalAmount": 6270.0,
+    "discountAmount": 70,
+    "gstAmount": 1128.6,
+    "totalAmount": 7398.6,
     "hasShortageItems": false,
     "shortageItemsCount": 0,
     "items": [
       {
-        "productId": "prod_1",
-        "productName": "Malabar Banana Chips (Special)",
-        "quantity": 23,
-        "unitPrice": 80.0,
-        "subtotal": 1840.0,
-        "isShortage": false
-      }
-    ],
-    "createdAt": "2026-10-07T08:03:00",
-    "billedAt": "2026-10-07T08:18:00"
-  },
-  {
-    "id": "ord_1019",
-    "invoiceNumber": "INV-2026-1019",
-    "shopId": "shop_53",
-    "shopName": "Prestige Food Point",
-    "shopAddress": "Kakkodi, Kozhikode",
-    "shopPhone": "9846876125",
-    "routeId": "route_9",
-    "routeName": "Koduvally Gold Market Route",
-    "agentId": "user_agent_101",
-    "agentName": "Rahul K (Sales Agent)",
-    "agentUsername": "agent1",
-    "status": "BILLED",
-    "cancelReason": null,
-    "hasGst": false,
-    "gstRate": 0,
-    "gstNumber": "",
-    "netAmount": 4744.0,
-    "gstAmount": 0.0,
-    "totalAmount": 4744.0,
-    "hasShortageItems": false,
-    "shortageItemsCount": 0,
-    "items": [
-      {
-        "productId": "prod_elec_3",
-        "productName": "Smart Indoor CCTV",
-        "quantity": 29,
-        "unitPrice": 50.0,
-        "subtotal": 1450.0,
-        "isShortage": false
-      },
-      {
-        "productId": "prod_1",
-        "productName": "Malabar Banana Chips (Special)",
-        "quantity": 18,
-        "unitPrice": 80.0,
-        "subtotal": 1440.0,
-        "isShortage": false
-      },
-      {
-        "productId": "prod_elec_4",
-        "productName": "Mini Blender Juicer",
-        "quantity": 18,
-        "unitPrice": 23.0,
-        "subtotal": 414.0,
-        "isShortage": false
-      },
-      {
-        "productId": "prod_3",
-        "productName": "Coconut Cookies Biscuit",
-        "quantity": 12,
+        "productId": "prod_clean_8",
+        "productName": "Bleach & Stain Remover (1 Litre)",
+        "quantity": 6,
+        "originalPrice": 125.0,
         "unitPrice": 120.0,
-        "subtotal": 1440.0,
-        "isShortage": false
-      }
-    ],
-    "createdAt": "2026-10-06T03:25:00",
-    "billedAt": "2026-10-06T03:40:00"
-  },
-  {
-    "id": "ord_1077",
-    "invoiceNumber": "INV-2026-1077",
-    "shopId": "shop_54",
-    "shopName": "Gold Crest Provisions",
-    "shopAddress": "Koduvally Market, Kozhikode",
-    "shopPhone": "9846435145",
-    "routeId": "route_9",
-    "routeName": "Koduvally Gold Market Route",
-    "agentId": "user_agent_102",
-    "agentName": "Sujith M (Sales Agent)",
-    "agentUsername": "agent2",
-    "status": "BILLED",
-    "cancelReason": null,
-    "hasGst": true,
-    "gstRate": 18,
-    "gstNumber": "32AABCU9603R1ZM",
-    "netAmount": 308.0,
-    "gstAmount": 55.44,
-    "totalAmount": 363.44,
-    "hasShortageItems": false,
-    "shortageItemsCount": 0,
-    "items": [
-      {
-        "productId": "prod_elec_5",
-        "productName": "Study Lamp Flexible",
-        "quantity": 28,
-        "unitPrice": 11.0,
-        "subtotal": 308.0,
-        "isShortage": false
-      }
-    ],
-    "createdAt": "2026-10-06T01:55:00",
-    "billedAt": "2026-10-06T02:32:00"
-  },
-  {
-    "id": "ord_1073",
-    "invoiceNumber": "INV-2026-1073",
-    "shopId": "shop_24",
-    "shopName": "Fisherman Port Corner",
-    "shopAddress": "Meenchanda, Kozhikode",
-    "shopPhone": "9846626465",
-    "routeId": "route_4",
-    "routeName": "Beypore Port Route",
-    "agentId": "user_agent_102",
-    "agentName": "Sujith M (Sales Agent)",
-    "agentUsername": "agent2",
-    "status": "BILLED",
-    "cancelReason": null,
-    "hasGst": false,
-    "gstRate": 0,
-    "gstNumber": "",
-    "netAmount": 5870.0,
-    "gstAmount": 0.0,
-    "totalAmount": 5870.0,
-    "hasShortageItems": true,
-    "shortageItemsCount": 1,
-    "items": [
-      {
-        "productId": "prod_2",
-        "productName": "Kerala Spicy Mixture (Premium)",
-        "quantity": 20,
-        "unitPrice": 65.0,
-        "subtotal": 1300.0,
+        "discountPerUnit": 5,
+        "subtotal": 720.0,
         "isShortage": false
       },
       {
-        "productId": "prod_elec_2",
-        "productName": "HD Smart Tv T4501",
-        "quantity": 1,
-        "unitPrice": 1950.0,
-        "subtotal": 1950.0,
+        "productId": "prod_clean_6",
+        "productName": "Antibacterial Handwash Refill (5L)",
+        "quantity": 11,
+        "originalPrice": 440.0,
+        "unitPrice": 440.0,
+        "discountPerUnit": 0,
+        "subtotal": 4840.0,
         "isShortage": false
       },
       {
-        "productId": "prod_5",
-        "productName": "Pineapple Halwa (Calicut Special)",
-        "quantity": 9,
-        "unitPrice": 140.0,
-        "subtotal": 1260.0,
-        "isShortage": true
+        "productId": "prod_food_5",
+        "productName": "Malabar Special Banana Chips (500g)",
+        "quantity": 2,
+        "originalPrice": 155.0,
+        "unitPrice": 155.0,
+        "discountPerUnit": 0,
+        "subtotal": 310.0,
+        "isShortage": false
       },
       {
-        "productId": "prod_1",
-        "productName": "Malabar Banana Chips (Special)",
-        "quantity": 17,
-        "unitPrice": 80.0,
-        "subtotal": 1360.0,
+        "productId": "prod_food_4",
+        "productName": "Pure Coconut Oil Special (1L)",
+        "quantity": 2,
+        "originalPrice": 220.0,
+        "unitPrice": 200.0,
+        "discountPerUnit": 20,
+        "subtotal": 400.0,
         "isShortage": false
       }
     ],
-    "createdAt": "2026-10-05T08:12:00",
-    "billedAt": "2026-10-05T08:32:00"
+    "createdAt": "2026-10-24T13:37:00.000Z",
+    "billedAt": null,
+    "billedBy": null
   },
   {
-    "id": "ord_1062",
-    "invoiceNumber": "INV-2026-1062",
-    "shopId": "shop_5",
-    "shopName": "Malabar Spices & Dryfruits",
-    "shopAddress": "Palayam, Kozhikode",
-    "shopPhone": "9846490301",
+    "id": "ord_1016",
+    "invoiceNumber": "INV-2026-1016",
+    "shopId": "shop_6",
+    "shopName": "City Centre Mart",
+    "shopAddress": "Mavoor Road, Kozhikode",
+    "shopPhone": "9846876838",
     "routeId": "route_1",
     "routeName": "Calicut City Route",
     "agentId": "user_agent_102",
     "agentName": "Sujith M (Sales Agent)",
     "agentUsername": "agent2",
-    "status": "BILLED",
+    "status": "PENDING",
     "cancelReason": null,
-    "hasGst": true,
-    "gstRate": 12,
-    "gstNumber": "32AABCU9603R1ZM",
-    "netAmount": 4135.0,
-    "gstAmount": 496.2,
-    "totalAmount": 4631.2,
+    "isGst": true,
+    "gstRate": 5,
+    "gstNumber": "32AABCS9565B1Z6",
+    "subtotalAmount": 4925.0,
+    "discountAmount": 275,
+    "gstAmount": 246.25,
+    "totalAmount": 5171.25,
     "hasShortageItems": false,
     "shortageItemsCount": 0,
     "items": [
       {
-        "productId": "prod_hl_1",
-        "productName": "Premium Cushion & Decor Set",
-        "quantity": 31,
-        "unitPrice": 85.0,
-        "subtotal": 2635.0,
+        "productId": "prod_food_8",
+        "productName": "Kashmiri Chilli Powder (1 Kg)",
+        "quantity": 3,
+        "originalPrice": 340.0,
+        "unitPrice": 340.0,
+        "discountPerUnit": 0,
+        "subtotal": 1020.0,
         "isShortage": false
       },
       {
-        "productId": "prod_elec_3",
-        "productName": "Smart Indoor CCTV",
-        "quantity": 30,
-        "unitPrice": 50.0,
-        "subtotal": 1500.0,
+        "productId": "prod_clean_3",
+        "productName": "Pine Disinfectant Floor Cleaner (5L)",
+        "quantity": 11,
+        "originalPrice": 380.0,
+        "unitPrice": 355.0,
+        "discountPerUnit": 25,
+        "subtotal": 3905.0,
         "isShortage": false
       }
     ],
-    "createdAt": "2026-10-05T03:58:00",
-    "billedAt": "2026-10-05T04:14:00"
+    "createdAt": "2026-10-24T10:48:00.000Z",
+    "billedAt": null,
+    "billedBy": null
   },
   {
-    "id": "ord_1095",
-    "invoiceNumber": "INV-2026-1095",
-    "shopId": "shop_10",
-    "shopName": "Koyilandy General Store",
-    "shopAddress": "Moodadi, Kozhikode",
-    "shopPhone": "9846791683",
-    "routeId": "route_2",
-    "routeName": "Koyilandy Coastal Route",
+    "id": "ord_1017",
+    "invoiceNumber": "INV-2026-1017",
+    "shopId": "shop_60",
+    "shopName": "North Malabar Traders",
+    "shopAddress": "Nadakkavu, Kozhikode",
+    "shopPhone": "9846314287",
+    "routeId": "route_10",
+    "routeName": "Nadakkavu - Kannur Road Route",
     "agentId": "user_agent_103",
     "agentName": "Pradeep Kumar (Sales Agent)",
     "agentUsername": "agent3",
     "status": "BILLED",
     "cancelReason": null,
-    "hasGst": true,
-    "gstRate": 18,
-    "gstNumber": "32AABCU9603R1ZM",
-    "netAmount": 1252.0,
-    "gstAmount": 225.36,
-    "totalAmount": 1477.36,
-    "hasShortageItems": false,
-    "shortageItemsCount": 0,
+    "isGst": false,
+    "gstRate": 0,
+    "gstNumber": "",
+    "subtotalAmount": 8216.0,
+    "discountAmount": 0,
+    "gstAmount": 0.0,
+    "totalAmount": 8216.0,
+    "hasShortageItems": true,
+    "shortageItemsCount": 1,
     "items": [
       {
-        "productId": "prod_elec_4",
-        "productName": "Mini Blender Juicer",
-        "quantity": 24,
-        "unitPrice": 23.0,
-        "subtotal": 552.0,
+        "productId": "prod_clean_1",
+        "productName": "Heavy Duty Laundry Detergent (5 Kg)",
+        "quantity": 4,
+        "originalPrice": 399.0,
+        "unitPrice": 399.0,
+        "discountPerUnit": 0,
+        "subtotal": 1596.0,
         "isShortage": false
       },
       {
-        "productId": "prod_elec_3",
-        "productName": "Smart Indoor CCTV",
+        "productId": "prod_food_8",
+        "productName": "Kashmiri Chilli Powder (1 Kg)",
+        "quantity": 6,
+        "originalPrice": 340.0,
+        "unitPrice": 340.0,
+        "discountPerUnit": 0,
+        "subtotal": 2040.0,
+        "isShortage": false
+      },
+      {
+        "productId": "prod_food_9",
+        "productName": "Calicut Black Halwa (1 Kg Box)",
         "quantity": 14,
-        "unitPrice": 50.0,
-        "subtotal": 700.0,
+        "originalPrice": 290.0,
+        "unitPrice": 290.0,
+        "discountPerUnit": 0,
+        "subtotal": 4060.0,
+        "isShortage": true
+      },
+      {
+        "productId": "prod_food_7",
+        "productName": "Pure Filter Coffee Powder (500g)",
+        "quantity": 2,
+        "originalPrice": 260.0,
+        "unitPrice": 260.0,
+        "discountPerUnit": 0,
+        "subtotal": 520.0,
         "isShortage": false
       }
     ],
-    "createdAt": "2026-10-05T03:49:00",
-    "billedAt": "2026-10-05T04:47:00"
+    "createdAt": "2026-10-23T12:52:00.000Z",
+    "billedAt": "2026-10-23T17:30:00.000Z",
+    "billedBy": "Anjali P (Billing Desk)"
   },
   {
-    "id": "ord_1007",
-    "invoiceNumber": "INV-2026-1007",
-    "shopId": "shop_14",
-    "shopName": "Ramanattukara Junction Store",
-    "shopAddress": "Ramanattukara, Kozhikode",
-    "shopPhone": "9846270928",
-    "routeId": "route_3",
-    "routeName": "Feroke - Ramanattukara Route",
+    "id": "ord_1018",
+    "invoiceNumber": "INV-2026-1018",
+    "shopId": "shop_7",
+    "shopName": "Coastal Hypermarket",
+    "shopAddress": "Elathur, Kozhikode",
+    "shopPhone": "9846298889",
+    "routeId": "route_2",
+    "routeName": "Koyilandy Coastal Route",
     "agentId": "user_agent_101",
     "agentName": "Rahul K (Sales Agent)",
     "agentUsername": "agent1",
     "status": "BILLED",
     "cancelReason": null,
-    "hasGst": false,
+    "isGst": false,
     "gstRate": 0,
     "gstNumber": "",
-    "netAmount": 2025.0,
+    "subtotalAmount": 4584.0,
+    "discountAmount": 140,
     "gstAmount": 0.0,
-    "totalAmount": 2025.0,
-    "hasShortageItems": false,
-    "shortageItemsCount": 0,
+    "totalAmount": 4584.0,
+    "hasShortageItems": true,
+    "shortageItemsCount": 1,
     "items": [
       {
-        "productId": "prod_elec_7",
-        "productName": "Smart Wireless Sensor Pack",
-        "quantity": 27,
-        "unitPrice": 75.0,
-        "subtotal": 2025.0,
+        "productId": "prod_food_9",
+        "productName": "Calicut Black Halwa (1 Kg Box)",
+        "quantity": 3,
+        "originalPrice": 290.0,
+        "unitPrice": 290.0,
+        "discountPerUnit": 0,
+        "subtotal": 870.0,
+        "isShortage": true
+      },
+      {
+        "productId": "prod_food_5",
+        "productName": "Malabar Special Banana Chips (500g)",
+        "quantity": 7,
+        "originalPrice": 155.0,
+        "unitPrice": 135.0,
+        "discountPerUnit": 20,
+        "subtotal": 945.0,
+        "isShortage": false
+      },
+      {
+        "productId": "prod_clean_2",
+        "productName": "Dishwash Gel Lemon Fresh (1 Litre)",
+        "quantity": 15,
+        "originalPrice": 145.0,
+        "unitPrice": 145.0,
+        "discountPerUnit": 0,
+        "subtotal": 2175.0,
+        "isShortage": false
+      },
+      {
+        "productId": "prod_clean_5",
+        "productName": "Glass & Shiny Surface Cleaner (500ml)",
+        "quantity": 6,
+        "originalPrice": 99.0,
+        "unitPrice": 99.0,
+        "discountPerUnit": 0,
+        "subtotal": 594.0,
         "isShortage": false
       }
     ],
-    "createdAt": "2026-10-05T03:05:00",
-    "billedAt": "2026-10-05T03:39:00"
+    "createdAt": "2026-10-23T17:23:00.000Z",
+    "billedAt": "2026-10-23T17:30:00.000Z",
+    "billedBy": "Anjali P (Billing Desk)"
   },
   {
-    "id": "ord_1089",
-    "invoiceNumber": "INV-2026-1089",
+    "id": "ord_1019",
+    "invoiceNumber": "INV-2026-1019",
+    "shopId": "shop_42",
+    "shopName": "Valley View Groceries",
+    "shopAddress": "Balussery Town, Kozhikode",
+    "shopPhone": "9846692286",
+    "routeId": "route_7",
+    "routeName": "Balussery Route",
+    "agentId": "user_agent_105",
+    "agentName": "Manoj V (Sales Agent)",
+    "agentUsername": "agent5",
+    "status": "BILLED",
+    "cancelReason": null,
+    "isGst": false,
+    "gstRate": 0,
+    "gstNumber": "",
+    "subtotalAmount": 10830.0,
+    "discountAmount": 60,
+    "gstAmount": 0.0,
+    "totalAmount": 10830.0,
+    "hasShortageItems": true,
+    "shortageItemsCount": 1,
+    "items": [
+      {
+        "productId": "prod_food_10",
+        "productName": "Roasted Cashew Nuts W320 (500g)",
+        "quantity": 3,
+        "originalPrice": 460.0,
+        "unitPrice": 460.0,
+        "discountPerUnit": 0,
+        "subtotal": 1380.0,
+        "isShortage": true
+      },
+      {
+        "productId": "prod_food_4",
+        "productName": "Pure Coconut Oil Special (1L)",
+        "quantity": 13,
+        "originalPrice": 220.0,
+        "unitPrice": 220.0,
+        "discountPerUnit": 0,
+        "subtotal": 2860.0,
+        "isShortage": false
+      },
+      {
+        "productId": "prod_food_5",
+        "productName": "Malabar Special Banana Chips (500g)",
+        "quantity": 6,
+        "originalPrice": 155.0,
+        "unitPrice": 145.0,
+        "discountPerUnit": 10,
+        "subtotal": 870.0,
+        "isShortage": false
+      },
+      {
+        "productId": "prod_clean_6",
+        "productName": "Antibacterial Handwash Refill (5L)",
+        "quantity": 13,
+        "originalPrice": 440.0,
+        "unitPrice": 440.0,
+        "discountPerUnit": 0,
+        "subtotal": 5720.0,
+        "isShortage": false
+      }
+    ],
+    "createdAt": "2026-10-23T09:52:00.000Z",
+    "billedAt": "2026-10-23T17:30:00.000Z",
+    "billedBy": "Anjali P (Billing Desk)"
+  },
+  {
+    "id": "ord_1020",
+    "invoiceNumber": "INV-2026-1020",
     "shopId": "shop_55",
     "shopName": "Nadakkavu High Street Store",
     "shopAddress": "Vellayil, Kozhikode",
@@ -5896,390 +2438,1420 @@ const SEED_ORDERS = [
     "agentUsername": "agent3",
     "status": "BILLED",
     "cancelReason": null,
-    "hasGst": true,
-    "gstRate": 18,
-    "gstNumber": "32AABCU9603R1ZM",
-    "netAmount": 3481.0,
-    "gstAmount": 626.58,
-    "totalAmount": 4107.58,
+    "isGst": true,
+    "gstRate": 12,
+    "gstNumber": "32AABCS8007B1Z9",
+    "subtotalAmount": 7836.0,
+    "discountAmount": 75,
+    "gstAmount": 940.32,
+    "totalAmount": 8776.32,
     "hasShortageItems": false,
     "shortageItemsCount": 0,
     "items": [
       {
-        "productId": "prod_elec_4",
-        "productName": "Mini Blender Juicer",
-        "quantity": 25,
-        "unitPrice": 23.0,
-        "subtotal": 575.0,
-        "isShortage": false
-      },
-      {
-        "productId": "prod_elec_1",
-        "productName": "Philips Hair dryer 200",
-        "quantity": 12,
-        "unitPrice": 110.0,
-        "subtotal": 1320.0,
-        "isShortage": false
-      },
-      {
-        "productId": "prod_elec_5",
-        "productName": "Study Lamp Flexible",
-        "quantity": 26,
-        "unitPrice": 11.0,
-        "subtotal": 286.0,
-        "isShortage": false
-      },
-      {
-        "productId": "prod_6",
-        "productName": "Crispy Butter Rusk",
-        "quantity": 26,
-        "unitPrice": 50.0,
-        "subtotal": 1300.0,
-        "isShortage": false
-      }
-    ],
-    "createdAt": "2026-10-03T09:10:00",
-    "billedAt": "2026-10-03T10:03:00"
-  },
-  {
-    "id": "ord_1016",
-    "invoiceNumber": "INV-2026-1016",
-    "shopId": "shop_6",
-    "shopName": "City Centre Mart",
-    "shopAddress": "Mavoor Road, Kozhikode",
-    "shopPhone": "9846876838",
-    "routeId": "route_1",
-    "routeName": "Calicut City Route",
-    "agentId": "user_agent_101",
-    "agentName": "Rahul K (Sales Agent)",
-    "agentUsername": "agent1",
-    "status": "BILLED",
-    "cancelReason": null,
-    "hasGst": false,
-    "gstRate": 0,
-    "gstNumber": "",
-    "netAmount": 5830.0,
-    "gstAmount": 0.0,
-    "totalAmount": 5830.0,
-    "hasShortageItems": true,
-    "shortageItemsCount": 1,
-    "items": [
-      {
-        "productId": "prod_5",
-        "productName": "Pineapple Halwa (Calicut Special)",
-        "quantity": 14,
-        "unitPrice": 140.0,
-        "subtotal": 1960.0,
-        "isShortage": true
-      },
-      {
-        "productId": "prod_1",
-        "productName": "Malabar Banana Chips (Special)",
-        "quantity": 24,
-        "unitPrice": 80.0,
-        "subtotal": 1920.0,
-        "isShortage": false
-      },
-      {
-        "productId": "prod_elec_2",
-        "productName": "HD Smart Tv T4501",
-        "quantity": 1,
-        "unitPrice": 1950.0,
-        "subtotal": 1950.0,
-        "isShortage": false
-      }
-    ],
-    "createdAt": "2026-10-02T07:47:00",
-    "billedAt": "2026-10-02T08:36:00"
-  },
-  {
-    "id": "ord_1035",
-    "invoiceNumber": "INV-2026-1035",
-    "shopId": "shop_2",
-    "shopName": "Green Stores Provision",
-    "shopAddress": "Mavoor Road, Kozhikode",
-    "shopPhone": "9846672763",
-    "routeId": "route_1",
-    "routeName": "Calicut City Route",
-    "agentId": "user_agent_101",
-    "agentName": "Rahul K (Sales Agent)",
-    "agentUsername": "agent1",
-    "status": "BILLED",
-    "cancelReason": null,
-    "hasGst": true,
-    "gstRate": 18,
-    "gstNumber": "32AABCU9603R1ZM",
-    "netAmount": 6245.0,
-    "gstAmount": 1124.1,
-    "totalAmount": 7369.1,
-    "hasShortageItems": false,
-    "shortageItemsCount": 0,
-    "items": [
-      {
-        "productId": "prod_3",
-        "productName": "Coconut Cookies Biscuit",
-        "quantity": 12,
-        "unitPrice": 120.0,
-        "subtotal": 1440.0,
-        "isShortage": false
-      },
-      {
-        "productId": "prod_elec_7",
-        "productName": "Smart Wireless Sensor Pack",
-        "quantity": 19,
-        "unitPrice": 75.0,
-        "subtotal": 1425.0,
-        "isShortage": false
-      },
-      {
-        "productId": "prod_elec_1",
-        "productName": "Philips Hair dryer 200",
-        "quantity": 13,
-        "unitPrice": 110.0,
-        "subtotal": 1430.0,
-        "isShortage": false
-      },
-      {
-        "productId": "prod_elec_2",
-        "productName": "HD Smart Tv T4501",
-        "quantity": 1,
-        "unitPrice": 1950.0,
-        "subtotal": 1950.0,
-        "isShortage": false
-      }
-    ],
-    "createdAt": "2026-10-02T07:13:00",
-    "billedAt": "2026-10-02T08:13:00"
-  },
-  {
-    "id": "ord_1111",
-    "invoiceNumber": "INV-2026-1111",
-    "shopId": "shop_36",
-    "shopName": "Mountain View Mart",
-    "shopAddress": "Adivaram, Kozhikode",
-    "shopPhone": "9846752259",
-    "routeId": "route_6",
-    "routeName": "Thamarassery Hill Route",
-    "agentId": "user_agent_104",
-    "agentName": "Arun Kumar (Sales Agent)",
-    "agentUsername": "agent4",
-    "status": "BILLED",
-    "cancelReason": null,
-    "hasGst": true,
-    "gstRate": 18,
-    "gstNumber": "32AABCU9603R1ZM",
-    "netAmount": 2240.0,
-    "gstAmount": 403.2,
-    "totalAmount": 2643.2,
-    "hasShortageItems": false,
-    "shortageItemsCount": 0,
-    "items": [
-      {
-        "productId": "prod_1",
-        "productName": "Malabar Banana Chips (Special)",
-        "quantity": 28,
-        "unitPrice": 80.0,
-        "subtotal": 2240.0,
-        "isShortage": false
-      }
-    ],
-    "createdAt": "2026-10-02T05:20:00",
-    "billedAt": "2026-10-02T05:48:00"
-  },
-  {
-    "id": "ord_1091",
-    "invoiceNumber": "INV-2026-1091",
-    "shopId": "shop_31",
-    "shopName": "Thamarassery Ghat Store",
-    "shopAddress": "Koduvally, Kozhikode",
-    "shopPhone": "9846640296",
-    "routeId": "route_6",
-    "routeName": "Thamarassery Hill Route",
-    "agentId": "user_agent_103",
-    "agentName": "Pradeep Kumar (Sales Agent)",
-    "agentUsername": "agent3",
-    "status": "BILLED",
-    "cancelReason": null,
-    "hasGst": true,
-    "gstRate": 18,
-    "gstNumber": "32AABCU9603R1ZM",
-    "netAmount": 5150.0,
-    "gstAmount": 927.0,
-    "totalAmount": 6077.0,
-    "hasShortageItems": true,
-    "shortageItemsCount": 1,
-    "items": [
-      {
-        "productId": "prod_4",
-        "productName": "Roasted Cashew Nuts",
-        "quantity": 17,
-        "unitPrice": 150.0,
-        "subtotal": 2550.0,
-        "isShortage": true
-      },
-      {
-        "productId": "prod_2",
-        "productName": "Kerala Spicy Mixture (Premium)",
-        "quantity": 40,
-        "unitPrice": 65.0,
-        "subtotal": 2600.0,
-        "isShortage": false
-      }
-    ],
-    "createdAt": "2026-10-02T03:41:00",
-    "billedAt": "2026-10-02T04:28:00"
-  },
-  {
-    "id": "ord_1028",
-    "invoiceNumber": "INV-2026-1028",
-    "shopId": "shop_7",
-    "shopName": "Coastal Hypermarket",
-    "shopAddress": "Elathur, Kozhikode",
-    "shopPhone": "9846298889",
-    "routeId": "route_2",
-    "routeName": "Koyilandy Coastal Route",
-    "agentId": "user_agent_101",
-    "agentName": "Rahul K (Sales Agent)",
-    "agentUsername": "agent1",
-    "status": "BILLED",
-    "cancelReason": null,
-    "hasGst": false,
-    "gstRate": 0,
-    "gstNumber": "",
-    "netAmount": 5850.0,
-    "gstAmount": 0.0,
-    "totalAmount": 5850.0,
-    "hasShortageItems": true,
-    "shortageItemsCount": 1,
-    "items": [
-      {
-        "productId": "prod_4",
-        "productName": "Roasted Cashew Nuts",
-        "quantity": 39,
-        "unitPrice": 150.0,
+        "productId": "prod_food_2",
+        "productName": "Chakki Fresh Wheat Atta (10 Kg)",
+        "quantity": 15,
+        "originalPrice": 395.0,
+        "unitPrice": 390.0,
+        "discountPerUnit": 5,
         "subtotal": 5850.0,
-        "isShortage": true
-      }
-    ],
-    "createdAt": "2026-10-02T03:13:00",
-    "billedAt": "2026-10-02T04:06:00"
-  },
-  {
-    "id": "ord_1102",
-    "invoiceNumber": "INV-2026-1102",
-    "shopId": "shop_50",
-    "shopName": "Eranhikkal Spices & Bakery",
-    "shopAddress": "Kakkodi, Kozhikode",
-    "shopPhone": "9846112916",
-    "routeId": "route_9",
-    "routeName": "Koduvally Gold Market Route",
-    "agentId": "user_agent_103",
-    "agentName": "Pradeep Kumar (Sales Agent)",
-    "agentUsername": "agent3",
-    "status": "CANCELLED",
-    "cancelReason": "Customer cancelled before dispatch",
-    "hasGst": false,
-    "gstRate": 0,
-    "gstNumber": "",
-    "netAmount": 3860.0,
-    "gstAmount": 0.0,
-    "totalAmount": 3860.0,
-    "hasShortageItems": true,
-    "shortageItemsCount": 1,
-    "items": [
-      {
-        "productId": "prod_6",
-        "productName": "Crispy Butter Rusk",
-        "quantity": 24,
-        "unitPrice": 50.0,
-        "subtotal": 1200.0,
         "isShortage": false
       },
       {
-        "productId": "prod_5",
-        "productName": "Pineapple Halwa (Calicut Special)",
-        "quantity": 19,
-        "unitPrice": 140.0,
-        "subtotal": 2660.0,
-        "isShortage": true
+        "productId": "prod_food_3",
+        "productName": "Refined Sunflower Cooking Oil (1L)",
+        "quantity": 7,
+        "originalPrice": 138.0,
+        "unitPrice": 138.0,
+        "discountPerUnit": 0,
+        "subtotal": 966.0,
+        "isShortage": false
+      },
+      {
+        "productId": "prod_clean_4",
+        "productName": "Toilet Bowl Power Cleaner (500ml)",
+        "quantity": 12,
+        "originalPrice": 85.0,
+        "unitPrice": 85.0,
+        "discountPerUnit": 0,
+        "subtotal": 1020.0,
+        "isShortage": false
       }
     ],
-    "createdAt": "2026-10-02T02:19:00",
-    "billedAt": null
+    "createdAt": "2026-10-23T17:41:00.000Z",
+    "billedAt": "2026-10-23T17:30:00.000Z",
+    "billedBy": "Anjali P (Billing Desk)"
   },
   {
-    "id": "ord_1090",
-    "invoiceNumber": "INV-2026-1090",
+    "id": "ord_1021",
+    "invoiceNumber": "INV-2026-1021",
     "shopId": "shop_1",
     "shopName": "Royal Bakers & Cool Bar",
     "shopAddress": "Palayam, Kozhikode",
     "shopPhone": "9846384043",
     "routeId": "route_1",
     "routeName": "Calicut City Route",
-    "agentId": "user_agent_103",
-    "agentName": "Pradeep Kumar (Sales Agent)",
-    "agentUsername": "agent3",
+    "agentId": "user_agent_101",
+    "agentName": "Rahul K (Sales Agent)",
+    "agentUsername": "agent1",
     "status": "BILLED",
     "cancelReason": null,
-    "hasGst": false,
-    "gstRate": 0,
-    "gstNumber": "",
-    "netAmount": 850.0,
-    "gstAmount": 0.0,
-    "totalAmount": 850.0,
+    "isGst": true,
+    "gstRate": 12,
+    "gstNumber": "32AABCS1653B1Z6",
+    "subtotalAmount": 5725.0,
+    "discountAmount": 100,
+    "gstAmount": 687.0,
+    "totalAmount": 6412.0,
     "hasShortageItems": false,
     "shortageItemsCount": 0,
     "items": [
       {
-        "productId": "prod_elec_3",
-        "productName": "Smart Indoor CCTV",
-        "quantity": 17,
-        "unitPrice": 50.0,
-        "subtotal": 850.0,
+        "productId": "prod_clean_8",
+        "productName": "Bleach & Stain Remover (1 Litre)",
+        "quantity": 15,
+        "originalPrice": 125.0,
+        "unitPrice": 125.0,
+        "discountPerUnit": 0,
+        "subtotal": 1875.0,
+        "isShortage": false
+      },
+      {
+        "productId": "prod_food_2",
+        "productName": "Chakki Fresh Wheat Atta (10 Kg)",
+        "quantity": 10,
+        "originalPrice": 395.0,
+        "unitPrice": 385.0,
+        "discountPerUnit": 10,
+        "subtotal": 3850.0,
         "isShortage": false
       }
     ],
-    "createdAt": "2026-10-02T00:52:00",
-    "billedAt": "2026-10-02T01:29:00"
+    "createdAt": "2026-10-23T10:54:00.000Z",
+    "billedAt": "2026-10-23T17:30:00.000Z",
+    "billedBy": "Anjali P (Billing Desk)"
   },
   {
-    "id": "ord_1138",
-    "invoiceNumber": "INV-2026-1138",
-    "shopId": "shop_33",
-    "shopName": "Hilltop Fresh Mart",
-    "shopAddress": "Adivaram, Kozhikode",
-    "shopPhone": "9846697609",
-    "routeId": "route_6",
-    "routeName": "Thamarassery Hill Route",
+    "id": "ord_1022",
+    "invoiceNumber": "INV-2026-1022",
+    "shopId": "shop_14",
+    "shopName": "Ramanattukara Junction Store",
+    "shopAddress": "Ramanattukara, Kozhikode",
+    "shopPhone": "9846270928",
+    "routeId": "route_3",
+    "routeName": "Feroke - Ramanattukara Route",
     "agentId": "user_agent_106",
     "agentName": "Nikhil Raj (Sales Agent)",
     "agentUsername": "agent6",
     "status": "BILLED",
     "cancelReason": null,
-    "hasGst": true,
-    "gstRate": 12,
-    "gstNumber": "32AABCU9603R1ZM",
-    "netAmount": 1105.0,
-    "gstAmount": 132.6,
-    "totalAmount": 1237.6,
+    "isGst": false,
+    "gstRate": 0,
+    "gstNumber": "",
+    "subtotalAmount": 2020.0,
+    "discountAmount": 0,
+    "gstAmount": 0.0,
+    "totalAmount": 2020.0,
     "hasShortageItems": false,
     "shortageItemsCount": 0,
     "items": [
       {
-        "productId": "prod_2",
-        "productName": "Kerala Spicy Mixture (Premium)",
-        "quantity": 17,
-        "unitPrice": 65.0,
+        "productId": "prod_clean_2",
+        "productName": "Dishwash Gel Lemon Fresh (1 Litre)",
+        "quantity": 11,
+        "originalPrice": 145.0,
+        "unitPrice": 145.0,
+        "discountPerUnit": 0,
+        "subtotal": 1595.0,
+        "isShortage": false
+      },
+      {
+        "productId": "prod_clean_4",
+        "productName": "Toilet Bowl Power Cleaner (500ml)",
+        "quantity": 5,
+        "originalPrice": 85.0,
+        "unitPrice": 85.0,
+        "discountPerUnit": 0,
+        "subtotal": 425.0,
+        "isShortage": false
+      }
+    ],
+    "createdAt": "2026-10-23T12:52:00.000Z",
+    "billedAt": "2026-10-23T17:30:00.000Z",
+    "billedBy": "Anjali P (Billing Desk)"
+  },
+  {
+    "id": "ord_1023",
+    "invoiceNumber": "INV-2026-1023",
+    "shopId": "shop_52",
+    "shopName": "Jewel Street Mart",
+    "shopAddress": "Eranhikkal, Kozhikode",
+    "shopPhone": "9846541311",
+    "routeId": "route_9",
+    "routeName": "Koduvally Gold Market Route",
+    "agentId": "user_agent_102",
+    "agentName": "Sujith M (Sales Agent)",
+    "agentUsername": "agent2",
+    "status": "BILLED",
+    "cancelReason": null,
+    "isGst": true,
+    "gstRate": 18,
+    "gstNumber": "32AABCS2771B1Z7",
+    "subtotalAmount": 6691.0,
+    "discountAmount": 0,
+    "gstAmount": 1204.38,
+    "totalAmount": 7895.38,
+    "hasShortageItems": false,
+    "shortageItemsCount": 0,
+    "items": [
+      {
+        "productId": "prod_clean_1",
+        "productName": "Heavy Duty Laundry Detergent (5 Kg)",
+        "quantity": 14,
+        "originalPrice": 399.0,
+        "unitPrice": 399.0,
+        "discountPerUnit": 0,
+        "subtotal": 5586.0,
+        "isShortage": false
+      },
+      {
+        "productId": "prod_clean_4",
+        "productName": "Toilet Bowl Power Cleaner (500ml)",
+        "quantity": 13,
+        "originalPrice": 85.0,
+        "unitPrice": 85.0,
+        "discountPerUnit": 0,
         "subtotal": 1105.0,
         "isShortage": false
       }
     ],
-    "createdAt": "2026-10-01T10:12:00",
-    "billedAt": "2026-10-01T10:52:00"
+    "createdAt": "2026-10-23T15:11:00.000Z",
+    "billedAt": "2026-10-23T17:30:00.000Z",
+    "billedBy": "Anjali P (Billing Desk)"
   },
   {
-    "id": "ord_1057",
-    "invoiceNumber": "INV-2026-1057",
+    "id": "ord_1024",
+    "invoiceNumber": "INV-2026-1024",
+    "shopId": "shop_56",
+    "shopName": "Vellayil Coastal Provisions",
+    "shopAddress": "Nadakkavu, Kozhikode",
+    "shopPhone": "9846575261",
+    "routeId": "route_10",
+    "routeName": "Nadakkavu - Kannur Road Route",
+    "agentId": "user_agent_101",
+    "agentName": "Rahul K (Sales Agent)",
+    "agentUsername": "agent1",
+    "status": "BILLED",
+    "cancelReason": null,
+    "isGst": false,
+    "gstRate": 0,
+    "gstNumber": "",
+    "subtotalAmount": 2694.0,
+    "discountAmount": 75,
+    "gstAmount": 0.0,
+    "totalAmount": 2694.0,
+    "hasShortageItems": false,
+    "shortageItemsCount": 0,
+    "items": [
+      {
+        "productId": "prod_clean_5",
+        "productName": "Glass & Shiny Surface Cleaner (500ml)",
+        "quantity": 6,
+        "originalPrice": 99.0,
+        "unitPrice": 99.0,
+        "discountPerUnit": 0,
+        "subtotal": 594.0,
+        "isShortage": false
+      },
+      {
+        "productId": "prod_clean_2",
+        "productName": "Dishwash Gel Lemon Fresh (1 Litre)",
+        "quantity": 15,
+        "originalPrice": 145.0,
+        "unitPrice": 140.0,
+        "discountPerUnit": 5,
+        "subtotal": 2100.0,
+        "isShortage": false
+      }
+    ],
+    "createdAt": "2026-10-23T16:24:00.000Z",
+    "billedAt": "2026-10-23T17:30:00.000Z",
+    "billedBy": "Anjali P (Billing Desk)"
+  },
+  {
+    "id": "ord_1025",
+    "invoiceNumber": "INV-2026-1025",
+    "shopId": "shop_26",
+    "shopName": "Payyoli Express Store",
+    "shopAddress": "Iringal, Kozhikode",
+    "shopPhone": "9846664795",
+    "routeId": "route_5",
+    "routeName": "Vadakara Highway Route",
+    "agentId": "user_agent_103",
+    "agentName": "Pradeep Kumar (Sales Agent)",
+    "agentUsername": "agent3",
+    "status": "BILLED",
+    "cancelReason": null,
+    "isGst": true,
+    "gstRate": 12,
+    "gstNumber": "32AABCS1626B1Z2",
+    "subtotalAmount": 8970.0,
+    "discountAmount": 30,
+    "gstAmount": 1076.4,
+    "totalAmount": 10046.4,
+    "hasShortageItems": false,
+    "shortageItemsCount": 0,
+    "items": [
+      {
+        "productId": "prod_clean_2",
+        "productName": "Dishwash Gel Lemon Fresh (1 Litre)",
+        "quantity": 12,
+        "originalPrice": 145.0,
+        "unitPrice": 145.0,
+        "discountPerUnit": 0,
+        "subtotal": 1740.0,
+        "isShortage": false
+      },
+      {
+        "productId": "prod_clean_7",
+        "productName": "Spin Mop with Stainless Bucket",
+        "quantity": 10,
+        "originalPrice": 650.0,
+        "unitPrice": 650.0,
+        "discountPerUnit": 0,
+        "subtotal": 6500.0,
+        "isShortage": false
+      },
+      {
+        "productId": "prod_clean_3",
+        "productName": "Pine Disinfectant Floor Cleaner (5L)",
+        "quantity": 2,
+        "originalPrice": 380.0,
+        "unitPrice": 365.0,
+        "discountPerUnit": 15,
+        "subtotal": 730.0,
+        "isShortage": false
+      }
+    ],
+    "createdAt": "2026-10-23T13:14:00.000Z",
+    "billedAt": "2026-10-23T17:30:00.000Z",
+    "billedBy": "Anjali P (Billing Desk)"
+  },
+  {
+    "id": "ord_1026",
+    "invoiceNumber": "INV-2026-1026",
+    "shopId": "shop_39",
+    "shopName": "Ulliyeri Central Store",
+    "shopAddress": "Balussery Town, Kozhikode",
+    "shopPhone": "9846813344",
+    "routeId": "route_7",
+    "routeName": "Balussery Route",
+    "agentId": "user_agent_104",
+    "agentName": "Arun Kumar (Sales Agent)",
+    "agentUsername": "agent4",
+    "status": "BILLED",
+    "cancelReason": null,
+    "isGst": false,
+    "gstRate": 0,
+    "gstNumber": "",
+    "subtotalAmount": 4270.0,
+    "discountAmount": 100,
+    "gstAmount": 0.0,
+    "totalAmount": 4270.0,
+    "hasShortageItems": false,
+    "shortageItemsCount": 0,
+    "items": [
+      {
+        "productId": "prod_clean_4",
+        "productName": "Toilet Bowl Power Cleaner (500ml)",
+        "quantity": 8,
+        "originalPrice": 85.0,
+        "unitPrice": 85.0,
+        "discountPerUnit": 0,
+        "subtotal": 680.0,
+        "isShortage": false
+      },
+      {
+        "productId": "prod_clean_7",
+        "productName": "Spin Mop with Stainless Bucket",
+        "quantity": 5,
+        "originalPrice": 650.0,
+        "unitPrice": 630.0,
+        "discountPerUnit": 20,
+        "subtotal": 3150.0,
+        "isShortage": false
+      },
+      {
+        "productId": "prod_food_4",
+        "productName": "Pure Coconut Oil Special (1L)",
+        "quantity": 2,
+        "originalPrice": 220.0,
+        "unitPrice": 220.0,
+        "discountPerUnit": 0,
+        "subtotal": 440.0,
+        "isShortage": false
+      }
+    ],
+    "createdAt": "2026-10-23T14:56:00.000Z",
+    "billedAt": "2026-10-23T17:30:00.000Z",
+    "billedBy": "Anjali P (Billing Desk)"
+  },
+  {
+    "id": "ord_1027",
+    "invoiceNumber": "INV-2026-1027",
+    "shopId": "shop_44",
+    "shopName": "Medical College Corner Store",
+    "shopAddress": "Medical College, Kozhikode",
+    "shopPhone": "9846923285",
+    "routeId": "route_8",
+    "routeName": "Kunnamangalam Metro Route",
+    "agentId": "user_agent_106",
+    "agentName": "Nikhil Raj (Sales Agent)",
+    "agentUsername": "agent6",
+    "status": "BILLED",
+    "cancelReason": null,
+    "isGst": true,
+    "gstRate": 12,
+    "gstNumber": "32AABCS5844B1Z9",
+    "subtotalAmount": 13343.0,
+    "discountAmount": 0,
+    "gstAmount": 1601.16,
+    "totalAmount": 14944.16,
+    "hasShortageItems": false,
+    "shortageItemsCount": 0,
+    "items": [
+      {
+        "productId": "prod_food_3",
+        "productName": "Refined Sunflower Cooking Oil (1L)",
+        "quantity": 12,
+        "originalPrice": 138.0,
+        "unitPrice": 138.0,
+        "discountPerUnit": 0,
+        "subtotal": 1656.0,
+        "isShortage": false
+      },
+      {
+        "productId": "prod_clean_1",
+        "productName": "Heavy Duty Laundry Detergent (5 Kg)",
+        "quantity": 13,
+        "originalPrice": 399.0,
+        "unitPrice": 399.0,
+        "discountPerUnit": 0,
+        "subtotal": 5187.0,
+        "isShortage": false
+      },
+      {
+        "productId": "prod_clean_7",
+        "productName": "Spin Mop with Stainless Bucket",
+        "quantity": 10,
+        "originalPrice": 650.0,
+        "unitPrice": 650.0,
+        "discountPerUnit": 0,
+        "subtotal": 6500.0,
+        "isShortage": false
+      }
+    ],
+    "createdAt": "2026-10-23T12:33:00.000Z",
+    "billedAt": "2026-10-23T17:30:00.000Z",
+    "billedBy": "Anjali P (Billing Desk)"
+  },
+  {
+    "id": "ord_1028",
+    "invoiceNumber": "INV-2026-1028",
+    "shopId": "shop_9",
+    "shopName": "Seaside Daily Needs",
+    "shopAddress": "Koyilandy Town, Kozhikode",
+    "shopPhone": "9846558483",
+    "routeId": "route_2",
+    "routeName": "Koyilandy Coastal Route",
+    "agentId": "user_agent_102",
+    "agentName": "Sujith M (Sales Agent)",
+    "agentUsername": "agent2",
+    "status": "BILLED",
+    "cancelReason": null,
+    "isGst": false,
+    "gstRate": 0,
+    "gstNumber": "",
+    "subtotalAmount": 9210.0,
+    "discountAmount": 120,
+    "gstAmount": 0.0,
+    "totalAmount": 9210.0,
+    "hasShortageItems": true,
+    "shortageItemsCount": 1,
+    "items": [
+      {
+        "productId": "prod_food_6",
+        "productName": "Kerala Spicy Mixture (500g)",
+        "quantity": 10,
+        "originalPrice": 125.0,
+        "unitPrice": 125.0,
+        "discountPerUnit": 0,
+        "subtotal": 1250.0,
+        "isShortage": false
+      },
+      {
+        "productId": "prod_food_10",
+        "productName": "Roasted Cashew Nuts W320 (500g)",
+        "quantity": 6,
+        "originalPrice": 460.0,
+        "unitPrice": 440.0,
+        "discountPerUnit": 20,
+        "subtotal": 2640.0,
+        "isShortage": true
+      },
+      {
+        "productId": "prod_clean_3",
+        "productName": "Pine Disinfectant Floor Cleaner (5L)",
+        "quantity": 14,
+        "originalPrice": 380.0,
+        "unitPrice": 380.0,
+        "discountPerUnit": 0,
+        "subtotal": 5320.0,
+        "isShortage": false
+      }
+    ],
+    "createdAt": "2026-10-23T15:52:00.000Z",
+    "billedAt": "2026-10-23T17:30:00.000Z",
+    "billedBy": "Anjali P (Billing Desk)"
+  },
+  {
+    "id": "ord_1029",
+    "invoiceNumber": "INV-2026-1029",
+    "shopId": "shop_30",
+    "shopName": "Malabar Coast Retailers",
+    "shopAddress": "Vadakara Commercial Center, Kozhikode",
+    "shopPhone": "9846662325",
+    "routeId": "route_5",
+    "routeName": "Vadakara Highway Route",
+    "agentId": "user_agent_104",
+    "agentName": "Arun Kumar (Sales Agent)",
+    "agentUsername": "agent4",
+    "status": "BILLED",
+    "cancelReason": null,
+    "isGst": false,
+    "gstRate": 0,
+    "gstNumber": "",
+    "subtotalAmount": 15260.0,
+    "discountAmount": 0,
+    "gstAmount": 0.0,
+    "totalAmount": 15260.0,
+    "hasShortageItems": false,
+    "shortageItemsCount": 0,
+    "items": [
+      {
+        "productId": "prod_clean_7",
+        "productName": "Spin Mop with Stainless Bucket",
+        "quantity": 14,
+        "originalPrice": 650.0,
+        "unitPrice": 650.0,
+        "discountPerUnit": 0,
+        "subtotal": 9100.0,
+        "isShortage": false
+      },
+      {
+        "productId": "prod_clean_6",
+        "productName": "Antibacterial Handwash Refill (5L)",
+        "quantity": 14,
+        "originalPrice": 440.0,
+        "unitPrice": 440.0,
+        "discountPerUnit": 0,
+        "subtotal": 6160.0,
+        "isShortage": false
+      }
+    ],
+    "createdAt": "2026-10-23T16:53:00.000Z",
+    "billedAt": "2026-10-23T17:30:00.000Z",
+    "billedBy": "Anjali P (Billing Desk)"
+  },
+  {
+    "id": "ord_1030",
+    "invoiceNumber": "INV-2026-1030",
+    "shopId": "shop_19",
+    "shopName": "Beypore Port Provisions",
+    "shopAddress": "Kallayi, Kozhikode",
+    "shopPhone": "9846327681",
+    "routeId": "route_4",
+    "routeName": "Beypore Port Route",
+    "agentId": "user_agent_105",
+    "agentName": "Manoj V (Sales Agent)",
+    "agentUsername": "agent5",
+    "status": "BILLED",
+    "cancelReason": null,
+    "isGst": false,
+    "gstRate": 0,
+    "gstNumber": "",
+    "subtotalAmount": 7010.0,
+    "discountAmount": 110,
+    "gstAmount": 0.0,
+    "totalAmount": 7010.0,
+    "hasShortageItems": true,
+    "shortageItemsCount": 1,
+    "items": [
+      {
+        "productId": "prod_food_10",
+        "productName": "Roasted Cashew Nuts W320 (500g)",
+        "quantity": 14,
+        "originalPrice": 460.0,
+        "unitPrice": 455.0,
+        "discountPerUnit": 5,
+        "subtotal": 6370.0,
+        "isShortage": true
+      },
+      {
+        "productId": "prod_food_8",
+        "productName": "Kashmiri Chilli Powder (1 Kg)",
+        "quantity": 2,
+        "originalPrice": 340.0,
+        "unitPrice": 320.0,
+        "discountPerUnit": 20,
+        "subtotal": 640.0,
+        "isShortage": false
+      }
+    ],
+    "createdAt": "2026-10-23T14:15:00.000Z",
+    "billedAt": "2026-10-23T17:30:00.000Z",
+    "billedBy": "Anjali P (Billing Desk)"
+  },
+  {
+    "id": "ord_1031",
+    "invoiceNumber": "INV-2026-1031",
+    "shopId": "shop_50",
+    "shopName": "Eranhikkal Spices & Bakery",
+    "shopAddress": "Kakkodi, Kozhikode",
+    "shopPhone": "9846112916",
+    "routeId": "route_9",
+    "routeName": "Koduvally Gold Market Route",
+    "agentId": "user_agent_101",
+    "agentName": "Rahul K (Sales Agent)",
+    "agentUsername": "agent1",
+    "status": "BILLED",
+    "cancelReason": null,
+    "isGst": true,
+    "gstRate": 18,
+    "gstNumber": "32AABCS5082B1Z2",
+    "subtotalAmount": 8415.0,
+    "discountAmount": 150,
+    "gstAmount": 1514.7,
+    "totalAmount": 9929.7,
+    "hasShortageItems": false,
+    "shortageItemsCount": 0,
+    "items": [
+      {
+        "productId": "prod_food_7",
+        "productName": "Pure Filter Coffee Powder (500g)",
+        "quantity": 5,
+        "originalPrice": 260.0,
+        "unitPrice": 255.0,
+        "discountPerUnit": 5,
+        "subtotal": 1275.0,
+        "isShortage": false
+      },
+      {
+        "productId": "prod_clean_3",
+        "productName": "Pine Disinfectant Floor Cleaner (5L)",
+        "quantity": 14,
+        "originalPrice": 380.0,
+        "unitPrice": 380.0,
+        "discountPerUnit": 0,
+        "subtotal": 5320.0,
+        "isShortage": false
+      },
+      {
+        "productId": "prod_clean_6",
+        "productName": "Antibacterial Handwash Refill (5L)",
+        "quantity": 3,
+        "originalPrice": 440.0,
+        "unitPrice": 440.0,
+        "discountPerUnit": 0,
+        "subtotal": 1320.0,
+        "isShortage": false
+      },
+      {
+        "productId": "prod_clean_8",
+        "productName": "Bleach & Stain Remover (1 Litre)",
+        "quantity": 5,
+        "originalPrice": 125.0,
+        "unitPrice": 100.0,
+        "discountPerUnit": 25,
+        "subtotal": 500.0,
+        "isShortage": false
+      }
+    ],
+    "createdAt": "2026-10-23T16:36:00.000Z",
+    "billedAt": "2026-10-23T17:30:00.000Z",
+    "billedBy": "Anjali P (Billing Desk)"
+  },
+  {
+    "id": "ord_1032",
+    "invoiceNumber": "INV-2026-1032",
+    "shopId": "shop_30",
+    "shopName": "Malabar Coast Retailers",
+    "shopAddress": "Vadakara Commercial Center, Kozhikode",
+    "shopPhone": "9846662325",
+    "routeId": "route_5",
+    "routeName": "Vadakara Highway Route",
+    "agentId": "user_agent_102",
+    "agentName": "Sujith M (Sales Agent)",
+    "agentUsername": "agent2",
+    "status": "BILLED",
+    "cancelReason": null,
+    "isGst": true,
+    "gstRate": 12,
+    "gstNumber": "32AABCS5050B1Z5",
+    "subtotalAmount": 8695.0,
+    "discountAmount": 0,
+    "gstAmount": 1043.4,
+    "totalAmount": 9738.4,
+    "hasShortageItems": true,
+    "shortageItemsCount": 1,
+    "items": [
+      {
+        "productId": "prod_clean_8",
+        "productName": "Bleach & Stain Remover (1 Litre)",
+        "quantity": 15,
+        "originalPrice": 125.0,
+        "unitPrice": 125.0,
+        "discountPerUnit": 0,
+        "subtotal": 1875.0,
+        "isShortage": false
+      },
+      {
+        "productId": "prod_clean_1",
+        "productName": "Heavy Duty Laundry Detergent (5 Kg)",
+        "quantity": 10,
+        "originalPrice": 399.0,
+        "unitPrice": 399.0,
+        "discountPerUnit": 0,
+        "subtotal": 3990.0,
+        "isShortage": false
+      },
+      {
+        "productId": "prod_clean_5",
+        "productName": "Glass & Shiny Surface Cleaner (500ml)",
+        "quantity": 10,
+        "originalPrice": 99.0,
+        "unitPrice": 99.0,
+        "discountPerUnit": 0,
+        "subtotal": 990.0,
+        "isShortage": false
+      },
+      {
+        "productId": "prod_food_10",
+        "productName": "Roasted Cashew Nuts W320 (500g)",
+        "quantity": 4,
+        "originalPrice": 460.0,
+        "unitPrice": 460.0,
+        "discountPerUnit": 0,
+        "subtotal": 1840.0,
+        "isShortage": true
+      }
+    ],
+    "createdAt": "2026-10-23T16:52:00.000Z",
+    "billedAt": "2026-10-23T17:30:00.000Z",
+    "billedBy": "Anjali P (Billing Desk)"
+  },
+  {
+    "id": "ord_1033",
+    "invoiceNumber": "INV-2026-1033",
+    "shopId": "shop_50",
+    "shopName": "Eranhikkal Spices & Bakery",
+    "shopAddress": "Kakkodi, Kozhikode",
+    "shopPhone": "9846112916",
+    "routeId": "route_9",
+    "routeName": "Koduvally Gold Market Route",
+    "agentId": "user_agent_105",
+    "agentName": "Manoj V (Sales Agent)",
+    "agentUsername": "agent5",
+    "status": "BILLED",
+    "cancelReason": null,
+    "isGst": false,
+    "gstRate": 0,
+    "gstNumber": "",
+    "subtotalAmount": 1290.0,
+    "discountAmount": 75,
+    "gstAmount": 0.0,
+    "totalAmount": 1290.0,
+    "hasShortageItems": true,
+    "shortageItemsCount": 1,
+    "items": [
+      {
+        "productId": "prod_food_9",
+        "productName": "Calicut Black Halwa (1 Kg Box)",
+        "quantity": 3,
+        "originalPrice": 290.0,
+        "unitPrice": 290.0,
+        "discountPerUnit": 0,
+        "subtotal": 870.0,
+        "isShortage": true
+      },
+      {
+        "productId": "prod_clean_5",
+        "productName": "Glass & Shiny Surface Cleaner (500ml)",
+        "quantity": 5,
+        "originalPrice": 99.0,
+        "unitPrice": 84.0,
+        "discountPerUnit": 15,
+        "subtotal": 420.0,
+        "isShortage": false
+      }
+    ],
+    "createdAt": "2026-10-23T16:50:00.000Z",
+    "billedAt": "2026-10-23T17:30:00.000Z",
+    "billedBy": "Anjali P (Billing Desk)"
+  },
+  {
+    "id": "ord_1034",
+    "invoiceNumber": "INV-2026-1034",
+    "shopId": "shop_6",
+    "shopName": "City Centre Mart",
+    "shopAddress": "Mavoor Road, Kozhikode",
+    "shopPhone": "9846876838",
+    "routeId": "route_1",
+    "routeName": "Calicut City Route",
+    "agentId": "user_agent_102",
+    "agentName": "Sujith M (Sales Agent)",
+    "agentUsername": "agent2",
+    "status": "BILLED",
+    "cancelReason": null,
+    "isGst": true,
+    "gstRate": 18,
+    "gstNumber": "32AABCS1320B1Z7",
+    "subtotalAmount": 4076.0,
+    "discountAmount": 40,
+    "gstAmount": 733.68,
+    "totalAmount": 4809.68,
+    "hasShortageItems": false,
+    "shortageItemsCount": 0,
+    "items": [
+      {
+        "productId": "prod_food_5",
+        "productName": "Malabar Special Banana Chips (500g)",
+        "quantity": 8,
+        "originalPrice": 155.0,
+        "unitPrice": 155.0,
+        "discountPerUnit": 0,
+        "subtotal": 1240.0,
+        "isShortage": false
+      },
+      {
+        "productId": "prod_food_7",
+        "productName": "Pure Filter Coffee Powder (500g)",
+        "quantity": 10,
+        "originalPrice": 260.0,
+        "unitPrice": 260.0,
+        "discountPerUnit": 0,
+        "subtotal": 2600.0,
+        "isShortage": false
+      },
+      {
+        "productId": "prod_food_3",
+        "productName": "Refined Sunflower Cooking Oil (1L)",
+        "quantity": 2,
+        "originalPrice": 138.0,
+        "unitPrice": 118.0,
+        "discountPerUnit": 20,
+        "subtotal": 236.0,
+        "isShortage": false
+      }
+    ],
+    "createdAt": "2026-10-23T11:24:00.000Z",
+    "billedAt": "2026-10-23T17:30:00.000Z",
+    "billedBy": "Anjali P (Billing Desk)"
+  },
+  {
+    "id": "ord_1035",
+    "invoiceNumber": "INV-2026-1035",
+    "shopId": "shop_31",
+    "shopName": "Thamarassery Ghat Store",
+    "shopAddress": "Koduvally, Kozhikode",
+    "shopPhone": "9846640296",
+    "routeId": "route_6",
+    "routeName": "Thamarassery Hill Route",
+    "agentId": "user_agent_101",
+    "agentName": "Rahul K (Sales Agent)",
+    "agentUsername": "agent1",
+    "status": "BILLED",
+    "cancelReason": null,
+    "isGst": true,
+    "gstRate": 5,
+    "gstNumber": "32AABCS8657B1Z3",
+    "subtotalAmount": 6285.0,
+    "discountAmount": 100,
+    "gstAmount": 314.25,
+    "totalAmount": 6599.25,
+    "hasShortageItems": false,
+    "shortageItemsCount": 0,
+    "items": [
+      {
+        "productId": "prod_clean_4",
+        "productName": "Toilet Bowl Power Cleaner (500ml)",
+        "quantity": 5,
+        "originalPrice": 85.0,
+        "unitPrice": 65.0,
+        "discountPerUnit": 20,
+        "subtotal": 325.0,
+        "isShortage": false
+      },
+      {
+        "productId": "prod_food_8",
+        "productName": "Kashmiri Chilli Powder (1 Kg)",
+        "quantity": 2,
+        "originalPrice": 340.0,
+        "unitPrice": 340.0,
+        "discountPerUnit": 0,
+        "subtotal": 680.0,
+        "isShortage": false
+      },
+      {
+        "productId": "prod_clean_6",
+        "productName": "Antibacterial Handwash Refill (5L)",
+        "quantity": 12,
+        "originalPrice": 440.0,
+        "unitPrice": 440.0,
+        "discountPerUnit": 0,
+        "subtotal": 5280.0,
+        "isShortage": false
+      }
+    ],
+    "createdAt": "2026-10-22T14:29:00.000Z",
+    "billedAt": "2026-10-22T17:30:00.000Z",
+    "billedBy": "Anjali P (Billing Desk)"
+  },
+  {
+    "id": "ord_1036",
+    "invoiceNumber": "INV-2026-1036",
+    "shopId": "shop_40",
+    "shopName": "Evergreen Daily Market",
+    "shopAddress": "Atholi, Kozhikode",
+    "shopPhone": "9846140869",
+    "routeId": "route_7",
+    "routeName": "Balussery Route",
+    "agentId": "user_agent_105",
+    "agentName": "Manoj V (Sales Agent)",
+    "agentUsername": "agent5",
+    "status": "BILLED",
+    "cancelReason": null,
+    "isGst": true,
+    "gstRate": 12,
+    "gstNumber": "32AABCS5133B1Z2",
+    "subtotalAmount": 11971.0,
+    "discountAmount": 30,
+    "gstAmount": 1436.52,
+    "totalAmount": 13407.52,
+    "hasShortageItems": false,
+    "shortageItemsCount": 0,
+    "items": [
+      {
+        "productId": "prod_food_1",
+        "productName": "Premium Basmati Rice (5 Kg)",
+        "quantity": 15,
+        "originalPrice": 450.0,
+        "unitPrice": 450.0,
+        "discountPerUnit": 0,
+        "subtotal": 6750.0,
+        "isShortage": false
+      },
+      {
+        "productId": "prod_food_3",
+        "productName": "Refined Sunflower Cooking Oil (1L)",
+        "quantity": 2,
+        "originalPrice": 138.0,
+        "unitPrice": 123.0,
+        "discountPerUnit": 15,
+        "subtotal": 246.0,
+        "isShortage": false
+      },
+      {
+        "productId": "prod_clean_4",
+        "productName": "Toilet Bowl Power Cleaner (500ml)",
+        "quantity": 5,
+        "originalPrice": 85.0,
+        "unitPrice": 85.0,
+        "discountPerUnit": 0,
+        "subtotal": 425.0,
+        "isShortage": false
+      },
+      {
+        "productId": "prod_clean_7",
+        "productName": "Spin Mop with Stainless Bucket",
+        "quantity": 7,
+        "originalPrice": 650.0,
+        "unitPrice": 650.0,
+        "discountPerUnit": 0,
+        "subtotal": 4550.0,
+        "isShortage": false
+      }
+    ],
+    "createdAt": "2026-10-22T09:35:00.000Z",
+    "billedAt": "2026-10-22T17:30:00.000Z",
+    "billedBy": "Anjali P (Billing Desk)"
+  },
+  {
+    "id": "ord_1037",
+    "invoiceNumber": "INV-2026-1037",
+    "shopId": "shop_31",
+    "shopName": "Thamarassery Ghat Store",
+    "shopAddress": "Koduvally, Kozhikode",
+    "shopPhone": "9846640296",
+    "routeId": "route_6",
+    "routeName": "Thamarassery Hill Route",
+    "agentId": "user_agent_101",
+    "agentName": "Rahul K (Sales Agent)",
+    "agentUsername": "agent1",
+    "status": "BILLED",
+    "cancelReason": null,
+    "isGst": true,
+    "gstRate": 5,
+    "gstNumber": "32AABCS4571B1Z8",
+    "subtotalAmount": 9545.0,
+    "discountAmount": 250,
+    "gstAmount": 477.25,
+    "totalAmount": 10022.25,
+    "hasShortageItems": false,
+    "shortageItemsCount": 0,
+    "items": [
+      {
+        "productId": "prod_food_8",
+        "productName": "Kashmiri Chilli Powder (1 Kg)",
+        "quantity": 14,
+        "originalPrice": 340.0,
+        "unitPrice": 330.0,
+        "discountPerUnit": 10,
+        "subtotal": 4620.0,
+        "isShortage": false
+      },
+      {
+        "productId": "prod_food_3",
+        "productName": "Refined Sunflower Cooking Oil (1L)",
+        "quantity": 5,
+        "originalPrice": 138.0,
+        "unitPrice": 138.0,
+        "discountPerUnit": 0,
+        "subtotal": 690.0,
+        "isShortage": false
+      },
+      {
+        "productId": "prod_food_2",
+        "productName": "Chakki Fresh Wheat Atta (10 Kg)",
+        "quantity": 11,
+        "originalPrice": 395.0,
+        "unitPrice": 385.0,
+        "discountPerUnit": 10,
+        "subtotal": 4235.0,
+        "isShortage": false
+      }
+    ],
+    "createdAt": "2026-10-22T17:13:00.000Z",
+    "billedAt": "2026-10-22T17:30:00.000Z",
+    "billedBy": "Anjali P (Billing Desk)"
+  },
+  {
+    "id": "ord_1038",
+    "invoiceNumber": "INV-2026-1038",
+    "shopId": "shop_45",
+    "shopName": "Chevayur Fresh Basket",
+    "shopAddress": "Kunnamangalam, Kozhikode",
+    "shopPhone": "9846304949",
+    "routeId": "route_8",
+    "routeName": "Kunnamangalam Metro Route",
+    "agentId": "user_agent_103",
+    "agentName": "Pradeep Kumar (Sales Agent)",
+    "agentUsername": "agent3",
+    "status": "BILLED",
+    "cancelReason": null,
+    "isGst": false,
+    "gstRate": 0,
+    "gstNumber": "",
+    "subtotalAmount": 12120.0,
+    "discountAmount": 490,
+    "gstAmount": 0.0,
+    "totalAmount": 12120.0,
+    "hasShortageItems": true,
+    "shortageItemsCount": 1,
+    "items": [
+      {
+        "productId": "prod_food_4",
+        "productName": "Pure Coconut Oil Special (1L)",
+        "quantity": 11,
+        "originalPrice": 220.0,
+        "unitPrice": 205.0,
+        "discountPerUnit": 15,
+        "subtotal": 2255.0,
+        "isShortage": false
+      },
+      {
+        "productId": "prod_food_6",
+        "productName": "Kerala Spicy Mixture (500g)",
+        "quantity": 11,
+        "originalPrice": 125.0,
+        "unitPrice": 125.0,
+        "discountPerUnit": 0,
+        "subtotal": 1375.0,
+        "isShortage": false
+      },
+      {
+        "productId": "prod_food_10",
+        "productName": "Roasted Cashew Nuts W320 (500g)",
+        "quantity": 8,
+        "originalPrice": 460.0,
+        "unitPrice": 460.0,
+        "discountPerUnit": 0,
+        "subtotal": 3680.0,
+        "isShortage": true
+      },
+      {
+        "productId": "prod_food_2",
+        "productName": "Chakki Fresh Wheat Atta (10 Kg)",
+        "quantity": 13,
+        "originalPrice": 395.0,
+        "unitPrice": 370.0,
+        "discountPerUnit": 25,
+        "subtotal": 4810.0,
+        "isShortage": false
+      }
+    ],
+    "createdAt": "2026-10-22T14:20:00.000Z",
+    "billedAt": "2026-10-22T17:30:00.000Z",
+    "billedBy": "Anjali P (Billing Desk)"
+  },
+  {
+    "id": "ord_1039",
+    "invoiceNumber": "INV-2026-1039",
+    "shopId": "shop_41",
+    "shopName": "New Kerala Store",
+    "shopAddress": "Ulliyeri, Kozhikode",
+    "shopPhone": "9846993607",
+    "routeId": "route_7",
+    "routeName": "Balussery Route",
+    "agentId": "user_agent_102",
+    "agentName": "Sujith M (Sales Agent)",
+    "agentUsername": "agent2",
+    "status": "BILLED",
+    "cancelReason": null,
+    "isGst": false,
+    "gstRate": 0,
+    "gstNumber": "",
+    "subtotalAmount": 5150.0,
+    "discountAmount": 105,
+    "gstAmount": 0.0,
+    "totalAmount": 5150.0,
+    "hasShortageItems": false,
+    "shortageItemsCount": 0,
+    "items": [
+      {
+        "productId": "prod_food_4",
+        "productName": "Pure Coconut Oil Special (1L)",
+        "quantity": 10,
+        "originalPrice": 220.0,
+        "unitPrice": 220.0,
+        "discountPerUnit": 0,
+        "subtotal": 2200.0,
+        "isShortage": false
+      },
+      {
+        "productId": "prod_food_2",
+        "productName": "Chakki Fresh Wheat Atta (10 Kg)",
+        "quantity": 7,
+        "originalPrice": 395.0,
+        "unitPrice": 380.0,
+        "discountPerUnit": 15,
+        "subtotal": 2660.0,
+        "isShortage": false
+      },
+      {
+        "productId": "prod_clean_2",
+        "productName": "Dishwash Gel Lemon Fresh (1 Litre)",
+        "quantity": 2,
+        "originalPrice": 145.0,
+        "unitPrice": 145.0,
+        "discountPerUnit": 0,
+        "subtotal": 290.0,
+        "isShortage": false
+      }
+    ],
+    "createdAt": "2026-10-22T10:54:00.000Z",
+    "billedAt": "2026-10-22T17:30:00.000Z",
+    "billedBy": "Anjali P (Billing Desk)"
+  },
+  {
+    "id": "ord_1040",
+    "invoiceNumber": "INV-2026-1040",
+    "shopId": "shop_7",
+    "shopName": "Coastal Hypermarket",
+    "shopAddress": "Elathur, Kozhikode",
+    "shopPhone": "9846298889",
+    "routeId": "route_2",
+    "routeName": "Koyilandy Coastal Route",
+    "agentId": "user_agent_104",
+    "agentName": "Arun Kumar (Sales Agent)",
+    "agentUsername": "agent4",
+    "status": "BILLED",
+    "cancelReason": null,
+    "isGst": true,
+    "gstRate": 18,
+    "gstNumber": "32AABCS5397B1Z6",
+    "subtotalAmount": 4485.0,
+    "discountAmount": 300,
+    "gstAmount": 807.3,
+    "totalAmount": 5292.3,
+    "hasShortageItems": false,
+    "shortageItemsCount": 0,
+    "items": [
+      {
+        "productId": "prod_food_5",
+        "productName": "Malabar Special Banana Chips (500g)",
+        "quantity": 13,
+        "originalPrice": 155.0,
+        "unitPrice": 155.0,
+        "discountPerUnit": 0,
+        "subtotal": 2015.0,
+        "isShortage": false
+      },
+      {
+        "productId": "prod_clean_4",
+        "productName": "Toilet Bowl Power Cleaner (500ml)",
+        "quantity": 12,
+        "originalPrice": 85.0,
+        "unitPrice": 60.0,
+        "discountPerUnit": 25,
+        "subtotal": 720.0,
+        "isShortage": false
+      },
+      {
+        "productId": "prod_food_6",
+        "productName": "Kerala Spicy Mixture (500g)",
+        "quantity": 14,
+        "originalPrice": 125.0,
+        "unitPrice": 125.0,
+        "discountPerUnit": 0,
+        "subtotal": 1750.0,
+        "isShortage": false
+      }
+    ],
+    "createdAt": "2026-10-22T14:50:00.000Z",
+    "billedAt": "2026-10-22T17:30:00.000Z",
+    "billedBy": "Anjali P (Billing Desk)"
+  },
+  {
+    "id": "ord_1041",
+    "invoiceNumber": "INV-2026-1041",
+    "shopId": "shop_55",
+    "shopName": "Nadakkavu High Street Store",
+    "shopAddress": "Vellayil, Kozhikode",
+    "shopPhone": "9846203758",
+    "routeId": "route_10",
+    "routeName": "Nadakkavu - Kannur Road Route",
+    "agentId": "user_agent_102",
+    "agentName": "Sujith M (Sales Agent)",
+    "agentUsername": "agent2",
+    "status": "BILLED",
+    "cancelReason": null,
+    "isGst": true,
+    "gstRate": 18,
+    "gstNumber": "32AABCS5526B1Z9",
+    "subtotalAmount": 5331.0,
+    "discountAmount": 105,
+    "gstAmount": 959.58,
+    "totalAmount": 6290.58,
+    "hasShortageItems": false,
+    "shortageItemsCount": 0,
+    "items": [
+      {
+        "productId": "prod_food_8",
+        "productName": "Kashmiri Chilli Powder (1 Kg)",
+        "quantity": 7,
+        "originalPrice": 340.0,
+        "unitPrice": 325.0,
+        "discountPerUnit": 15,
+        "subtotal": 2275.0,
+        "isShortage": false
+      },
+      {
+        "productId": "prod_clean_5",
+        "productName": "Glass & Shiny Surface Cleaner (500ml)",
+        "quantity": 4,
+        "originalPrice": 99.0,
+        "unitPrice": 99.0,
+        "discountPerUnit": 0,
+        "subtotal": 396.0,
+        "isShortage": false
+      },
+      {
+        "productId": "prod_clean_3",
+        "productName": "Pine Disinfectant Floor Cleaner (5L)",
+        "quantity": 7,
+        "originalPrice": 380.0,
+        "unitPrice": 380.0,
+        "discountPerUnit": 0,
+        "subtotal": 2660.0,
+        "isShortage": false
+      }
+    ],
+    "createdAt": "2026-10-22T10:27:00.000Z",
+    "billedAt": "2026-10-22T17:30:00.000Z",
+    "billedBy": "Anjali P (Billing Desk)"
+  },
+  {
+    "id": "ord_1042",
+    "invoiceNumber": "INV-2026-1042",
+    "shopId": "shop_1",
+    "shopName": "Royal Bakers & Cool Bar",
+    "shopAddress": "Palayam, Kozhikode",
+    "shopPhone": "9846384043",
+    "routeId": "route_1",
+    "routeName": "Calicut City Route",
+    "agentId": "user_agent_105",
+    "agentName": "Manoj V (Sales Agent)",
+    "agentUsername": "agent5",
+    "status": "BILLED",
+    "cancelReason": null,
+    "isGst": false,
+    "gstRate": 0,
+    "gstNumber": "",
+    "subtotalAmount": 6570.0,
+    "discountAmount": 0,
+    "gstAmount": 0.0,
+    "totalAmount": 6570.0,
+    "hasShortageItems": false,
+    "shortageItemsCount": 0,
+    "items": [
+      {
+        "productId": "prod_clean_4",
+        "productName": "Toilet Bowl Power Cleaner (500ml)",
+        "quantity": 10,
+        "originalPrice": 85.0,
+        "unitPrice": 85.0,
+        "discountPerUnit": 0,
+        "subtotal": 850.0,
+        "isShortage": false
+      },
+      {
+        "productId": "prod_clean_6",
+        "productName": "Antibacterial Handwash Refill (5L)",
+        "quantity": 13,
+        "originalPrice": 440.0,
+        "unitPrice": 440.0,
+        "discountPerUnit": 0,
+        "subtotal": 5720.0,
+        "isShortage": false
+      }
+    ],
+    "createdAt": "2026-10-22T12:15:00.000Z",
+    "billedAt": "2026-10-22T17:30:00.000Z",
+    "billedBy": "Anjali P (Billing Desk)"
+  },
+  {
+    "id": "ord_1043",
+    "invoiceNumber": "INV-2026-1043",
+    "shopId": "shop_29",
+    "shopName": "Grand Bazaar Provisions",
+    "shopAddress": "Iringal, Kozhikode",
+    "shopPhone": "9846706156",
+    "routeId": "route_5",
+    "routeName": "Vadakara Highway Route",
+    "agentId": "user_agent_101",
+    "agentName": "Rahul K (Sales Agent)",
+    "agentUsername": "agent1",
+    "status": "BILLED",
+    "cancelReason": null,
+    "isGst": true,
+    "gstRate": 12,
+    "gstNumber": "32AABCS6419B1Z6",
+    "subtotalAmount": 4660.0,
+    "discountAmount": 0,
+    "gstAmount": 559.2,
+    "totalAmount": 5219.2,
+    "hasShortageItems": false,
+    "shortageItemsCount": 0,
+    "items": [
+      {
+        "productId": "prod_clean_3",
+        "productName": "Pine Disinfectant Floor Cleaner (5L)",
+        "quantity": 6,
+        "originalPrice": 380.0,
+        "unitPrice": 380.0,
+        "discountPerUnit": 0,
+        "subtotal": 2280.0,
+        "isShortage": false
+      },
+      {
+        "productId": "prod_food_8",
+        "productName": "Kashmiri Chilli Powder (1 Kg)",
+        "quantity": 7,
+        "originalPrice": 340.0,
+        "unitPrice": 340.0,
+        "discountPerUnit": 0,
+        "subtotal": 2380.0,
+        "isShortage": false
+      }
+    ],
+    "createdAt": "2026-10-20T10:28:00.000Z",
+    "billedAt": "2026-10-20T17:30:00.000Z",
+    "billedBy": "Anjali P (Billing Desk)"
+  },
+  {
+    "id": "ord_1044",
+    "invoiceNumber": "INV-2026-1044",
+    "shopId": "shop_45",
+    "shopName": "Chevayur Fresh Basket",
+    "shopAddress": "Kunnamangalam, Kozhikode",
+    "shopPhone": "9846304949",
+    "routeId": "route_8",
+    "routeName": "Kunnamangalam Metro Route",
+    "agentId": "user_agent_104",
+    "agentName": "Arun Kumar (Sales Agent)",
+    "agentUsername": "agent4",
+    "status": "BILLED",
+    "cancelReason": null,
+    "isGst": true,
+    "gstRate": 18,
+    "gstNumber": "32AABCS9595B1Z5",
+    "subtotalAmount": 6485.0,
+    "discountAmount": 275,
+    "gstAmount": 1167.3,
+    "totalAmount": 7652.3,
+    "hasShortageItems": false,
+    "shortageItemsCount": 0,
+    "items": [
+      {
+        "productId": "prod_food_8",
+        "productName": "Kashmiri Chilli Powder (1 Kg)",
+        "quantity": 7,
+        "originalPrice": 340.0,
+        "unitPrice": 315.0,
+        "discountPerUnit": 25,
+        "subtotal": 2205.0,
+        "isShortage": false
+      },
+      {
+        "productId": "prod_food_4",
+        "productName": "Pure Coconut Oil Special (1L)",
+        "quantity": 14,
+        "originalPrice": 220.0,
+        "unitPrice": 220.0,
+        "discountPerUnit": 0,
+        "subtotal": 3080.0,
+        "isShortage": false
+      },
+      {
+        "productId": "prod_food_7",
+        "productName": "Pure Filter Coffee Powder (500g)",
+        "quantity": 5,
+        "originalPrice": 260.0,
+        "unitPrice": 240.0,
+        "discountPerUnit": 20,
+        "subtotal": 1200.0,
+        "isShortage": false
+      }
+    ],
+    "createdAt": "2026-10-20T13:29:00.000Z",
+    "billedAt": "2026-10-20T17:30:00.000Z",
+    "billedBy": "Anjali P (Billing Desk)"
+  },
+  {
+    "id": "ord_1045",
+    "invoiceNumber": "INV-2026-1045",
     "shopId": "shop_7",
     "shopName": "Coastal Hypermarket",
     "shopAddress": "Elathur, Kozhikode",
@@ -6291,38 +3863,359 @@ const SEED_ORDERS = [
     "agentUsername": "agent2",
     "status": "BILLED",
     "cancelReason": null,
-    "hasGst": true,
-    "gstRate": 18,
-    "gstNumber": "32AABCU9603R1ZM",
-    "netAmount": 4040.0,
-    "gstAmount": 727.2,
-    "totalAmount": 4767.2,
-    "hasShortageItems": false,
-    "shortageItemsCount": 0,
+    "isGst": false,
+    "gstRate": 0,
+    "gstNumber": "",
+    "subtotalAmount": 8755.0,
+    "discountAmount": 130,
+    "gstAmount": 0.0,
+    "totalAmount": 8755.0,
+    "hasShortageItems": true,
+    "shortageItemsCount": 1,
     "items": [
       {
-        "productId": "prod_elec_1",
-        "productName": "Philips Hair dryer 200",
-        "quantity": 24,
-        "unitPrice": 110.0,
+        "productId": "prod_food_6",
+        "productName": "Kerala Spicy Mixture (500g)",
+        "quantity": 13,
+        "originalPrice": 125.0,
+        "unitPrice": 125.0,
+        "discountPerUnit": 0,
+        "subtotal": 1625.0,
+        "isShortage": false
+      },
+      {
+        "productId": "prod_food_10",
+        "productName": "Roasted Cashew Nuts W320 (500g)",
+        "quantity": 6,
+        "originalPrice": 460.0,
+        "unitPrice": 455.0,
+        "discountPerUnit": 5,
+        "subtotal": 2730.0,
+        "isShortage": true
+      },
+      {
+        "productId": "prod_food_1",
+        "productName": "Premium Basmati Rice (5 Kg)",
+        "quantity": 10,
+        "originalPrice": 450.0,
+        "unitPrice": 440.0,
+        "discountPerUnit": 10,
+        "subtotal": 4400.0,
+        "isShortage": false
+      }
+    ],
+    "createdAt": "2026-10-20T13:24:00.000Z",
+    "billedAt": "2026-10-20T17:30:00.000Z",
+    "billedBy": "Anjali P (Billing Desk)"
+  },
+  {
+    "id": "ord_1046",
+    "invoiceNumber": "INV-2026-1046",
+    "shopId": "shop_49",
+    "shopName": "Koduvally Gold Market Grocery",
+    "shopAddress": "Eranhikkal, Kozhikode",
+    "shopPhone": "9846754810",
+    "routeId": "route_9",
+    "routeName": "Koduvally Gold Market Route",
+    "agentId": "user_agent_104",
+    "agentName": "Arun Kumar (Sales Agent)",
+    "agentUsername": "agent4",
+    "status": "BILLED",
+    "cancelReason": null,
+    "isGst": true,
+    "gstRate": 18,
+    "gstNumber": "32AABCS1878B1Z3",
+    "subtotalAmount": 14350.0,
+    "discountAmount": 80,
+    "gstAmount": 2583.0,
+    "totalAmount": 16933.0,
+    "hasShortageItems": true,
+    "shortageItemsCount": 1,
+    "items": [
+      {
+        "productId": "prod_food_10",
+        "productName": "Roasted Cashew Nuts W320 (500g)",
+        "quantity": 7,
+        "originalPrice": 460.0,
+        "unitPrice": 455.0,
+        "discountPerUnit": 5,
+        "subtotal": 3185.0,
+        "isShortage": true
+      },
+      {
+        "productId": "prod_clean_6",
+        "productName": "Antibacterial Handwash Refill (5L)",
+        "quantity": 6,
+        "originalPrice": 440.0,
+        "unitPrice": 440.0,
+        "discountPerUnit": 0,
         "subtotal": 2640.0,
         "isShortage": false
       },
       {
-        "productId": "prod_6",
-        "productName": "Crispy Butter Rusk",
-        "quantity": 28,
-        "unitPrice": 50.0,
-        "subtotal": 1400.0,
+        "productId": "prod_clean_7",
+        "productName": "Spin Mop with Stainless Bucket",
+        "quantity": 9,
+        "originalPrice": 650.0,
+        "unitPrice": 645.0,
+        "discountPerUnit": 5,
+        "subtotal": 5805.0,
+        "isShortage": false
+      },
+      {
+        "productId": "prod_food_8",
+        "productName": "Kashmiri Chilli Powder (1 Kg)",
+        "quantity": 8,
+        "originalPrice": 340.0,
+        "unitPrice": 340.0,
+        "discountPerUnit": 0,
+        "subtotal": 2720.0,
         "isShortage": false
       }
     ],
-    "createdAt": "2026-10-01T06:24:00",
-    "billedAt": "2026-10-01T07:04:00"
+    "createdAt": "2026-10-20T10:10:00.000Z",
+    "billedAt": "2026-10-20T17:30:00.000Z",
+    "billedBy": "Anjali P (Billing Desk)"
   },
   {
-    "id": "ord_1097",
-    "invoiceNumber": "INV-2026-1097",
+    "id": "ord_1047",
+    "invoiceNumber": "INV-2026-1047",
+    "shopId": "shop_10",
+    "shopName": "Koyilandy General Store",
+    "shopAddress": "Moodadi, Kozhikode",
+    "shopPhone": "9846791683",
+    "routeId": "route_2",
+    "routeName": "Koyilandy Coastal Route",
+    "agentId": "user_agent_105",
+    "agentName": "Manoj V (Sales Agent)",
+    "agentUsername": "agent5",
+    "status": "BILLED",
+    "cancelReason": null,
+    "isGst": true,
+    "gstRate": 12,
+    "gstNumber": "32AABCS5871B1Z7",
+    "subtotalAmount": 3080.0,
+    "discountAmount": 275,
+    "gstAmount": 369.6,
+    "totalAmount": 3449.6,
+    "hasShortageItems": false,
+    "shortageItemsCount": 0,
+    "items": [
+      {
+        "productId": "prod_food_4",
+        "productName": "Pure Coconut Oil Special (1L)",
+        "quantity": 11,
+        "originalPrice": 220.0,
+        "unitPrice": 220.0,
+        "discountPerUnit": 0,
+        "subtotal": 2420.0,
+        "isShortage": false
+      },
+      {
+        "productId": "prod_clean_4",
+        "productName": "Toilet Bowl Power Cleaner (500ml)",
+        "quantity": 11,
+        "originalPrice": 85.0,
+        "unitPrice": 60.0,
+        "discountPerUnit": 25,
+        "subtotal": 660.0,
+        "isShortage": false
+      }
+    ],
+    "createdAt": "2026-10-20T13:15:00.000Z",
+    "billedAt": "2026-10-20T17:30:00.000Z",
+    "billedBy": "Anjali P (Billing Desk)"
+  },
+  {
+    "id": "ord_1048",
+    "invoiceNumber": "INV-2026-1048",
+    "shopId": "shop_20",
+    "shopName": "Harbour View Coolbar",
+    "shopAddress": "Meenchanda, Kozhikode",
+    "shopPhone": "9846335216",
+    "routeId": "route_4",
+    "routeName": "Beypore Port Route",
+    "agentId": "user_agent_105",
+    "agentName": "Manoj V (Sales Agent)",
+    "agentUsername": "agent5",
+    "status": "BILLED",
+    "cancelReason": null,
+    "isGst": true,
+    "gstRate": 5,
+    "gstNumber": "32AABCS5720B1Z5",
+    "subtotalAmount": 8095.0,
+    "discountAmount": 200,
+    "gstAmount": 404.75,
+    "totalAmount": 8499.75,
+    "hasShortageItems": false,
+    "shortageItemsCount": 0,
+    "items": [
+      {
+        "productId": "prod_food_4",
+        "productName": "Pure Coconut Oil Special (1L)",
+        "quantity": 12,
+        "originalPrice": 220.0,
+        "unitPrice": 210.0,
+        "discountPerUnit": 10,
+        "subtotal": 2520.0,
+        "isShortage": false
+      },
+      {
+        "productId": "prod_food_7",
+        "productName": "Pure Filter Coffee Powder (500g)",
+        "quantity": 4,
+        "originalPrice": 260.0,
+        "unitPrice": 260.0,
+        "discountPerUnit": 0,
+        "subtotal": 1040.0,
+        "isShortage": false
+      },
+      {
+        "productId": "prod_clean_7",
+        "productName": "Spin Mop with Stainless Bucket",
+        "quantity": 4,
+        "originalPrice": 650.0,
+        "unitPrice": 630.0,
+        "discountPerUnit": 20,
+        "subtotal": 2520.0,
+        "isShortage": false
+      },
+      {
+        "productId": "prod_food_5",
+        "productName": "Malabar Special Banana Chips (500g)",
+        "quantity": 13,
+        "originalPrice": 155.0,
+        "unitPrice": 155.0,
+        "discountPerUnit": 0,
+        "subtotal": 2015.0,
+        "isShortage": false
+      }
+    ],
+    "createdAt": "2026-10-20T09:49:00.000Z",
+    "billedAt": "2026-10-20T17:30:00.000Z",
+    "billedBy": "Anjali P (Billing Desk)"
+  },
+  {
+    "id": "ord_1049",
+    "invoiceNumber": "INV-2026-1049",
+    "shopId": "shop_45",
+    "shopName": "Chevayur Fresh Basket",
+    "shopAddress": "Kunnamangalam, Kozhikode",
+    "shopPhone": "9846304949",
+    "routeId": "route_8",
+    "routeName": "Kunnamangalam Metro Route",
+    "agentId": "user_agent_104",
+    "agentName": "Arun Kumar (Sales Agent)",
+    "agentUsername": "agent4",
+    "status": "BILLED",
+    "cancelReason": null,
+    "isGst": false,
+    "gstRate": 0,
+    "gstNumber": "",
+    "subtotalAmount": 5180.0,
+    "discountAmount": 260,
+    "gstAmount": 0.0,
+    "totalAmount": 5180.0,
+    "hasShortageItems": true,
+    "shortageItemsCount": 1,
+    "items": [
+      {
+        "productId": "prod_food_9",
+        "productName": "Calicut Black Halwa (1 Kg Box)",
+        "quantity": 8,
+        "originalPrice": 290.0,
+        "unitPrice": 280.0,
+        "discountPerUnit": 10,
+        "subtotal": 2240.0,
+        "isShortage": true
+      },
+      {
+        "productId": "prod_food_7",
+        "productName": "Pure Filter Coffee Powder (500g)",
+        "quantity": 12,
+        "originalPrice": 260.0,
+        "unitPrice": 245.0,
+        "discountPerUnit": 15,
+        "subtotal": 2940.0,
+        "isShortage": false
+      }
+    ],
+    "createdAt": "2026-10-20T10:53:00.000Z",
+    "billedAt": "2026-10-20T17:30:00.000Z",
+    "billedBy": "Anjali P (Billing Desk)"
+  },
+  {
+    "id": "ord_1050",
+    "invoiceNumber": "INV-2026-1050",
+    "shopId": "shop_5",
+    "shopName": "Malabar Spices & Dryfruits",
+    "shopAddress": "Palayam, Kozhikode",
+    "shopPhone": "9846490301",
+    "routeId": "route_1",
+    "routeName": "Calicut City Route",
+    "agentId": "user_agent_101",
+    "agentName": "Rahul K (Sales Agent)",
+    "agentUsername": "agent1",
+    "status": "BILLED",
+    "cancelReason": null,
+    "isGst": false,
+    "gstRate": 0,
+    "gstNumber": "",
+    "subtotalAmount": 11987.0,
+    "discountAmount": 45,
+    "gstAmount": 0.0,
+    "totalAmount": 11987.0,
+    "hasShortageItems": true,
+    "shortageItemsCount": 1,
+    "items": [
+      {
+        "productId": "prod_food_10",
+        "productName": "Roasted Cashew Nuts W320 (500g)",
+        "quantity": 13,
+        "originalPrice": 460.0,
+        "unitPrice": 460.0,
+        "discountPerUnit": 0,
+        "subtotal": 5980.0,
+        "isShortage": true
+      },
+      {
+        "productId": "prod_clean_5",
+        "productName": "Glass & Shiny Surface Cleaner (500ml)",
+        "quantity": 8,
+        "originalPrice": 99.0,
+        "unitPrice": 99.0,
+        "discountPerUnit": 0,
+        "subtotal": 792.0,
+        "isShortage": false
+      },
+      {
+        "productId": "prod_food_4",
+        "productName": "Pure Coconut Oil Special (1L)",
+        "quantity": 10,
+        "originalPrice": 220.0,
+        "unitPrice": 220.0,
+        "discountPerUnit": 0,
+        "subtotal": 2200.0,
+        "isShortage": false
+      },
+      {
+        "productId": "prod_food_8",
+        "productName": "Kashmiri Chilli Powder (1 Kg)",
+        "quantity": 9,
+        "originalPrice": 340.0,
+        "unitPrice": 335.0,
+        "discountPerUnit": 5,
+        "subtotal": 3015.0,
+        "isShortage": false
+      }
+    ],
+    "createdAt": "2026-10-20T11:29:00.000Z",
+    "billedAt": "2026-10-20T17:30:00.000Z",
+    "billedBy": "Anjali P (Billing Desk)"
+  },
+  {
+    "id": "ord_1051",
+    "invoiceNumber": "INV-2026-1051",
     "shopId": "shop_48",
     "shopName": "Cyberpark Daily Needs",
     "shopAddress": "Kunnamangalam, Kozhikode",
@@ -6334,120 +4227,107 @@ const SEED_ORDERS = [
     "agentUsername": "agent3",
     "status": "BILLED",
     "cancelReason": null,
-    "hasGst": true,
-    "gstRate": 18,
-    "gstNumber": "32AABCU9603R1ZM",
-    "netAmount": 3962.0,
-    "gstAmount": 713.16,
-    "totalAmount": 4675.16,
+    "isGst": false,
+    "gstRate": 0,
+    "gstNumber": "",
+    "subtotalAmount": 7460.0,
+    "discountAmount": 0,
+    "gstAmount": 0.0,
+    "totalAmount": 7460.0,
     "hasShortageItems": false,
     "shortageItemsCount": 0,
     "items": [
       {
-        "productId": "prod_3",
-        "productName": "Coconut Cookies Biscuit",
-        "quantity": 15,
-        "unitPrice": 120.0,
-        "subtotal": 1800.0,
+        "productId": "prod_food_8",
+        "productName": "Kashmiri Chilli Powder (1 Kg)",
+        "quantity": 14,
+        "originalPrice": 340.0,
+        "unitPrice": 340.0,
+        "discountPerUnit": 0,
+        "subtotal": 4760.0,
         "isShortage": false
       },
       {
-        "productId": "prod_elec_4",
-        "productName": "Mini Blender Juicer",
-        "quantity": 19,
-        "unitPrice": 23.0,
-        "subtotal": 437.0,
-        "isShortage": false
-      },
-      {
-        "productId": "prod_elec_7",
-        "productName": "Smart Wireless Sensor Pack",
-        "quantity": 23,
-        "unitPrice": 75.0,
-        "subtotal": 1725.0,
+        "productId": "prod_food_1",
+        "productName": "Premium Basmati Rice (5 Kg)",
+        "quantity": 6,
+        "originalPrice": 450.0,
+        "unitPrice": 450.0,
+        "discountPerUnit": 0,
+        "subtotal": 2700.0,
         "isShortage": false
       }
     ],
-    "createdAt": "2026-10-01T06:16:00",
-    "billedAt": "2026-10-01T07:04:00"
+    "createdAt": "2026-10-20T13:11:00.000Z",
+    "billedAt": "2026-10-20T17:30:00.000Z",
+    "billedBy": "Anjali P (Billing Desk)"
   },
   {
-    "id": "ord_1020",
-    "invoiceNumber": "INV-2026-1020",
-    "shopId": "shop_11",
-    "shopName": "Highway Provision Hub",
-    "shopAddress": "Elathur, Kozhikode",
-    "shopPhone": "9846410216",
+    "id": "ord_1052",
+    "invoiceNumber": "INV-2026-1052",
+    "shopId": "shop_12",
+    "shopName": "Marina Fresh Mart",
+    "shopAddress": "Kappad, Kozhikode",
+    "shopPhone": "9846385945",
     "routeId": "route_2",
     "routeName": "Koyilandy Coastal Route",
-    "agentId": "user_agent_101",
-    "agentName": "Rahul K (Sales Agent)",
-    "agentUsername": "agent1",
+    "agentId": "user_agent_104",
+    "agentName": "Arun Kumar (Sales Agent)",
+    "agentUsername": "agent4",
     "status": "BILLED",
     "cancelReason": null,
-    "hasGst": true,
-    "gstRate": 12,
-    "gstNumber": "32AABCU9603R1ZM",
-    "netAmount": 900.0,
-    "gstAmount": 108.0,
-    "totalAmount": 1008.0,
-    "hasShortageItems": false,
-    "shortageItemsCount": 0,
+    "isGst": false,
+    "gstRate": 0,
+    "gstNumber": "",
+    "subtotalAmount": 4535.0,
+    "discountAmount": 0,
+    "gstAmount": 0.0,
+    "totalAmount": 4535.0,
+    "hasShortageItems": true,
+    "shortageItemsCount": 1,
     "items": [
       {
-        "productId": "prod_elec_7",
-        "productName": "Smart Wireless Sensor Pack",
+        "productId": "prod_food_9",
+        "productName": "Calicut Black Halwa (1 Kg Box)",
         "quantity": 12,
-        "unitPrice": 75.0,
-        "subtotal": 900.0,
-        "isShortage": false
-      }
-    ],
-    "createdAt": "2026-10-01T04:18:00",
-    "billedAt": "2026-10-01T04:43:00"
-  },
-  {
-    "id": "ord_1018",
-    "invoiceNumber": "INV-2026-1018",
-    "shopId": "shop_26",
-    "shopName": "Payyoli Express Store",
-    "shopAddress": "Iringal, Kozhikode",
-    "shopPhone": "9846664795",
-    "routeId": "route_5",
-    "routeName": "Vadakara Highway Route",
-    "agentId": "user_agent_101",
-    "agentName": "Rahul K (Sales Agent)",
-    "agentUsername": "agent1",
-    "status": "BILLED",
-    "cancelReason": null,
-    "hasGst": true,
-    "gstRate": 5,
-    "gstNumber": "32AABCU9603R1ZM",
-    "netAmount": 1400.0,
-    "gstAmount": 70.0,
-    "totalAmount": 1470.0,
-    "hasShortageItems": false,
-    "shortageItemsCount": 0,
-    "items": [
+        "originalPrice": 290.0,
+        "unitPrice": 290.0,
+        "discountPerUnit": 0,
+        "subtotal": 3480.0,
+        "isShortage": true
+      },
       {
-        "productId": "prod_6",
-        "productName": "Crispy Butter Rusk",
-        "quantity": 28,
-        "unitPrice": 50.0,
-        "subtotal": 1400.0,
+        "productId": "prod_food_6",
+        "productName": "Kerala Spicy Mixture (500g)",
+        "quantity": 3,
+        "originalPrice": 125.0,
+        "unitPrice": 125.0,
+        "discountPerUnit": 0,
+        "subtotal": 375.0,
+        "isShortage": false
+      },
+      {
+        "productId": "prod_clean_4",
+        "productName": "Toilet Bowl Power Cleaner (500ml)",
+        "quantity": 8,
+        "originalPrice": 85.0,
+        "unitPrice": 85.0,
+        "discountPerUnit": 0,
+        "subtotal": 680.0,
         "isShortage": false
       }
     ],
-    "createdAt": "2026-10-01T04:13:00",
-    "billedAt": "2026-10-01T04:39:00"
+    "createdAt": "2026-10-20T17:51:00.000Z",
+    "billedAt": "2026-10-20T17:30:00.000Z",
+    "billedBy": "Anjali P (Billing Desk)"
   },
   {
-    "id": "ord_1060",
-    "invoiceNumber": "INV-2026-1060",
-    "shopId": "shop_57",
-    "shopName": "Puthiyangadi Beach Mart",
-    "shopAddress": "Puthiyangadi, Kozhikode",
-    "shopPhone": "9846150549",
+    "id": "ord_1053",
+    "invoiceNumber": "INV-2026-1053",
+    "shopId": "shop_55",
+    "shopName": "Nadakkavu High Street Store",
+    "shopAddress": "Vellayil, Kozhikode",
+    "shopPhone": "9846203758",
     "routeId": "route_10",
     "routeName": "Nadakkavu - Kannur Road Route",
     "agentId": "user_agent_102",
@@ -6455,787 +4335,64 @@ const SEED_ORDERS = [
     "agentUsername": "agent2",
     "status": "BILLED",
     "cancelReason": null,
-    "hasGst": true,
-    "gstRate": 5,
-    "gstNumber": "32AABCU9603R1ZM",
-    "netAmount": 5390.0,
-    "gstAmount": 269.5,
-    "totalAmount": 5659.5,
-    "hasShortageItems": false,
-    "shortageItemsCount": 0,
-    "items": [
-      {
-        "productId": "prod_1",
-        "productName": "Malabar Banana Chips (Special)",
-        "quantity": 17,
-        "unitPrice": 80.0,
-        "subtotal": 1360.0,
-        "isShortage": false
-      },
-      {
-        "productId": "prod_6",
-        "productName": "Crispy Butter Rusk",
-        "quantity": 27,
-        "unitPrice": 50.0,
-        "subtotal": 1350.0,
-        "isShortage": false
-      },
-      {
-        "productId": "prod_hl_1",
-        "productName": "Premium Cushion & Decor Set",
-        "quantity": 16,
-        "unitPrice": 85.0,
-        "subtotal": 1360.0,
-        "isShortage": false
-      },
-      {
-        "productId": "prod_3",
-        "productName": "Coconut Cookies Biscuit",
-        "quantity": 11,
-        "unitPrice": 120.0,
-        "subtotal": 1320.0,
-        "isShortage": false
-      }
-    ],
-    "createdAt": "2026-10-01T02:06:00",
-    "billedAt": "2026-10-01T02:40:00"
-  },
-  {
-    "id": "ord_1065",
-    "invoiceNumber": "INV-2026-1065",
-    "shopId": "shop_31",
-    "shopName": "Thamarassery Ghat Store",
-    "shopAddress": "Koduvally, Kozhikode",
-    "shopPhone": "9846640296",
-    "routeId": "route_6",
-    "routeName": "Thamarassery Hill Route",
-    "agentId": "user_agent_102",
-    "agentName": "Sujith M (Sales Agent)",
-    "agentUsername": "agent2",
-    "status": "BILLED",
-    "cancelReason": null,
-    "hasGst": true,
-    "gstRate": 18,
-    "gstNumber": "32AABCU9603R1ZM",
-    "netAmount": 4846.0,
-    "gstAmount": 872.28,
-    "totalAmount": 5718.28,
-    "hasShortageItems": false,
-    "shortageItemsCount": 0,
-    "items": [
-      {
-        "productId": "prod_hl_1",
-        "productName": "Premium Cushion & Decor Set",
-        "quantity": 16,
-        "unitPrice": 85.0,
-        "subtotal": 1360.0,
-        "isShortage": false
-      },
-      {
-        "productId": "prod_elec_5",
-        "productName": "Study Lamp Flexible",
-        "quantity": 16,
-        "unitPrice": 11.0,
-        "subtotal": 176.0,
-        "isShortage": false
-      },
-      {
-        "productId": "prod_elec_2",
-        "productName": "HD Smart Tv T4501",
-        "quantity": 1,
-        "unitPrice": 1950.0,
-        "subtotal": 1950.0,
-        "isShortage": false
-      },
-      {
-        "productId": "prod_1",
-        "productName": "Malabar Banana Chips (Special)",
-        "quantity": 17,
-        "unitPrice": 80.0,
-        "subtotal": 1360.0,
-        "isShortage": false
-      }
-    ],
-    "createdAt": "2026-09-30T10:22:00",
-    "billedAt": "2026-09-30T10:53:00"
-  },
-  {
-    "id": "ord_1008",
-    "invoiceNumber": "INV-2026-1008",
-    "shopId": "shop_30",
-    "shopName": "Malabar Coast Retailers",
-    "shopAddress": "Vadakara Commercial Center, Kozhikode",
-    "shopPhone": "9846662325",
-    "routeId": "route_5",
-    "routeName": "Vadakara Highway Route",
-    "agentId": "user_agent_101",
-    "agentName": "Rahul K (Sales Agent)",
-    "agentUsername": "agent1",
-    "status": "BILLED",
-    "cancelReason": null,
-    "hasGst": true,
-    "gstRate": 12,
-    "gstNumber": "32AABCU9603R1ZM",
-    "netAmount": 5297.0,
-    "gstAmount": 635.64,
-    "totalAmount": 5932.64,
-    "hasShortageItems": false,
-    "shortageItemsCount": 0,
-    "items": [
-      {
-        "productId": "prod_6",
-        "productName": "Crispy Butter Rusk",
-        "quantity": 29,
-        "unitPrice": 50.0,
-        "subtotal": 1450.0,
-        "isShortage": false
-      },
-      {
-        "productId": "prod_elec_4",
-        "productName": "Mini Blender Juicer",
-        "quantity": 25,
-        "unitPrice": 23.0,
-        "subtotal": 575.0,
-        "isShortage": false
-      },
-      {
-        "productId": "prod_2",
-        "productName": "Kerala Spicy Mixture (Premium)",
-        "quantity": 22,
-        "unitPrice": 65.0,
-        "subtotal": 1430.0,
-        "isShortage": false
-      },
-      {
-        "productId": "prod_elec_6",
-        "productName": "Mic Wireless Clip On",
-        "quantity": 2,
-        "unitPrice": 921.0,
-        "subtotal": 1842.0,
-        "isShortage": false
-      }
-    ],
-    "createdAt": "2026-09-30T06:03:00",
-    "billedAt": "2026-09-30T06:57:00"
-  },
-  {
-    "id": "ord_1061",
-    "invoiceNumber": "INV-2026-1061",
-    "shopId": "shop_31",
-    "shopName": "Thamarassery Ghat Store",
-    "shopAddress": "Koduvally, Kozhikode",
-    "shopPhone": "9846640296",
-    "routeId": "route_6",
-    "routeName": "Thamarassery Hill Route",
-    "agentId": "user_agent_102",
-    "agentName": "Sujith M (Sales Agent)",
-    "agentUsername": "agent2",
-    "status": "BILLED",
-    "cancelReason": null,
-    "hasGst": false,
+    "isGst": false,
     "gstRate": 0,
     "gstNumber": "",
-    "netAmount": 5491.0,
+    "subtotalAmount": 13960.0,
+    "discountAmount": 275,
     "gstAmount": 0.0,
-    "totalAmount": 5491.0,
+    "totalAmount": 13960.0,
     "hasShortageItems": true,
     "shortageItemsCount": 1,
     "items": [
       {
-        "productId": "prod_5",
-        "productName": "Pineapple Halwa (Calicut Special)",
+        "productId": "prod_clean_6",
+        "productName": "Antibacterial Handwash Refill (5L)",
+        "quantity": 14,
+        "originalPrice": 440.0,
+        "unitPrice": 440.0,
+        "discountPerUnit": 0,
+        "subtotal": 6160.0,
+        "isShortage": false
+      },
+      {
+        "productId": "prod_food_10",
+        "productName": "Roasted Cashew Nuts W320 (500g)",
         "quantity": 9,
-        "unitPrice": 140.0,
-        "subtotal": 1260.0,
+        "originalPrice": 460.0,
+        "unitPrice": 445.0,
+        "discountPerUnit": 15,
+        "subtotal": 4005.0,
         "isShortage": true
       },
       {
-        "productId": "prod_elec_6",
-        "productName": "Mic Wireless Clip On",
-        "quantity": 1,
-        "unitPrice": 921.0,
-        "subtotal": 921.0,
-        "isShortage": false
-      },
-      {
-        "productId": "prod_elec_2",
-        "productName": "HD Smart Tv T4501",
-        "quantity": 1,
-        "unitPrice": 1950.0,
-        "subtotal": 1950.0,
-        "isShortage": false
-      },
-      {
-        "productId": "prod_hl_1",
-        "productName": "Premium Cushion & Decor Set",
-        "quantity": 16,
-        "unitPrice": 85.0,
-        "subtotal": 1360.0,
-        "isShortage": false
-      }
-    ],
-    "createdAt": "2026-09-30T05:48:00",
-    "billedAt": "2026-09-30T06:03:00"
-  },
-  {
-    "id": "ord_1064",
-    "invoiceNumber": "INV-2026-1064",
-    "shopId": "shop_38",
-    "shopName": "Atholi Junction Provisions",
-    "shopAddress": "Ulliyeri, Kozhikode",
-    "shopPhone": "9846779370",
-    "routeId": "route_7",
-    "routeName": "Balussery Route",
-    "agentId": "user_agent_102",
-    "agentName": "Sujith M (Sales Agent)",
-    "agentUsername": "agent2",
-    "status": "BILLED",
-    "cancelReason": null,
-    "hasGst": false,
-    "gstRate": 0,
-    "gstNumber": "",
-    "netAmount": 5980.0,
-    "gstAmount": 0.0,
-    "totalAmount": 5980.0,
-    "hasShortageItems": false,
-    "shortageItemsCount": 0,
-    "items": [
-      {
-        "productId": "prod_elec_7",
-        "productName": "Smart Wireless Sensor Pack",
-        "quantity": 18,
-        "unitPrice": 75.0,
-        "subtotal": 1350.0,
-        "isShortage": false
-      },
-      {
-        "productId": "prod_elec_2",
-        "productName": "HD Smart Tv T4501",
-        "quantity": 1,
-        "unitPrice": 1950.0,
-        "subtotal": 1950.0,
-        "isShortage": false
-      },
-      {
-        "productId": "prod_hl_1",
-        "productName": "Premium Cushion & Decor Set",
-        "quantity": 16,
-        "unitPrice": 85.0,
-        "subtotal": 1360.0,
-        "isShortage": false
-      },
-      {
-        "productId": "prod_hl_2",
-        "productName": "Living Room Storage Organizer",
-        "quantity": 11,
-        "unitPrice": 120.0,
-        "subtotal": 1320.0,
-        "isShortage": false
-      }
-    ],
-    "createdAt": "2026-09-30T02:19:00",
-    "billedAt": "2026-09-30T02:56:00"
-  },
-  {
-    "id": "ord_1034",
-    "invoiceNumber": "INV-2026-1034",
-    "shopId": "shop_45",
-    "shopName": "Chevayur Fresh Basket",
-    "shopAddress": "Kunnamangalam, Kozhikode",
-    "shopPhone": "9846304949",
-    "routeId": "route_8",
-    "routeName": "Kunnamangalam Metro Route",
-    "agentId": "user_agent_101",
-    "agentName": "Rahul K (Sales Agent)",
-    "agentUsername": "agent1",
-    "status": "BILLED",
-    "cancelReason": null,
-    "hasGst": false,
-    "gstRate": 0,
-    "gstNumber": "",
-    "netAmount": 1125.0,
-    "gstAmount": 0.0,
-    "totalAmount": 1125.0,
-    "hasShortageItems": false,
-    "shortageItemsCount": 0,
-    "items": [
-      {
-        "productId": "prod_elec_7",
-        "productName": "Smart Wireless Sensor Pack",
-        "quantity": 15,
-        "unitPrice": 75.0,
-        "subtotal": 1125.0,
-        "isShortage": false
-      }
-    ],
-    "createdAt": "2026-09-30T02:09:00",
-    "billedAt": "2026-09-30T02:43:00"
-  },
-  {
-    "id": "ord_1118",
-    "invoiceNumber": "INV-2026-1118",
-    "shopId": "shop_7",
-    "shopName": "Coastal Hypermarket",
-    "shopAddress": "Elathur, Kozhikode",
-    "shopPhone": "9846298889",
-    "routeId": "route_2",
-    "routeName": "Koyilandy Coastal Route",
-    "agentId": "user_agent_104",
-    "agentName": "Arun Kumar (Sales Agent)",
-    "agentUsername": "agent4",
-    "status": "CANCELLED",
-    "cancelReason": "Customer cancelled before dispatch",
-    "hasGst": false,
-    "gstRate": 0,
-    "gstNumber": "",
-    "netAmount": 2833.0,
-    "gstAmount": 0.0,
-    "totalAmount": 2833.0,
-    "hasShortageItems": false,
-    "shortageItemsCount": 0,
-    "items": [
-      {
-        "productId": "prod_hl_1",
-        "productName": "Premium Cushion & Decor Set",
-        "quantity": 29,
-        "unitPrice": 85.0,
-        "subtotal": 2465.0,
-        "isShortage": false
-      },
-      {
-        "productId": "prod_elec_4",
-        "productName": "Mini Blender Juicer",
-        "quantity": 16,
-        "unitPrice": 23.0,
-        "subtotal": 368.0,
-        "isShortage": false
-      }
-    ],
-    "createdAt": "2026-09-30T01:56:00",
-    "billedAt": null
-  },
-  {
-    "id": "ord_1115",
-    "invoiceNumber": "INV-2026-1115",
-    "shopId": "shop_28",
-    "shopName": "Kottakkal Agencies Vadakara",
-    "shopAddress": "Payyoli, Kozhikode",
-    "shopPhone": "9846266752",
-    "routeId": "route_5",
-    "routeName": "Vadakara Highway Route",
-    "agentId": "user_agent_104",
-    "agentName": "Arun Kumar (Sales Agent)",
-    "agentUsername": "agent4",
-    "status": "BILLED",
-    "cancelReason": null,
-    "hasGst": false,
-    "gstRate": 0,
-    "gstNumber": "",
-    "netAmount": 5000.0,
-    "gstAmount": 0.0,
-    "totalAmount": 5000.0,
-    "hasShortageItems": true,
-    "shortageItemsCount": 1,
-    "items": [
-      {
-        "productId": "prod_5",
-        "productName": "Pineapple Halwa (Calicut Special)",
-        "quantity": 18,
-        "unitPrice": 140.0,
+        "productId": "prod_clean_3",
+        "productName": "Pine Disinfectant Floor Cleaner (5L)",
+        "quantity": 7,
+        "originalPrice": 380.0,
+        "unitPrice": 360.0,
+        "discountPerUnit": 20,
         "subtotal": 2520.0,
-        "isShortage": true
-      },
-      {
-        "productId": "prod_1",
-        "productName": "Malabar Banana Chips (Special)",
-        "quantity": 31,
-        "unitPrice": 80.0,
-        "subtotal": 2480.0,
-        "isShortage": false
-      }
-    ],
-    "createdAt": "2026-09-30T00:58:00",
-    "billedAt": "2026-09-30T01:50:00"
-  },
-  {
-    "id": "ord_1044",
-    "invoiceNumber": "INV-2026-1044",
-    "shopId": "shop_45",
-    "shopName": "Chevayur Fresh Basket",
-    "shopAddress": "Kunnamangalam, Kozhikode",
-    "shopPhone": "9846304949",
-    "routeId": "route_8",
-    "routeName": "Kunnamangalam Metro Route",
-    "agentId": "user_agent_101",
-    "agentName": "Rahul K (Sales Agent)",
-    "agentUsername": "agent1",
-    "status": "BILLED",
-    "cancelReason": null,
-    "hasGst": true,
-    "gstRate": 12,
-    "gstNumber": "32AABCU9603R1ZM",
-    "netAmount": 5526.0,
-    "gstAmount": 663.12,
-    "totalAmount": 6189.12,
-    "hasShortageItems": false,
-    "shortageItemsCount": 0,
-    "items": [
-      {
-        "productId": "prod_elec_6",
-        "productName": "Mic Wireless Clip On",
-        "quantity": 6,
-        "unitPrice": 921.0,
-        "subtotal": 5526.0,
-        "isShortage": false
-      }
-    ],
-    "createdAt": "2026-09-29T07:05:00",
-    "billedAt": "2026-09-29T07:33:00"
-  },
-  {
-    "id": "ord_1032",
-    "invoiceNumber": "INV-2026-1032",
-    "shopId": "shop_23",
-    "shopName": "Meenchanda Daily Needs",
-    "shopAddress": "Kallayi, Kozhikode",
-    "shopPhone": "9846747392",
-    "routeId": "route_4",
-    "routeName": "Beypore Port Route",
-    "agentId": "user_agent_101",
-    "agentName": "Rahul K (Sales Agent)",
-    "agentUsername": "agent1",
-    "status": "BILLED",
-    "cancelReason": null,
-    "hasGst": true,
-    "gstRate": 12,
-    "gstNumber": "32AABCU9603R1ZM",
-    "netAmount": 5487.0,
-    "gstAmount": 658.44,
-    "totalAmount": 6145.44,
-    "hasShortageItems": false,
-    "shortageItemsCount": 0,
-    "items": [
-      {
-        "productId": "prod_elec_2",
-        "productName": "HD Smart Tv T4501",
-        "quantity": 1,
-        "unitPrice": 1950.0,
-        "subtotal": 1950.0,
         "isShortage": false
       },
       {
-        "productId": "prod_elec_4",
-        "productName": "Mini Blender Juicer",
-        "quantity": 29,
-        "unitPrice": 23.0,
-        "subtotal": 667.0,
-        "isShortage": false
-      },
-      {
-        "productId": "prod_1",
-        "productName": "Malabar Banana Chips (Special)",
-        "quantity": 18,
-        "unitPrice": 80.0,
-        "subtotal": 1440.0,
-        "isShortage": false
-      },
-      {
-        "productId": "prod_2",
-        "productName": "Kerala Spicy Mixture (Premium)",
-        "quantity": 22,
-        "unitPrice": 65.0,
-        "subtotal": 1430.0,
-        "isShortage": false
-      }
-    ],
-    "createdAt": "2026-09-29T01:24:00",
-    "billedAt": "2026-09-29T02:06:00"
-  },
-  {
-    "id": "ord_1027",
-    "invoiceNumber": "INV-2026-1027",
-    "shopId": "shop_40",
-    "shopName": "Evergreen Daily Market",
-    "shopAddress": "Atholi, Kozhikode",
-    "shopPhone": "9846140869",
-    "routeId": "route_7",
-    "routeName": "Balussery Route",
-    "agentId": "user_agent_101",
-    "agentName": "Rahul K (Sales Agent)",
-    "agentUsername": "agent1",
-    "status": "BILLED",
-    "cancelReason": null,
-    "hasGst": true,
-    "gstRate": 18,
-    "gstNumber": "32AABCU9603R1ZM",
-    "netAmount": 5733.0,
-    "gstAmount": 1031.94,
-    "totalAmount": 6764.94,
-    "hasShortageItems": false,
-    "shortageItemsCount": 0,
-    "items": [
-      {
-        "productId": "prod_elec_6",
-        "productName": "Mic Wireless Clip On",
-        "quantity": 3,
-        "unitPrice": 921.0,
-        "subtotal": 2763.0,
-        "isShortage": false
-      },
-      {
-        "productId": "prod_elec_1",
-        "productName": "Philips Hair dryer 200",
-        "quantity": 27,
-        "unitPrice": 110.0,
-        "subtotal": 2970.0,
-        "isShortage": false
-      }
-    ],
-    "createdAt": "2026-09-29T01:20:00",
-    "billedAt": "2026-09-29T01:43:00"
-  },
-  {
-    "id": "ord_1009",
-    "invoiceNumber": "INV-2026-1009",
-    "shopId": "shop_11",
-    "shopName": "Highway Provision Hub",
-    "shopAddress": "Elathur, Kozhikode",
-    "shopPhone": "9846410216",
-    "routeId": "route_2",
-    "routeName": "Koyilandy Coastal Route",
-    "agentId": "user_agent_101",
-    "agentName": "Rahul K (Sales Agent)",
-    "agentUsername": "agent1",
-    "status": "BILLED",
-    "cancelReason": null,
-    "hasGst": true,
-    "gstRate": 18,
-    "gstNumber": "32AABCU9603R1ZM",
-    "netAmount": 5880.0,
-    "gstAmount": 1058.4,
-    "totalAmount": 6938.4,
-    "hasShortageItems": false,
-    "shortageItemsCount": 0,
-    "items": [
-      {
-        "productId": "prod_hl_2",
-        "productName": "Living Room Storage Organizer",
-        "quantity": 49,
-        "unitPrice": 120.0,
-        "subtotal": 5880.0,
-        "isShortage": false
-      }
-    ],
-    "createdAt": "2026-09-28T07:52:00",
-    "billedAt": "2026-09-28T08:14:00"
-  },
-  {
-    "id": "ord_1058",
-    "invoiceNumber": "INV-2026-1058",
-    "shopId": "shop_28",
-    "shopName": "Kottakkal Agencies Vadakara",
-    "shopAddress": "Payyoli, Kozhikode",
-    "shopPhone": "9846266752",
-    "routeId": "route_5",
-    "routeName": "Vadakara Highway Route",
-    "agentId": "user_agent_102",
-    "agentName": "Sujith M (Sales Agent)",
-    "agentUsername": "agent2",
-    "status": "BILLED",
-    "cancelReason": null,
-    "hasGst": false,
-    "gstRate": 0,
-    "gstNumber": "",
-    "netAmount": 4951.0,
-    "gstAmount": 0.0,
-    "totalAmount": 4951.0,
-    "hasShortageItems": false,
-    "shortageItemsCount": 0,
-    "items": [
-      {
-        "productId": "prod_3",
-        "productName": "Coconut Cookies Biscuit",
-        "quantity": 11,
-        "unitPrice": 120.0,
-        "subtotal": 1320.0,
-        "isShortage": false
-      },
-      {
-        "productId": "prod_elec_3",
-        "productName": "Smart Indoor CCTV",
-        "quantity": 27,
-        "unitPrice": 50.0,
-        "subtotal": 1350.0,
-        "isShortage": false
-      },
-      {
-        "productId": "prod_elec_6",
-        "productName": "Mic Wireless Clip On",
-        "quantity": 1,
-        "unitPrice": 921.0,
-        "subtotal": 921.0,
-        "isShortage": false
-      },
-      {
-        "productId": "prod_hl_1",
-        "productName": "Premium Cushion & Decor Set",
-        "quantity": 16,
+        "productId": "prod_clean_4",
+        "productName": "Toilet Bowl Power Cleaner (500ml)",
+        "quantity": 15,
+        "originalPrice": 85.0,
         "unitPrice": 85.0,
-        "subtotal": 1360.0,
+        "discountPerUnit": 0,
+        "subtotal": 1275.0,
         "isShortage": false
       }
     ],
-    "createdAt": "2026-09-28T06:04:00",
-    "billedAt": "2026-09-28T06:39:00"
+    "createdAt": "2026-10-18T14:36:00.000Z",
+    "billedAt": "2026-10-18T17:30:00.000Z",
+    "billedBy": "Anjali P (Billing Desk)"
   },
   {
-    "id": "ord_1110",
-    "invoiceNumber": "INV-2026-1110",
-    "shopId": "shop_20",
-    "shopName": "Harbour View Coolbar",
-    "shopAddress": "Meenchanda, Kozhikode",
-    "shopPhone": "9846335216",
-    "routeId": "route_4",
-    "routeName": "Beypore Port Route",
-    "agentId": "user_agent_104",
-    "agentName": "Arun Kumar (Sales Agent)",
-    "agentUsername": "agent4",
-    "status": "BILLED",
-    "cancelReason": null,
-    "hasGst": true,
-    "gstRate": 12,
-    "gstNumber": "32AABCU9603R1ZM",
-    "netAmount": 3071.0,
-    "gstAmount": 368.52,
-    "totalAmount": 3439.52,
-    "hasShortageItems": false,
-    "shortageItemsCount": 0,
-    "items": [
-      {
-        "productId": "prod_elec_5",
-        "productName": "Study Lamp Flexible",
-        "quantity": 28,
-        "unitPrice": 11.0,
-        "subtotal": 308.0,
-        "isShortage": false
-      },
-      {
-        "productId": "prod_elec_6",
-        "productName": "Mic Wireless Clip On",
-        "quantity": 3,
-        "unitPrice": 921.0,
-        "subtotal": 2763.0,
-        "isShortage": false
-      }
-    ],
-    "createdAt": "2026-09-27T04:13:00",
-    "billedAt": "2026-09-27T04:50:00"
-  },
-  {
-    "id": "ord_1013",
-    "invoiceNumber": "INV-2026-1013",
-    "shopId": "shop_14",
-    "shopName": "Ramanattukara Junction Store",
-    "shopAddress": "Ramanattukara, Kozhikode",
-    "shopPhone": "9846270928",
-    "routeId": "route_3",
-    "routeName": "Feroke - Ramanattukara Route",
-    "agentId": "user_agent_101",
-    "agentName": "Rahul K (Sales Agent)",
-    "agentUsername": "agent1",
-    "status": "BILLED",
-    "cancelReason": null,
-    "hasGst": false,
-    "gstRate": 0,
-    "gstNumber": "",
-    "netAmount": 4844.0,
-    "gstAmount": 0.0,
-    "totalAmount": 4844.0,
-    "hasShortageItems": false,
-    "shortageItemsCount": 0,
-    "items": [
-      {
-        "productId": "prod_3",
-        "productName": "Coconut Cookies Biscuit",
-        "quantity": 12,
-        "unitPrice": 120.0,
-        "subtotal": 1440.0,
-        "isShortage": false
-      },
-      {
-        "productId": "prod_elec_1",
-        "productName": "Philips Hair dryer 200",
-        "quantity": 13,
-        "unitPrice": 110.0,
-        "subtotal": 1430.0,
-        "isShortage": false
-      },
-      {
-        "productId": "prod_hl_1",
-        "productName": "Premium Cushion & Decor Set",
-        "quantity": 17,
-        "unitPrice": 85.0,
-        "subtotal": 1445.0,
-        "isShortage": false
-      },
-      {
-        "productId": "prod_elec_4",
-        "productName": "Mini Blender Juicer",
-        "quantity": 23,
-        "unitPrice": 23.0,
-        "subtotal": 529.0,
-        "isShortage": false
-      }
-    ],
-    "createdAt": "2026-09-27T02:01:00",
-    "billedAt": "2026-09-27T02:41:00"
-  },
-  {
-    "id": "ord_1010",
-    "invoiceNumber": "INV-2026-1010",
-    "shopId": "shop_18",
-    "shopName": "Sunrise Wholesale Mart",
-    "shopAddress": "Pantheerankavu, Kozhikode",
-    "shopPhone": "9846833241",
-    "routeId": "route_3",
-    "routeName": "Feroke - Ramanattukara Route",
-    "agentId": "user_agent_101",
-    "agentName": "Rahul K (Sales Agent)",
-    "agentUsername": "agent1",
-    "status": "BILLED",
-    "cancelReason": null,
-    "hasGst": false,
-    "gstRate": 0,
-    "gstNumber": "",
-    "netAmount": 3469.0,
-    "gstAmount": 0.0,
-    "totalAmount": 3469.0,
-    "hasShortageItems": true,
-    "shortageItemsCount": 1,
-    "items": [
-      {
-        "productId": "prod_elec_4",
-        "productName": "Mini Blender Juicer",
-        "quantity": 23,
-        "unitPrice": 23.0,
-        "subtotal": 529.0,
-        "isShortage": false
-      },
-      {
-        "productId": "prod_5",
-        "productName": "Pineapple Halwa (Calicut Special)",
-        "quantity": 21,
-        "unitPrice": 140.0,
-        "subtotal": 2940.0,
-        "isShortage": true
-      }
-    ],
-    "createdAt": "2026-09-26T07:16:00",
-    "billedAt": "2026-09-26T07:37:00"
-  },
-  {
-    "id": "ord_1126",
-    "invoiceNumber": "INV-2026-1126",
+    "id": "ord_1054",
+    "invoiceNumber": "INV-2026-1054",
     "shopId": "shop_43",
     "shopName": "Kunnamangalam Metro Mart",
     "shopAddress": "Chevayur, Kozhikode",
@@ -7247,128 +4404,176 @@ const SEED_ORDERS = [
     "agentUsername": "agent5",
     "status": "BILLED",
     "cancelReason": null,
-    "hasGst": true,
-    "gstRate": 12,
-    "gstNumber": "32AABCU9603R1ZM",
-    "netAmount": 3926.0,
-    "gstAmount": 471.12,
-    "totalAmount": 4397.12,
+    "isGst": false,
+    "gstRate": 0,
+    "gstNumber": "",
+    "subtotalAmount": 7670.0,
+    "discountAmount": 0,
+    "gstAmount": 0.0,
+    "totalAmount": 7670.0,
     "hasShortageItems": false,
     "shortageItemsCount": 0,
     "items": [
       {
-        "productId": "prod_elec_3",
-        "productName": "Smart Indoor CCTV",
-        "quantity": 25,
-        "unitPrice": 50.0,
-        "subtotal": 1250.0,
+        "productId": "prod_food_7",
+        "productName": "Pure Filter Coffee Powder (500g)",
+        "quantity": 7,
+        "originalPrice": 260.0,
+        "unitPrice": 260.0,
+        "discountPerUnit": 0,
+        "subtotal": 1820.0,
         "isShortage": false
       },
       {
-        "productId": "prod_1",
-        "productName": "Malabar Banana Chips (Special)",
-        "quantity": 16,
-        "unitPrice": 80.0,
-        "subtotal": 1280.0,
-        "isShortage": false
-      },
-      {
-        "productId": "prod_elec_5",
-        "productName": "Study Lamp Flexible",
-        "quantity": 11,
-        "unitPrice": 11.0,
-        "subtotal": 121.0,
-        "isShortage": false
-      },
-      {
-        "productId": "prod_hl_1",
-        "productName": "Premium Cushion & Decor Set",
-        "quantity": 15,
-        "unitPrice": 85.0,
-        "subtotal": 1275.0,
+        "productId": "prod_clean_7",
+        "productName": "Spin Mop with Stainless Bucket",
+        "quantity": 9,
+        "originalPrice": 650.0,
+        "unitPrice": 650.0,
+        "discountPerUnit": 0,
+        "subtotal": 5850.0,
         "isShortage": false
       }
     ],
-    "createdAt": "2026-09-26T06:43:00",
-    "billedAt": "2026-09-26T07:00:00"
+    "createdAt": "2026-10-18T16:36:00.000Z",
+    "billedAt": "2026-10-18T17:30:00.000Z",
+    "billedBy": "Anjali P (Billing Desk)"
   },
   {
-    "id": "ord_1066",
-    "invoiceNumber": "INV-2026-1066",
-    "shopId": "shop_25",
-    "shopName": "Vadakara Central Hypermarket",
-    "shopAddress": "Payyoli, Kozhikode",
-    "shopPhone": "9846234021",
-    "routeId": "route_5",
-    "routeName": "Vadakara Highway Route",
-    "agentId": "user_agent_102",
-    "agentName": "Sujith M (Sales Agent)",
-    "agentUsername": "agent2",
+    "id": "ord_1055",
+    "invoiceNumber": "INV-2026-1055",
+    "shopId": "shop_14",
+    "shopName": "Ramanattukara Junction Store",
+    "shopAddress": "Ramanattukara, Kozhikode",
+    "shopPhone": "9846270928",
+    "routeId": "route_3",
+    "routeName": "Feroke - Ramanattukara Route",
+    "agentId": "user_agent_103",
+    "agentName": "Pradeep Kumar (Sales Agent)",
+    "agentUsername": "agent3",
     "status": "BILLED",
     "cancelReason": null,
-    "hasGst": true,
-    "gstRate": 5,
-    "gstNumber": "32AABCU9603R1ZM",
-    "netAmount": 5280.0,
-    "gstAmount": 264.0,
-    "totalAmount": 5544.0,
+    "isGst": true,
+    "gstRate": 12,
+    "gstNumber": "32AABCS2527B1Z4",
+    "subtotalAmount": 7573.0,
+    "discountAmount": 325,
+    "gstAmount": 908.76,
+    "totalAmount": 8481.76,
     "hasShortageItems": false,
     "shortageItemsCount": 0,
     "items": [
       {
-        "productId": "prod_elec_1",
-        "productName": "Philips Hair dryer 200",
-        "quantity": 48,
-        "unitPrice": 110.0,
-        "subtotal": 5280.0,
+        "productId": "prod_clean_5",
+        "productName": "Glass & Shiny Surface Cleaner (500ml)",
+        "quantity": 2,
+        "originalPrice": 99.0,
+        "unitPrice": 99.0,
+        "discountPerUnit": 0,
+        "subtotal": 198.0,
+        "isShortage": false
+      },
+      {
+        "productId": "prod_clean_6",
+        "productName": "Antibacterial Handwash Refill (5L)",
+        "quantity": 11,
+        "originalPrice": 440.0,
+        "unitPrice": 440.0,
+        "discountPerUnit": 0,
+        "subtotal": 4840.0,
+        "isShortage": false
+      },
+      {
+        "productId": "prod_food_4",
+        "productName": "Pure Coconut Oil Special (1L)",
+        "quantity": 13,
+        "originalPrice": 220.0,
+        "unitPrice": 195.0,
+        "discountPerUnit": 25,
+        "subtotal": 2535.0,
         "isShortage": false
       }
     ],
-    "createdAt": "2026-09-25T10:02:00",
-    "billedAt": "2026-09-25T10:23:00"
+    "createdAt": "2026-10-18T17:18:00.000Z",
+    "billedAt": "2026-10-18T17:30:00.000Z",
+    "billedBy": "Anjali P (Billing Desk)"
   },
   {
-    "id": "ord_1037",
-    "invoiceNumber": "INV-2026-1037",
-    "shopId": "shop_28",
-    "shopName": "Kottakkal Agencies Vadakara",
-    "shopAddress": "Payyoli, Kozhikode",
-    "shopPhone": "9846266752",
-    "routeId": "route_5",
-    "routeName": "Vadakara Highway Route",
+    "id": "ord_1056",
+    "invoiceNumber": "INV-2026-1056",
+    "shopId": "shop_54",
+    "shopName": "Gold Crest Provisions",
+    "shopAddress": "Koduvally Market, Kozhikode",
+    "shopPhone": "9846435145",
+    "routeId": "route_9",
+    "routeName": "Koduvally Gold Market Route",
     "agentId": "user_agent_101",
     "agentName": "Rahul K (Sales Agent)",
     "agentUsername": "agent1",
     "status": "BILLED",
     "cancelReason": null,
-    "hasGst": false,
+    "isGst": false,
     "gstRate": 0,
     "gstNumber": "",
-    "netAmount": 368.0,
+    "subtotalAmount": 10520.0,
+    "discountAmount": 485,
     "gstAmount": 0.0,
-    "totalAmount": 368.0,
-    "hasShortageItems": false,
-    "shortageItemsCount": 0,
+    "totalAmount": 10520.0,
+    "hasShortageItems": true,
+    "shortageItemsCount": 1,
     "items": [
       {
-        "productId": "prod_elec_4",
-        "productName": "Mini Blender Juicer",
-        "quantity": 16,
-        "unitPrice": 23.0,
-        "subtotal": 368.0,
+        "productId": "prod_food_5",
+        "productName": "Malabar Special Banana Chips (500g)",
+        "quantity": 13,
+        "originalPrice": 155.0,
+        "unitPrice": 135.0,
+        "discountPerUnit": 20,
+        "subtotal": 1755.0,
         "isShortage": false
+      },
+      {
+        "productId": "prod_clean_6",
+        "productName": "Antibacterial Handwash Refill (5L)",
+        "quantity": 9,
+        "originalPrice": 440.0,
+        "unitPrice": 415.0,
+        "discountPerUnit": 25,
+        "subtotal": 3735.0,
+        "isShortage": false
+      },
+      {
+        "productId": "prod_food_10",
+        "productName": "Roasted Cashew Nuts W320 (500g)",
+        "quantity": 4,
+        "originalPrice": 460.0,
+        "unitPrice": 460.0,
+        "discountPerUnit": 0,
+        "subtotal": 1840.0,
+        "isShortage": true
+      },
+      {
+        "productId": "prod_food_9",
+        "productName": "Calicut Black Halwa (1 Kg Box)",
+        "quantity": 11,
+        "originalPrice": 290.0,
+        "unitPrice": 290.0,
+        "discountPerUnit": 0,
+        "subtotal": 3190.0,
+        "isShortage": true
       }
     ],
-    "createdAt": "2026-09-25T09:06:00",
-    "billedAt": "2026-09-25T09:44:00"
+    "createdAt": "2026-10-18T16:17:00.000Z",
+    "billedAt": "2026-10-18T17:30:00.000Z",
+    "billedBy": "Anjali P (Billing Desk)"
   },
   {
-    "id": "ord_1043",
-    "invoiceNumber": "INV-2026-1043",
-    "shopId": "shop_59",
-    "shopName": "Kannur Road Wholesale",
-    "shopAddress": "Vellayil, Kozhikode",
-    "shopPhone": "9846494111",
+    "id": "ord_1057",
+    "invoiceNumber": "INV-2026-1057",
+    "shopId": "shop_56",
+    "shopName": "Vellayil Coastal Provisions",
+    "shopAddress": "Nadakkavu, Kozhikode",
+    "shopPhone": "9846575261",
     "routeId": "route_10",
     "routeName": "Nadakkavu - Kannur Road Route",
     "agentId": "user_agent_101",
@@ -7376,77 +4581,1937 @@ const SEED_ORDERS = [
     "agentUsername": "agent1",
     "status": "BILLED",
     "cancelReason": null,
-    "hasGst": false,
-    "gstRate": 0,
-    "gstNumber": "",
-    "netAmount": 5880.0,
-    "gstAmount": 0.0,
-    "totalAmount": 5880.0,
+    "isGst": true,
+    "gstRate": 18,
+    "gstNumber": "32AABCS8935B1Z6",
+    "subtotalAmount": 13650.0,
+    "discountAmount": 0,
+    "gstAmount": 2457.0,
+    "totalAmount": 16107.0,
+    "hasShortageItems": true,
+    "shortageItemsCount": 1,
+    "items": [
+      {
+        "productId": "prod_clean_7",
+        "productName": "Spin Mop with Stainless Bucket",
+        "quantity": 6,
+        "originalPrice": 650.0,
+        "unitPrice": 650.0,
+        "discountPerUnit": 0,
+        "subtotal": 3900.0,
+        "isShortage": false
+      },
+      {
+        "productId": "prod_food_9",
+        "productName": "Calicut Black Halwa (1 Kg Box)",
+        "quantity": 15,
+        "originalPrice": 290.0,
+        "unitPrice": 290.0,
+        "discountPerUnit": 0,
+        "subtotal": 4350.0,
+        "isShortage": true
+      },
+      {
+        "productId": "prod_food_1",
+        "productName": "Premium Basmati Rice (5 Kg)",
+        "quantity": 12,
+        "originalPrice": 450.0,
+        "unitPrice": 450.0,
+        "discountPerUnit": 0,
+        "subtotal": 5400.0,
+        "isShortage": false
+      }
+    ],
+    "createdAt": "2026-10-18T13:36:00.000Z",
+    "billedAt": "2026-10-18T17:30:00.000Z",
+    "billedBy": "Anjali P (Billing Desk)"
+  },
+  {
+    "id": "ord_1058",
+    "invoiceNumber": "INV-2026-1058",
+    "shopId": "shop_22",
+    "shopName": "Arakkinar Super Store",
+    "shopAddress": "Beypore Harbour, Kozhikode",
+    "shopPhone": "9846654497",
+    "routeId": "route_4",
+    "routeName": "Beypore Port Route",
+    "agentId": "user_agent_105",
+    "agentName": "Manoj V (Sales Agent)",
+    "agentUsername": "agent5",
+    "status": "BILLED",
+    "cancelReason": null,
+    "isGst": true,
+    "gstRate": 12,
+    "gstNumber": "32AABCS7325B1Z3",
+    "subtotalAmount": 8969.0,
+    "discountAmount": 0,
+    "gstAmount": 1076.28,
+    "totalAmount": 10045.28,
     "hasShortageItems": false,
     "shortageItemsCount": 0,
     "items": [
       {
-        "productId": "prod_3",
-        "productName": "Coconut Cookies Biscuit",
-        "quantity": 49,
-        "unitPrice": 120.0,
-        "subtotal": 5880.0,
+        "productId": "prod_clean_1",
+        "productName": "Heavy Duty Laundry Detergent (5 Kg)",
+        "quantity": 11,
+        "originalPrice": 399.0,
+        "unitPrice": 399.0,
+        "discountPerUnit": 0,
+        "subtotal": 4389.0,
+        "isShortage": false
+      },
+      {
+        "productId": "prod_food_7",
+        "productName": "Pure Filter Coffee Powder (500g)",
+        "quantity": 15,
+        "originalPrice": 260.0,
+        "unitPrice": 260.0,
+        "discountPerUnit": 0,
+        "subtotal": 3900.0,
+        "isShortage": false
+      },
+      {
+        "productId": "prod_food_8",
+        "productName": "Kashmiri Chilli Powder (1 Kg)",
+        "quantity": 2,
+        "originalPrice": 340.0,
+        "unitPrice": 340.0,
+        "discountPerUnit": 0,
+        "subtotal": 680.0,
         "isShortage": false
       }
     ],
-    "createdAt": "2026-09-25T07:50:00",
-    "billedAt": "2026-09-25T08:49:00"
+    "createdAt": "2026-10-18T17:34:00.000Z",
+    "billedAt": "2026-10-18T17:30:00.000Z",
+    "billedBy": "Anjali P (Billing Desk)"
   },
   {
-    "id": "ord_1017",
-    "invoiceNumber": "INV-2026-1017",
+    "id": "ord_1059",
+    "invoiceNumber": "INV-2026-1059",
+    "shopId": "shop_32",
+    "shopName": "Wayanad View Provision",
+    "shopAddress": "Thamarassery, Kozhikode",
+    "shopPhone": "9846696026",
+    "routeId": "route_6",
+    "routeName": "Thamarassery Hill Route",
+    "agentId": "user_agent_101",
+    "agentName": "Rahul K (Sales Agent)",
+    "agentUsername": "agent1",
+    "status": "BILLED",
+    "cancelReason": null,
+    "isGst": true,
+    "gstRate": 18,
+    "gstNumber": "32AABCS7512B1Z2",
+    "subtotalAmount": 6742.0,
+    "discountAmount": 60,
+    "gstAmount": 1213.56,
+    "totalAmount": 7955.56,
+    "hasShortageItems": false,
+    "shortageItemsCount": 0,
+    "items": [
+      {
+        "productId": "prod_clean_1",
+        "productName": "Heavy Duty Laundry Detergent (5 Kg)",
+        "quantity": 10,
+        "originalPrice": 399.0,
+        "unitPrice": 399.0,
+        "discountPerUnit": 0,
+        "subtotal": 3990.0,
+        "isShortage": false
+      },
+      {
+        "productId": "prod_food_4",
+        "productName": "Pure Coconut Oil Special (1L)",
+        "quantity": 2,
+        "originalPrice": 220.0,
+        "unitPrice": 220.0,
+        "discountPerUnit": 0,
+        "subtotal": 440.0,
+        "isShortage": false
+      },
+      {
+        "productId": "prod_clean_5",
+        "productName": "Glass & Shiny Surface Cleaner (500ml)",
+        "quantity": 8,
+        "originalPrice": 99.0,
+        "unitPrice": 99.0,
+        "discountPerUnit": 0,
+        "subtotal": 792.0,
+        "isShortage": false
+      },
+      {
+        "productId": "prod_food_2",
+        "productName": "Chakki Fresh Wheat Atta (10 Kg)",
+        "quantity": 4,
+        "originalPrice": 395.0,
+        "unitPrice": 380.0,
+        "discountPerUnit": 15,
+        "subtotal": 1520.0,
+        "isShortage": false
+      }
+    ],
+    "createdAt": "2026-10-18T11:42:00.000Z",
+    "billedAt": "2026-10-18T17:30:00.000Z",
+    "billedBy": "Anjali P (Billing Desk)"
+  },
+  {
+    "id": "ord_1060",
+    "invoiceNumber": "INV-2026-1060",
+    "shopId": "shop_55",
+    "shopName": "Nadakkavu High Street Store",
+    "shopAddress": "Vellayil, Kozhikode",
+    "shopPhone": "9846203758",
+    "routeId": "route_10",
+    "routeName": "Nadakkavu - Kannur Road Route",
+    "agentId": "user_agent_103",
+    "agentName": "Pradeep Kumar (Sales Agent)",
+    "agentUsername": "agent3",
+    "status": "BILLED",
+    "cancelReason": null,
+    "isGst": false,
+    "gstRate": 0,
+    "gstNumber": "",
+    "subtotalAmount": 6299.0,
+    "discountAmount": 65,
+    "gstAmount": 0.0,
+    "totalAmount": 6299.0,
+    "hasShortageItems": false,
+    "shortageItemsCount": 0,
+    "items": [
+      {
+        "productId": "prod_clean_6",
+        "productName": "Antibacterial Handwash Refill (5L)",
+        "quantity": 5,
+        "originalPrice": 440.0,
+        "unitPrice": 440.0,
+        "discountPerUnit": 0,
+        "subtotal": 2200.0,
+        "isShortage": false
+      },
+      {
+        "productId": "prod_food_2",
+        "productName": "Chakki Fresh Wheat Atta (10 Kg)",
+        "quantity": 6,
+        "originalPrice": 395.0,
+        "unitPrice": 395.0,
+        "discountPerUnit": 0,
+        "subtotal": 2370.0,
+        "isShortage": false
+      },
+      {
+        "productId": "prod_food_3",
+        "productName": "Refined Sunflower Cooking Oil (1L)",
+        "quantity": 13,
+        "originalPrice": 138.0,
+        "unitPrice": 133.0,
+        "discountPerUnit": 5,
+        "subtotal": 1729.0,
+        "isShortage": false
+      }
+    ],
+    "createdAt": "2026-10-18T17:34:00.000Z",
+    "billedAt": "2026-10-18T17:30:00.000Z",
+    "billedBy": "Anjali P (Billing Desk)"
+  },
+  {
+    "id": "ord_1061",
+    "invoiceNumber": "INV-2026-1061",
+    "shopId": "shop_46",
+    "shopName": "Campus Super Store",
+    "shopAddress": "Chevayur, Kozhikode",
+    "shopPhone": "9846531827",
+    "routeId": "route_8",
+    "routeName": "Kunnamangalam Metro Route",
+    "agentId": "user_agent_101",
+    "agentName": "Rahul K (Sales Agent)",
+    "agentUsername": "agent1",
+    "status": "BILLED",
+    "cancelReason": null,
+    "isGst": true,
+    "gstRate": 5,
+    "gstNumber": "32AABCS2293B1Z7",
+    "subtotalAmount": 12730.0,
+    "discountAmount": 210,
+    "gstAmount": 636.5,
+    "totalAmount": 13366.5,
+    "hasShortageItems": true,
+    "shortageItemsCount": 1,
+    "items": [
+      {
+        "productId": "prod_food_10",
+        "productName": "Roasted Cashew Nuts W320 (500g)",
+        "quantity": 14,
+        "originalPrice": 460.0,
+        "unitPrice": 445.0,
+        "discountPerUnit": 15,
+        "subtotal": 6230.0,
+        "isShortage": true
+      },
+      {
+        "productId": "prod_food_1",
+        "productName": "Premium Basmati Rice (5 Kg)",
+        "quantity": 7,
+        "originalPrice": 450.0,
+        "unitPrice": 450.0,
+        "discountPerUnit": 0,
+        "subtotal": 3150.0,
+        "isShortage": false
+      },
+      {
+        "productId": "prod_food_2",
+        "productName": "Chakki Fresh Wheat Atta (10 Kg)",
+        "quantity": 5,
+        "originalPrice": 395.0,
+        "unitPrice": 395.0,
+        "discountPerUnit": 0,
+        "subtotal": 1975.0,
+        "isShortage": false
+      },
+      {
+        "productId": "prod_food_6",
+        "productName": "Kerala Spicy Mixture (500g)",
+        "quantity": 11,
+        "originalPrice": 125.0,
+        "unitPrice": 125.0,
+        "discountPerUnit": 0,
+        "subtotal": 1375.0,
+        "isShortage": false
+      }
+    ],
+    "createdAt": "2026-10-15T16:20:00.000Z",
+    "billedAt": "2026-10-15T17:30:00.000Z",
+    "billedBy": "Anjali P (Billing Desk)"
+  },
+  {
+    "id": "ord_1062",
+    "invoiceNumber": "INV-2026-1062",
     "shopId": "shop_40",
     "shopName": "Evergreen Daily Market",
     "shopAddress": "Atholi, Kozhikode",
     "shopPhone": "9846140869",
     "routeId": "route_7",
     "routeName": "Balussery Route",
+    "agentId": "user_agent_106",
+    "agentName": "Nikhil Raj (Sales Agent)",
+    "agentUsername": "agent6",
+    "status": "BILLED",
+    "cancelReason": null,
+    "isGst": false,
+    "gstRate": 0,
+    "gstNumber": "",
+    "subtotalAmount": 6900.0,
+    "discountAmount": 300,
+    "gstAmount": 0.0,
+    "totalAmount": 6900.0,
+    "hasShortageItems": false,
+    "shortageItemsCount": 0,
+    "items": [
+      {
+        "productId": "prod_food_5",
+        "productName": "Malabar Special Banana Chips (500g)",
+        "quantity": 6,
+        "originalPrice": 155.0,
+        "unitPrice": 155.0,
+        "discountPerUnit": 0,
+        "subtotal": 930.0,
+        "isShortage": false
+      },
+      {
+        "productId": "prod_food_8",
+        "productName": "Kashmiri Chilli Powder (1 Kg)",
+        "quantity": 12,
+        "originalPrice": 340.0,
+        "unitPrice": 320.0,
+        "discountPerUnit": 20,
+        "subtotal": 3840.0,
+        "isShortage": false
+      },
+      {
+        "productId": "prod_clean_5",
+        "productName": "Glass & Shiny Surface Cleaner (500ml)",
+        "quantity": 6,
+        "originalPrice": 99.0,
+        "unitPrice": 99.0,
+        "discountPerUnit": 0,
+        "subtotal": 594.0,
+        "isShortage": false
+      },
+      {
+        "productId": "prod_clean_1",
+        "productName": "Heavy Duty Laundry Detergent (5 Kg)",
+        "quantity": 4,
+        "originalPrice": 399.0,
+        "unitPrice": 384.0,
+        "discountPerUnit": 15,
+        "subtotal": 1536.0,
+        "isShortage": false
+      }
+    ],
+    "createdAt": "2026-10-15T12:41:00.000Z",
+    "billedAt": "2026-10-15T17:30:00.000Z",
+    "billedBy": "Anjali P (Billing Desk)"
+  },
+  {
+    "id": "ord_1063",
+    "invoiceNumber": "INV-2026-1063",
+    "shopId": "shop_20",
+    "shopName": "Harbour View Coolbar",
+    "shopAddress": "Meenchanda, Kozhikode",
+    "shopPhone": "9846335216",
+    "routeId": "route_4",
+    "routeName": "Beypore Port Route",
+    "agentId": "user_agent_106",
+    "agentName": "Nikhil Raj (Sales Agent)",
+    "agentUsername": "agent6",
+    "status": "BILLED",
+    "cancelReason": null,
+    "isGst": false,
+    "gstRate": 0,
+    "gstNumber": "",
+    "subtotalAmount": 3917.0,
+    "discountAmount": 75,
+    "gstAmount": 0.0,
+    "totalAmount": 3917.0,
+    "hasShortageItems": true,
+    "shortageItemsCount": 1,
+    "items": [
+      {
+        "productId": "prod_clean_5",
+        "productName": "Glass & Shiny Surface Cleaner (500ml)",
+        "quantity": 8,
+        "originalPrice": 99.0,
+        "unitPrice": 99.0,
+        "discountPerUnit": 0,
+        "subtotal": 792.0,
+        "isShortage": false
+      },
+      {
+        "productId": "prod_food_10",
+        "productName": "Roasted Cashew Nuts W320 (500g)",
+        "quantity": 3,
+        "originalPrice": 460.0,
+        "unitPrice": 435.0,
+        "discountPerUnit": 25,
+        "subtotal": 1305.0,
+        "isShortage": true
+      },
+      {
+        "productId": "prod_food_7",
+        "productName": "Pure Filter Coffee Powder (500g)",
+        "quantity": 7,
+        "originalPrice": 260.0,
+        "unitPrice": 260.0,
+        "discountPerUnit": 0,
+        "subtotal": 1820.0,
+        "isShortage": false
+      }
+    ],
+    "createdAt": "2026-10-15T15:54:00.000Z",
+    "billedAt": "2026-10-15T17:30:00.000Z",
+    "billedBy": "Anjali P (Billing Desk)"
+  },
+  {
+    "id": "ord_1064",
+    "invoiceNumber": "INV-2026-1064",
+    "shopId": "shop_19",
+    "shopName": "Beypore Port Provisions",
+    "shopAddress": "Kallayi, Kozhikode",
+    "shopPhone": "9846327681",
+    "routeId": "route_4",
+    "routeName": "Beypore Port Route",
     "agentId": "user_agent_101",
     "agentName": "Rahul K (Sales Agent)",
     "agentUsername": "agent1",
     "status": "BILLED",
     "cancelReason": null,
-    "hasGst": true,
-    "gstRate": 18,
-    "gstNumber": "32AABCU9603R1ZM",
-    "netAmount": 3144.0,
-    "gstAmount": 565.92,
-    "totalAmount": 3709.92,
+    "isGst": true,
+    "gstRate": 12,
+    "gstNumber": "32AABCS4588B1Z4",
+    "subtotalAmount": 8565.0,
+    "discountAmount": 0,
+    "gstAmount": 1027.8,
+    "totalAmount": 9592.8,
     "hasShortageItems": false,
     "shortageItemsCount": 0,
     "items": [
       {
-        "productId": "prod_elec_5",
-        "productName": "Study Lamp Flexible",
-        "quantity": 24,
-        "unitPrice": 11.0,
-        "subtotal": 264.0,
+        "productId": "prod_food_2",
+        "productName": "Chakki Fresh Wheat Atta (10 Kg)",
+        "quantity": 15,
+        "originalPrice": 395.0,
+        "unitPrice": 395.0,
+        "discountPerUnit": 0,
+        "subtotal": 5925.0,
         "isShortage": false
       },
       {
-        "productId": "prod_1",
-        "productName": "Malabar Banana Chips (Special)",
-        "quantity": 36,
-        "unitPrice": 80.0,
-        "subtotal": 2880.0,
+        "productId": "prod_clean_6",
+        "productName": "Antibacterial Handwash Refill (5L)",
+        "quantity": 6,
+        "originalPrice": 440.0,
+        "unitPrice": 440.0,
+        "discountPerUnit": 0,
+        "subtotal": 2640.0,
         "isShortage": false
       }
     ],
-    "createdAt": "2026-09-25T01:48:00",
-    "billedAt": "2026-09-25T02:23:00"
+    "createdAt": "2026-10-15T15:27:00.000Z",
+    "billedAt": "2026-10-15T17:30:00.000Z",
+    "billedBy": "Anjali P (Billing Desk)"
   },
   {
-    "id": "ord_1039",
-    "invoiceNumber": "INV-2026-1039",
-    "shopId": "shop_8",
-    "shopName": "Kappad Beach Traders",
+    "id": "ord_1065",
+    "invoiceNumber": "INV-2026-1065",
+    "shopId": "shop_40",
+    "shopName": "Evergreen Daily Market",
+    "shopAddress": "Atholi, Kozhikode",
+    "shopPhone": "9846140869",
+    "routeId": "route_7",
+    "routeName": "Balussery Route",
+    "agentId": "user_agent_103",
+    "agentName": "Pradeep Kumar (Sales Agent)",
+    "agentUsername": "agent3",
+    "status": "BILLED",
+    "cancelReason": null,
+    "isGst": true,
+    "gstRate": 12,
+    "gstNumber": "32AABCS6352B1Z7",
+    "subtotalAmount": 10590.0,
+    "discountAmount": 0,
+    "gstAmount": 1270.8,
+    "totalAmount": 11860.8,
+    "hasShortageItems": true,
+    "shortageItemsCount": 1,
+    "items": [
+      {
+        "productId": "prod_food_2",
+        "productName": "Chakki Fresh Wheat Atta (10 Kg)",
+        "quantity": 14,
+        "originalPrice": 395.0,
+        "unitPrice": 395.0,
+        "discountPerUnit": 0,
+        "subtotal": 5530.0,
+        "isShortage": false
+      },
+      {
+        "productId": "prod_food_10",
+        "productName": "Roasted Cashew Nuts W320 (500g)",
+        "quantity": 11,
+        "originalPrice": 460.0,
+        "unitPrice": 460.0,
+        "discountPerUnit": 0,
+        "subtotal": 5060.0,
+        "isShortage": true
+      }
+    ],
+    "createdAt": "2026-10-15T11:50:00.000Z",
+    "billedAt": "2026-10-15T17:30:00.000Z",
+    "billedBy": "Anjali P (Billing Desk)"
+  },
+  {
+    "id": "ord_1066",
+    "invoiceNumber": "INV-2026-1066",
+    "shopId": "shop_12",
+    "shopName": "Marina Fresh Mart",
     "shopAddress": "Kappad, Kozhikode",
-    "shopPhone": "9846836975",
+    "shopPhone": "9846385945",
+    "routeId": "route_2",
+    "routeName": "Koyilandy Coastal Route",
+    "agentId": "user_agent_102",
+    "agentName": "Sujith M (Sales Agent)",
+    "agentUsername": "agent2",
+    "status": "BILLED",
+    "cancelReason": null,
+    "isGst": true,
+    "gstRate": 5,
+    "gstNumber": "32AABCS7511B1Z9",
+    "subtotalAmount": 14980.0,
+    "discountAmount": 580,
+    "gstAmount": 749.0,
+    "totalAmount": 15729.0,
+    "hasShortageItems": true,
+    "shortageItemsCount": 1,
+    "items": [
+      {
+        "productId": "prod_clean_7",
+        "productName": "Spin Mop with Stainless Bucket",
+        "quantity": 15,
+        "originalPrice": 650.0,
+        "unitPrice": 630.0,
+        "discountPerUnit": 20,
+        "subtotal": 9450.0,
+        "isShortage": false
+      },
+      {
+        "productId": "prod_clean_8",
+        "productName": "Bleach & Stain Remover (1 Litre)",
+        "quantity": 14,
+        "originalPrice": 125.0,
+        "unitPrice": 110.0,
+        "discountPerUnit": 15,
+        "subtotal": 1540.0,
+        "isShortage": false
+      },
+      {
+        "productId": "prod_food_9",
+        "productName": "Calicut Black Halwa (1 Kg Box)",
+        "quantity": 14,
+        "originalPrice": 290.0,
+        "unitPrice": 285.0,
+        "discountPerUnit": 5,
+        "subtotal": 3990.0,
+        "isShortage": true
+      }
+    ],
+    "createdAt": "2026-10-15T11:44:00.000Z",
+    "billedAt": "2026-10-15T17:30:00.000Z",
+    "billedBy": "Anjali P (Billing Desk)"
+  },
+  {
+    "id": "ord_1067",
+    "invoiceNumber": "INV-2026-1067",
+    "shopId": "shop_24",
+    "shopName": "Fisherman Port Corner",
+    "shopAddress": "Meenchanda, Kozhikode",
+    "shopPhone": "9846626465",
+    "routeId": "route_4",
+    "routeName": "Beypore Port Route",
+    "agentId": "user_agent_101",
+    "agentName": "Rahul K (Sales Agent)",
+    "agentUsername": "agent1",
+    "status": "BILLED",
+    "cancelReason": null,
+    "isGst": true,
+    "gstRate": 18,
+    "gstNumber": "32AABCS4830B1Z8",
+    "subtotalAmount": 4760.0,
+    "discountAmount": 240,
+    "gstAmount": 856.8,
+    "totalAmount": 5616.8,
+    "hasShortageItems": false,
+    "shortageItemsCount": 0,
+    "items": [
+      {
+        "productId": "prod_clean_8",
+        "productName": "Bleach & Stain Remover (1 Litre)",
+        "quantity": 7,
+        "originalPrice": 125.0,
+        "unitPrice": 125.0,
+        "discountPerUnit": 0,
+        "subtotal": 875.0,
+        "isShortage": false
+      },
+      {
+        "productId": "prod_food_4",
+        "productName": "Pure Coconut Oil Special (1L)",
+        "quantity": 12,
+        "originalPrice": 220.0,
+        "unitPrice": 200.0,
+        "discountPerUnit": 20,
+        "subtotal": 2400.0,
+        "isShortage": false
+      },
+      {
+        "productId": "prod_clean_5",
+        "productName": "Glass & Shiny Surface Cleaner (500ml)",
+        "quantity": 15,
+        "originalPrice": 99.0,
+        "unitPrice": 99.0,
+        "discountPerUnit": 0,
+        "subtotal": 1485.0,
+        "isShortage": false
+      }
+    ],
+    "createdAt": "2026-10-15T15:10:00.000Z",
+    "billedAt": "2026-10-15T17:30:00.000Z",
+    "billedBy": "Anjali P (Billing Desk)"
+  },
+  {
+    "id": "ord_1068",
+    "invoiceNumber": "INV-2026-1068",
+    "shopId": "shop_2",
+    "shopName": "Green Stores Provision",
+    "shopAddress": "Mavoor Road, Kozhikode",
+    "shopPhone": "9846672763",
+    "routeId": "route_1",
+    "routeName": "Calicut City Route",
+    "agentId": "user_agent_105",
+    "agentName": "Manoj V (Sales Agent)",
+    "agentUsername": "agent5",
+    "status": "BILLED",
+    "cancelReason": null,
+    "isGst": false,
+    "gstRate": 0,
+    "gstNumber": "",
+    "subtotalAmount": 9552.0,
+    "discountAmount": 130,
+    "gstAmount": 0.0,
+    "totalAmount": 9552.0,
+    "hasShortageItems": false,
+    "shortageItemsCount": 0,
+    "items": [
+      {
+        "productId": "prod_food_8",
+        "productName": "Kashmiri Chilli Powder (1 Kg)",
+        "quantity": 13,
+        "originalPrice": 340.0,
+        "unitPrice": 340.0,
+        "discountPerUnit": 0,
+        "subtotal": 4420.0,
+        "isShortage": false
+      },
+      {
+        "productId": "prod_food_3",
+        "productName": "Refined Sunflower Cooking Oil (1L)",
+        "quantity": 8,
+        "originalPrice": 138.0,
+        "unitPrice": 133.0,
+        "discountPerUnit": 5,
+        "subtotal": 1064.0,
+        "isShortage": false
+      },
+      {
+        "productId": "prod_clean_5",
+        "productName": "Glass & Shiny Surface Cleaner (500ml)",
+        "quantity": 2,
+        "originalPrice": 99.0,
+        "unitPrice": 99.0,
+        "discountPerUnit": 0,
+        "subtotal": 198.0,
+        "isShortage": false
+      },
+      {
+        "productId": "prod_clean_6",
+        "productName": "Antibacterial Handwash Refill (5L)",
+        "quantity": 9,
+        "originalPrice": 440.0,
+        "unitPrice": 430.0,
+        "discountPerUnit": 10,
+        "subtotal": 3870.0,
+        "isShortage": false
+      }
+    ],
+    "createdAt": "2026-10-15T17:30:00.000Z",
+    "billedAt": "2026-10-15T17:30:00.000Z",
+    "billedBy": "Anjali P (Billing Desk)"
+  },
+  {
+    "id": "ord_1069",
+    "invoiceNumber": "INV-2026-1069",
+    "shopId": "shop_9",
+    "shopName": "Seaside Daily Needs",
+    "shopAddress": "Koyilandy Town, Kozhikode",
+    "shopPhone": "9846558483",
+    "routeId": "route_2",
+    "routeName": "Koyilandy Coastal Route",
+    "agentId": "user_agent_104",
+    "agentName": "Arun Kumar (Sales Agent)",
+    "agentUsername": "agent4",
+    "status": "BILLED",
+    "cancelReason": null,
+    "isGst": true,
+    "gstRate": 12,
+    "gstNumber": "32AABCS4868B1Z6",
+    "subtotalAmount": 4019.0,
+    "discountAmount": 90,
+    "gstAmount": 482.28,
+    "totalAmount": 4501.28,
+    "hasShortageItems": false,
+    "shortageItemsCount": 0,
+    "items": [
+      {
+        "productId": "prod_clean_8",
+        "productName": "Bleach & Stain Remover (1 Litre)",
+        "quantity": 8,
+        "originalPrice": 125.0,
+        "unitPrice": 125.0,
+        "discountPerUnit": 0,
+        "subtotal": 1000.0,
+        "isShortage": false
+      },
+      {
+        "productId": "prod_clean_4",
+        "productName": "Toilet Bowl Power Cleaner (500ml)",
+        "quantity": 15,
+        "originalPrice": 85.0,
+        "unitPrice": 85.0,
+        "discountPerUnit": 0,
+        "subtotal": 1275.0,
+        "isShortage": false
+      },
+      {
+        "productId": "prod_food_5",
+        "productName": "Malabar Special Banana Chips (500g)",
+        "quantity": 8,
+        "originalPrice": 155.0,
+        "unitPrice": 155.0,
+        "discountPerUnit": 0,
+        "subtotal": 1240.0,
+        "isShortage": false
+      },
+      {
+        "productId": "prod_clean_5",
+        "productName": "Glass & Shiny Surface Cleaner (500ml)",
+        "quantity": 6,
+        "originalPrice": 99.0,
+        "unitPrice": 84.0,
+        "discountPerUnit": 15,
+        "subtotal": 504.0,
+        "isShortage": false
+      }
+    ],
+    "createdAt": "2026-10-15T16:33:00.000Z",
+    "billedAt": "2026-10-15T17:30:00.000Z",
+    "billedBy": "Anjali P (Billing Desk)"
+  },
+  {
+    "id": "ord_1070",
+    "invoiceNumber": "INV-2026-1070",
+    "shopId": "shop_7",
+    "shopName": "Coastal Hypermarket",
+    "shopAddress": "Elathur, Kozhikode",
+    "shopPhone": "9846298889",
+    "routeId": "route_2",
+    "routeName": "Koyilandy Coastal Route",
+    "agentId": "user_agent_106",
+    "agentName": "Nikhil Raj (Sales Agent)",
+    "agentUsername": "agent6",
+    "status": "BILLED",
+    "cancelReason": null,
+    "isGst": false,
+    "gstRate": 0,
+    "gstNumber": "",
+    "subtotalAmount": 9650.0,
+    "discountAmount": 0,
+    "gstAmount": 0.0,
+    "totalAmount": 9650.0,
+    "hasShortageItems": false,
+    "shortageItemsCount": 0,
+    "items": [
+      {
+        "productId": "prod_clean_2",
+        "productName": "Dishwash Gel Lemon Fresh (1 Litre)",
+        "quantity": 5,
+        "originalPrice": 145.0,
+        "unitPrice": 145.0,
+        "discountPerUnit": 0,
+        "subtotal": 725.0,
+        "isShortage": false
+      },
+      {
+        "productId": "prod_food_2",
+        "productName": "Chakki Fresh Wheat Atta (10 Kg)",
+        "quantity": 15,
+        "originalPrice": 395.0,
+        "unitPrice": 395.0,
+        "discountPerUnit": 0,
+        "subtotal": 5925.0,
+        "isShortage": false
+      },
+      {
+        "productId": "prod_clean_3",
+        "productName": "Pine Disinfectant Floor Cleaner (5L)",
+        "quantity": 3,
+        "originalPrice": 380.0,
+        "unitPrice": 380.0,
+        "discountPerUnit": 0,
+        "subtotal": 1140.0,
+        "isShortage": false
+      },
+      {
+        "productId": "prod_food_5",
+        "productName": "Malabar Special Banana Chips (500g)",
+        "quantity": 12,
+        "originalPrice": 155.0,
+        "unitPrice": 155.0,
+        "discountPerUnit": 0,
+        "subtotal": 1860.0,
+        "isShortage": false
+      }
+    ],
+    "createdAt": "2026-10-15T14:44:00.000Z",
+    "billedAt": "2026-10-15T17:30:00.000Z",
+    "billedBy": "Anjali P (Billing Desk)"
+  },
+  {
+    "id": "ord_1071",
+    "invoiceNumber": "INV-2026-1071",
+    "shopId": "shop_4",
+    "shopName": "Metro Bakers & Cafe",
+    "shopAddress": "Mananchira, Kozhikode",
+    "shopPhone": "9846180114",
+    "routeId": "route_1",
+    "routeName": "Calicut City Route",
+    "agentId": "user_agent_103",
+    "agentName": "Pradeep Kumar (Sales Agent)",
+    "agentUsername": "agent3",
+    "status": "BILLED",
+    "cancelReason": null,
+    "isGst": false,
+    "gstRate": 0,
+    "gstNumber": "",
+    "subtotalAmount": 7440.0,
+    "discountAmount": 110,
+    "gstAmount": 0.0,
+    "totalAmount": 7440.0,
+    "hasShortageItems": true,
+    "shortageItemsCount": 1,
+    "items": [
+      {
+        "productId": "prod_food_7",
+        "productName": "Pure Filter Coffee Powder (500g)",
+        "quantity": 5,
+        "originalPrice": 260.0,
+        "unitPrice": 260.0,
+        "discountPerUnit": 0,
+        "subtotal": 1300.0,
+        "isShortage": false
+      },
+      {
+        "productId": "prod_food_3",
+        "productName": "Refined Sunflower Cooking Oil (1L)",
+        "quantity": 5,
+        "originalPrice": 138.0,
+        "unitPrice": 138.0,
+        "discountPerUnit": 0,
+        "subtotal": 690.0,
+        "isShortage": false
+      },
+      {
+        "productId": "prod_clean_8",
+        "productName": "Bleach & Stain Remover (1 Litre)",
+        "quantity": 4,
+        "originalPrice": 125.0,
+        "unitPrice": 125.0,
+        "discountPerUnit": 0,
+        "subtotal": 500.0,
+        "isShortage": false
+      },
+      {
+        "productId": "prod_food_10",
+        "productName": "Roasted Cashew Nuts W320 (500g)",
+        "quantity": 11,
+        "originalPrice": 460.0,
+        "unitPrice": 450.0,
+        "discountPerUnit": 10,
+        "subtotal": 4950.0,
+        "isShortage": true
+      }
+    ],
+    "createdAt": "2026-10-12T12:18:00.000Z",
+    "billedAt": "2026-10-12T17:30:00.000Z",
+    "billedBy": "Anjali P (Billing Desk)"
+  },
+  {
+    "id": "ord_1072",
+    "invoiceNumber": "INV-2026-1072",
+    "shopId": "shop_35",
+    "shopName": "Koduvally Valley Bakers",
+    "shopAddress": "Thamarassery, Kozhikode",
+    "shopPhone": "9846178699",
+    "routeId": "route_6",
+    "routeName": "Thamarassery Hill Route",
+    "agentId": "user_agent_103",
+    "agentName": "Pradeep Kumar (Sales Agent)",
+    "agentUsername": "agent3",
+    "status": "BILLED",
+    "cancelReason": null,
+    "isGst": true,
+    "gstRate": 5,
+    "gstNumber": "32AABCS8802B1Z8",
+    "subtotalAmount": 10090.0,
+    "discountAmount": 40,
+    "gstAmount": 504.5,
+    "totalAmount": 10594.5,
+    "hasShortageItems": false,
+    "shortageItemsCount": 0,
+    "items": [
+      {
+        "productId": "prod_food_1",
+        "productName": "Premium Basmati Rice (5 Kg)",
+        "quantity": 14,
+        "originalPrice": 450.0,
+        "unitPrice": 450.0,
+        "discountPerUnit": 0,
+        "subtotal": 6300.0,
+        "isShortage": false
+      },
+      {
+        "productId": "prod_food_5",
+        "productName": "Malabar Special Banana Chips (500g)",
+        "quantity": 11,
+        "originalPrice": 155.0,
+        "unitPrice": 155.0,
+        "discountPerUnit": 0,
+        "subtotal": 1705.0,
+        "isShortage": false
+      },
+      {
+        "productId": "prod_clean_8",
+        "productName": "Bleach & Stain Remover (1 Litre)",
+        "quantity": 4,
+        "originalPrice": 125.0,
+        "unitPrice": 115.0,
+        "discountPerUnit": 10,
+        "subtotal": 460.0,
+        "isShortage": false
+      },
+      {
+        "productId": "prod_food_6",
+        "productName": "Kerala Spicy Mixture (500g)",
+        "quantity": 13,
+        "originalPrice": 125.0,
+        "unitPrice": 125.0,
+        "discountPerUnit": 0,
+        "subtotal": 1625.0,
+        "isShortage": false
+      }
+    ],
+    "createdAt": "2026-10-12T11:17:00.000Z",
+    "billedAt": "2026-10-12T17:30:00.000Z",
+    "billedBy": "Anjali P (Billing Desk)"
+  },
+  {
+    "id": "ord_1073",
+    "invoiceNumber": "INV-2026-1073",
+    "shopId": "shop_50",
+    "shopName": "Eranhikkal Spices & Bakery",
+    "shopAddress": "Kakkodi, Kozhikode",
+    "shopPhone": "9846112916",
+    "routeId": "route_9",
+    "routeName": "Koduvally Gold Market Route",
+    "agentId": "user_agent_103",
+    "agentName": "Pradeep Kumar (Sales Agent)",
+    "agentUsername": "agent3",
+    "status": "BILLED",
+    "cancelReason": null,
+    "isGst": false,
+    "gstRate": 0,
+    "gstNumber": "",
+    "subtotalAmount": 1795.0,
+    "discountAmount": 0,
+    "gstAmount": 0.0,
+    "totalAmount": 1795.0,
+    "hasShortageItems": false,
+    "shortageItemsCount": 0,
+    "items": [
+      {
+        "productId": "prod_clean_5",
+        "productName": "Glass & Shiny Surface Cleaner (500ml)",
+        "quantity": 5,
+        "originalPrice": 99.0,
+        "unitPrice": 99.0,
+        "discountPerUnit": 0,
+        "subtotal": 495.0,
+        "isShortage": false
+      },
+      {
+        "productId": "prod_clean_7",
+        "productName": "Spin Mop with Stainless Bucket",
+        "quantity": 2,
+        "originalPrice": 650.0,
+        "unitPrice": 650.0,
+        "discountPerUnit": 0,
+        "subtotal": 1300.0,
+        "isShortage": false
+      }
+    ],
+    "createdAt": "2026-10-12T17:47:00.000Z",
+    "billedAt": "2026-10-12T17:30:00.000Z",
+    "billedBy": "Anjali P (Billing Desk)"
+  },
+  {
+    "id": "ord_1074",
+    "invoiceNumber": "INV-2026-1074",
+    "shopId": "shop_43",
+    "shopName": "Kunnamangalam Metro Mart",
+    "shopAddress": "Chevayur, Kozhikode",
+    "shopPhone": "9846732556",
+    "routeId": "route_8",
+    "routeName": "Kunnamangalam Metro Route",
+    "agentId": "user_agent_105",
+    "agentName": "Manoj V (Sales Agent)",
+    "agentUsername": "agent5",
+    "status": "BILLED",
+    "cancelReason": null,
+    "isGst": true,
+    "gstRate": 12,
+    "gstNumber": "32AABCS9984B1Z6",
+    "subtotalAmount": 9295.0,
+    "discountAmount": 45,
+    "gstAmount": 1115.4,
+    "totalAmount": 10410.4,
+    "hasShortageItems": false,
+    "shortageItemsCount": 0,
+    "items": [
+      {
+        "productId": "prod_food_1",
+        "productName": "Premium Basmati Rice (5 Kg)",
+        "quantity": 8,
+        "originalPrice": 450.0,
+        "unitPrice": 450.0,
+        "discountPerUnit": 0,
+        "subtotal": 3600.0,
+        "isShortage": false
+      },
+      {
+        "productId": "prod_food_2",
+        "productName": "Chakki Fresh Wheat Atta (10 Kg)",
+        "quantity": 3,
+        "originalPrice": 395.0,
+        "unitPrice": 395.0,
+        "discountPerUnit": 0,
+        "subtotal": 1185.0,
+        "isShortage": false
+      },
+      {
+        "productId": "prod_clean_6",
+        "productName": "Antibacterial Handwash Refill (5L)",
+        "quantity": 9,
+        "originalPrice": 440.0,
+        "unitPrice": 435.0,
+        "discountPerUnit": 5,
+        "subtotal": 3915.0,
+        "isShortage": false
+      },
+      {
+        "productId": "prod_clean_4",
+        "productName": "Toilet Bowl Power Cleaner (500ml)",
+        "quantity": 7,
+        "originalPrice": 85.0,
+        "unitPrice": 85.0,
+        "discountPerUnit": 0,
+        "subtotal": 595.0,
+        "isShortage": false
+      }
+    ],
+    "createdAt": "2026-10-12T13:39:00.000Z",
+    "billedAt": "2026-10-12T17:30:00.000Z",
+    "billedBy": "Anjali P (Billing Desk)"
+  },
+  {
+    "id": "ord_1075",
+    "invoiceNumber": "INV-2026-1075",
+    "shopId": "shop_25",
+    "shopName": "Vadakara Central Hypermarket",
+    "shopAddress": "Payyoli, Kozhikode",
+    "shopPhone": "9846234021",
+    "routeId": "route_5",
+    "routeName": "Vadakara Highway Route",
+    "agentId": "user_agent_105",
+    "agentName": "Manoj V (Sales Agent)",
+    "agentUsername": "agent5",
+    "status": "BILLED",
+    "cancelReason": null,
+    "isGst": false,
+    "gstRate": 0,
+    "gstNumber": "",
+    "subtotalAmount": 13455.0,
+    "discountAmount": 0,
+    "gstAmount": 0.0,
+    "totalAmount": 13455.0,
+    "hasShortageItems": false,
+    "shortageItemsCount": 0,
+    "items": [
+      {
+        "productId": "prod_clean_7",
+        "productName": "Spin Mop with Stainless Bucket",
+        "quantity": 14,
+        "originalPrice": 650.0,
+        "unitPrice": 650.0,
+        "discountPerUnit": 0,
+        "subtotal": 9100.0,
+        "isShortage": false
+      },
+      {
+        "productId": "prod_clean_4",
+        "productName": "Toilet Bowl Power Cleaner (500ml)",
+        "quantity": 15,
+        "originalPrice": 85.0,
+        "unitPrice": 85.0,
+        "discountPerUnit": 0,
+        "subtotal": 1275.0,
+        "isShortage": false
+      },
+      {
+        "productId": "prod_food_4",
+        "productName": "Pure Coconut Oil Special (1L)",
+        "quantity": 14,
+        "originalPrice": 220.0,
+        "unitPrice": 220.0,
+        "discountPerUnit": 0,
+        "subtotal": 3080.0,
+        "isShortage": false
+      }
+    ],
+    "createdAt": "2026-10-12T17:28:00.000Z",
+    "billedAt": "2026-10-12T17:30:00.000Z",
+    "billedBy": "Anjali P (Billing Desk)"
+  },
+  {
+    "id": "ord_1076",
+    "invoiceNumber": "INV-2026-1076",
+    "shopId": "shop_28",
+    "shopName": "Kottakkal Agencies Vadakara",
+    "shopAddress": "Payyoli, Kozhikode",
+    "shopPhone": "9846266752",
+    "routeId": "route_5",
+    "routeName": "Vadakara Highway Route",
+    "agentId": "user_agent_104",
+    "agentName": "Arun Kumar (Sales Agent)",
+    "agentUsername": "agent4",
+    "status": "BILLED",
+    "cancelReason": null,
+    "isGst": false,
+    "gstRate": 0,
+    "gstNumber": "",
+    "subtotalAmount": 4282.0,
+    "discountAmount": 260,
+    "gstAmount": 0.0,
+    "totalAmount": 4282.0,
+    "hasShortageItems": false,
+    "shortageItemsCount": 0,
+    "items": [
+      {
+        "productId": "prod_clean_5",
+        "productName": "Glass & Shiny Surface Cleaner (500ml)",
+        "quantity": 13,
+        "originalPrice": 99.0,
+        "unitPrice": 79.0,
+        "discountPerUnit": 20,
+        "subtotal": 1027.0,
+        "isShortage": false
+      },
+      {
+        "productId": "prod_clean_3",
+        "productName": "Pine Disinfectant Floor Cleaner (5L)",
+        "quantity": 7,
+        "originalPrice": 380.0,
+        "unitPrice": 380.0,
+        "discountPerUnit": 0,
+        "subtotal": 2660.0,
+        "isShortage": false
+      },
+      {
+        "productId": "prod_clean_4",
+        "productName": "Toilet Bowl Power Cleaner (500ml)",
+        "quantity": 7,
+        "originalPrice": 85.0,
+        "unitPrice": 85.0,
+        "discountPerUnit": 0,
+        "subtotal": 595.0,
+        "isShortage": false
+      }
+    ],
+    "createdAt": "2026-10-12T12:36:00.000Z",
+    "billedAt": "2026-10-12T17:30:00.000Z",
+    "billedBy": "Anjali P (Billing Desk)"
+  },
+  {
+    "id": "ord_1077",
+    "invoiceNumber": "INV-2026-1077",
+    "shopId": "shop_31",
+    "shopName": "Thamarassery Ghat Store",
+    "shopAddress": "Koduvally, Kozhikode",
+    "shopPhone": "9846640296",
+    "routeId": "route_6",
+    "routeName": "Thamarassery Hill Route",
+    "agentId": "user_agent_101",
+    "agentName": "Rahul K (Sales Agent)",
+    "agentUsername": "agent1",
+    "status": "BILLED",
+    "cancelReason": null,
+    "isGst": true,
+    "gstRate": 18,
+    "gstNumber": "32AABCS6400B1Z2",
+    "subtotalAmount": 4115.0,
+    "discountAmount": 70,
+    "gstAmount": 740.7,
+    "totalAmount": 4855.7,
+    "hasShortageItems": false,
+    "shortageItemsCount": 0,
+    "items": [
+      {
+        "productId": "prod_clean_4",
+        "productName": "Toilet Bowl Power Cleaner (500ml)",
+        "quantity": 13,
+        "originalPrice": 85.0,
+        "unitPrice": 85.0,
+        "discountPerUnit": 0,
+        "subtotal": 1105.0,
+        "isShortage": false
+      },
+      {
+        "productId": "prod_food_4",
+        "productName": "Pure Coconut Oil Special (1L)",
+        "quantity": 14,
+        "originalPrice": 220.0,
+        "unitPrice": 215.0,
+        "discountPerUnit": 5,
+        "subtotal": 3010.0,
+        "isShortage": false
+      }
+    ],
+    "createdAt": "2026-10-12T10:15:00.000Z",
+    "billedAt": "2026-10-12T17:30:00.000Z",
+    "billedBy": "Anjali P (Billing Desk)"
+  },
+  {
+    "id": "ord_1078",
+    "invoiceNumber": "INV-2026-1078",
+    "shopId": "shop_27",
+    "shopName": "Iringal Craft & Spices",
+    "shopAddress": "Vadakara Commercial Center, Kozhikode",
+    "shopPhone": "9846534468",
+    "routeId": "route_5",
+    "routeName": "Vadakara Highway Route",
+    "agentId": "user_agent_103",
+    "agentName": "Pradeep Kumar (Sales Agent)",
+    "agentUsername": "agent3",
+    "status": "BILLED",
+    "cancelReason": null,
+    "isGst": true,
+    "gstRate": 5,
+    "gstNumber": "32AABCS6736B1Z9",
+    "subtotalAmount": 3570.0,
+    "discountAmount": 275,
+    "gstAmount": 178.5,
+    "totalAmount": 3748.5,
+    "hasShortageItems": true,
+    "shortageItemsCount": 1,
+    "items": [
+      {
+        "productId": "prod_food_10",
+        "productName": "Roasted Cashew Nuts W320 (500g)",
+        "quantity": 7,
+        "originalPrice": 460.0,
+        "unitPrice": 435.0,
+        "discountPerUnit": 25,
+        "subtotal": 3045.0,
+        "isShortage": true
+      },
+      {
+        "productId": "prod_clean_8",
+        "productName": "Bleach & Stain Remover (1 Litre)",
+        "quantity": 5,
+        "originalPrice": 125.0,
+        "unitPrice": 105.0,
+        "discountPerUnit": 20,
+        "subtotal": 525.0,
+        "isShortage": false
+      }
+    ],
+    "createdAt": "2026-10-12T15:56:00.000Z",
+    "billedAt": "2026-10-12T17:30:00.000Z",
+    "billedBy": "Anjali P (Billing Desk)"
+  },
+  {
+    "id": "ord_1079",
+    "invoiceNumber": "INV-2026-1079",
+    "shopId": "shop_24",
+    "shopName": "Fisherman Port Corner",
+    "shopAddress": "Meenchanda, Kozhikode",
+    "shopPhone": "9846626465",
+    "routeId": "route_4",
+    "routeName": "Beypore Port Route",
+    "agentId": "user_agent_101",
+    "agentName": "Rahul K (Sales Agent)",
+    "agentUsername": "agent1",
+    "status": "BILLED",
+    "cancelReason": null,
+    "isGst": true,
+    "gstRate": 12,
+    "gstNumber": "32AABCS6062B1Z6",
+    "subtotalAmount": 7685.0,
+    "discountAmount": 0,
+    "gstAmount": 922.2,
+    "totalAmount": 8607.2,
+    "hasShortageItems": false,
+    "shortageItemsCount": 0,
+    "items": [
+      {
+        "productId": "prod_clean_4",
+        "productName": "Toilet Bowl Power Cleaner (500ml)",
+        "quantity": 11,
+        "originalPrice": 85.0,
+        "unitPrice": 85.0,
+        "discountPerUnit": 0,
+        "subtotal": 935.0,
+        "isShortage": false
+      },
+      {
+        "productId": "prod_food_1",
+        "productName": "Premium Basmati Rice (5 Kg)",
+        "quantity": 15,
+        "originalPrice": 450.0,
+        "unitPrice": 450.0,
+        "discountPerUnit": 0,
+        "subtotal": 6750.0,
+        "isShortage": false
+      }
+    ],
+    "createdAt": "2026-10-10T13:46:00.000Z",
+    "billedAt": "2026-10-10T17:30:00.000Z",
+    "billedBy": "Anjali P (Billing Desk)"
+  },
+  {
+    "id": "ord_1080",
+    "invoiceNumber": "INV-2026-1080",
+    "shopId": "shop_23",
+    "shopName": "Meenchanda Daily Needs",
+    "shopAddress": "Kallayi, Kozhikode",
+    "shopPhone": "9846747392",
+    "routeId": "route_4",
+    "routeName": "Beypore Port Route",
+    "agentId": "user_agent_101",
+    "agentName": "Rahul K (Sales Agent)",
+    "agentUsername": "agent1",
+    "status": "BILLED",
+    "cancelReason": null,
+    "isGst": true,
+    "gstRate": 18,
+    "gstNumber": "32AABCS6314B1Z2",
+    "subtotalAmount": 7054.0,
+    "discountAmount": 0,
+    "gstAmount": 1269.72,
+    "totalAmount": 8323.72,
+    "hasShortageItems": false,
+    "shortageItemsCount": 0,
+    "items": [
+      {
+        "productId": "prod_clean_3",
+        "productName": "Pine Disinfectant Floor Cleaner (5L)",
+        "quantity": 12,
+        "originalPrice": 380.0,
+        "unitPrice": 380.0,
+        "discountPerUnit": 0,
+        "subtotal": 4560.0,
+        "isShortage": false
+      },
+      {
+        "productId": "prod_food_3",
+        "productName": "Refined Sunflower Cooking Oil (1L)",
+        "quantity": 3,
+        "originalPrice": 138.0,
+        "unitPrice": 138.0,
+        "discountPerUnit": 0,
+        "subtotal": 414.0,
+        "isShortage": false
+      },
+      {
+        "productId": "prod_food_5",
+        "productName": "Malabar Special Banana Chips (500g)",
+        "quantity": 5,
+        "originalPrice": 155.0,
+        "unitPrice": 155.0,
+        "discountPerUnit": 0,
+        "subtotal": 775.0,
+        "isShortage": false
+      },
+      {
+        "productId": "prod_clean_2",
+        "productName": "Dishwash Gel Lemon Fresh (1 Litre)",
+        "quantity": 9,
+        "originalPrice": 145.0,
+        "unitPrice": 145.0,
+        "discountPerUnit": 0,
+        "subtotal": 1305.0,
+        "isShortage": false
+      }
+    ],
+    "createdAt": "2026-10-10T11:19:00.000Z",
+    "billedAt": "2026-10-10T17:30:00.000Z",
+    "billedBy": "Anjali P (Billing Desk)"
+  },
+  {
+    "id": "ord_1081",
+    "invoiceNumber": "INV-2026-1081",
+    "shopId": "shop_57",
+    "shopName": "Puthiyangadi Beach Mart",
+    "shopAddress": "Puthiyangadi, Kozhikode",
+    "shopPhone": "9846150549",
+    "routeId": "route_10",
+    "routeName": "Nadakkavu - Kannur Road Route",
+    "agentId": "user_agent_101",
+    "agentName": "Rahul K (Sales Agent)",
+    "agentUsername": "agent1",
+    "status": "BILLED",
+    "cancelReason": null,
+    "isGst": true,
+    "gstRate": 18,
+    "gstNumber": "32AABCS8972B1Z9",
+    "subtotalAmount": 8868.0,
+    "discountAmount": 150,
+    "gstAmount": 1596.24,
+    "totalAmount": 10464.24,
+    "hasShortageItems": true,
+    "shortageItemsCount": 1,
+    "items": [
+      {
+        "productId": "prod_food_2",
+        "productName": "Chakki Fresh Wheat Atta (10 Kg)",
+        "quantity": 12,
+        "originalPrice": 395.0,
+        "unitPrice": 395.0,
+        "discountPerUnit": 0,
+        "subtotal": 4740.0,
+        "isShortage": false
+      },
+      {
+        "productId": "prod_food_3",
+        "productName": "Refined Sunflower Cooking Oil (1L)",
+        "quantity": 11,
+        "originalPrice": 138.0,
+        "unitPrice": 138.0,
+        "discountPerUnit": 0,
+        "subtotal": 1518.0,
+        "isShortage": false
+      },
+      {
+        "productId": "prod_food_9",
+        "productName": "Calicut Black Halwa (1 Kg Box)",
+        "quantity": 6,
+        "originalPrice": 290.0,
+        "unitPrice": 265.0,
+        "discountPerUnit": 25,
+        "subtotal": 1590.0,
+        "isShortage": true
+      },
+      {
+        "productId": "prod_food_8",
+        "productName": "Kashmiri Chilli Powder (1 Kg)",
+        "quantity": 3,
+        "originalPrice": 340.0,
+        "unitPrice": 340.0,
+        "discountPerUnit": 0,
+        "subtotal": 1020.0,
+        "isShortage": false
+      }
+    ],
+    "createdAt": "2026-10-10T11:20:00.000Z",
+    "billedAt": "2026-10-10T17:30:00.000Z",
+    "billedBy": "Anjali P (Billing Desk)"
+  },
+  {
+    "id": "ord_1082",
+    "invoiceNumber": "INV-2026-1082",
+    "shopId": "shop_43",
+    "shopName": "Kunnamangalam Metro Mart",
+    "shopAddress": "Chevayur, Kozhikode",
+    "shopPhone": "9846732556",
+    "routeId": "route_8",
+    "routeName": "Kunnamangalam Metro Route",
+    "agentId": "user_agent_103",
+    "agentName": "Pradeep Kumar (Sales Agent)",
+    "agentUsername": "agent3",
+    "status": "BILLED",
+    "cancelReason": null,
+    "isGst": true,
+    "gstRate": 18,
+    "gstNumber": "32AABCS8055B1Z3",
+    "subtotalAmount": 10020.0,
+    "discountAmount": 210,
+    "gstAmount": 1803.6,
+    "totalAmount": 11823.6,
+    "hasShortageItems": false,
+    "shortageItemsCount": 0,
+    "items": [
+      {
+        "productId": "prod_food_2",
+        "productName": "Chakki Fresh Wheat Atta (10 Kg)",
+        "quantity": 6,
+        "originalPrice": 395.0,
+        "unitPrice": 395.0,
+        "discountPerUnit": 0,
+        "subtotal": 2370.0,
+        "isShortage": false
+      },
+      {
+        "productId": "prod_food_1",
+        "productName": "Premium Basmati Rice (5 Kg)",
+        "quantity": 14,
+        "originalPrice": 450.0,
+        "unitPrice": 435.0,
+        "discountPerUnit": 15,
+        "subtotal": 6090.0,
+        "isShortage": false
+      },
+      {
+        "productId": "prod_food_7",
+        "productName": "Pure Filter Coffee Powder (500g)",
+        "quantity": 6,
+        "originalPrice": 260.0,
+        "unitPrice": 260.0,
+        "discountPerUnit": 0,
+        "subtotal": 1560.0,
+        "isShortage": false
+      }
+    ],
+    "createdAt": "2026-10-10T09:24:00.000Z",
+    "billedAt": "2026-10-10T17:30:00.000Z",
+    "billedBy": "Anjali P (Billing Desk)"
+  },
+  {
+    "id": "ord_1083",
+    "invoiceNumber": "INV-2026-1083",
+    "shopId": "shop_9",
+    "shopName": "Seaside Daily Needs",
+    "shopAddress": "Koyilandy Town, Kozhikode",
+    "shopPhone": "9846558483",
+    "routeId": "route_2",
+    "routeName": "Koyilandy Coastal Route",
+    "agentId": "user_agent_104",
+    "agentName": "Arun Kumar (Sales Agent)",
+    "agentUsername": "agent4",
+    "status": "BILLED",
+    "cancelReason": null,
+    "isGst": true,
+    "gstRate": 5,
+    "gstNumber": "32AABCS6129B1Z7",
+    "subtotalAmount": 3770.0,
+    "discountAmount": 65,
+    "gstAmount": 188.5,
+    "totalAmount": 3958.5,
+    "hasShortageItems": false,
+    "shortageItemsCount": 0,
+    "items": [
+      {
+        "productId": "prod_clean_7",
+        "productName": "Spin Mop with Stainless Bucket",
+        "quantity": 3,
+        "originalPrice": 650.0,
+        "unitPrice": 650.0,
+        "discountPerUnit": 0,
+        "subtotal": 1950.0,
+        "isShortage": false
+      },
+      {
+        "productId": "prod_clean_2",
+        "productName": "Dishwash Gel Lemon Fresh (1 Litre)",
+        "quantity": 13,
+        "originalPrice": 145.0,
+        "unitPrice": 140.0,
+        "discountPerUnit": 5,
+        "subtotal": 1820.0,
+        "isShortage": false
+      }
+    ],
+    "createdAt": "2026-10-10T17:55:00.000Z",
+    "billedAt": "2026-10-10T17:30:00.000Z",
+    "billedBy": "Anjali P (Billing Desk)"
+  },
+  {
+    "id": "ord_1084",
+    "invoiceNumber": "INV-2026-1084",
+    "shopId": "shop_37",
+    "shopName": "Balussery Town Supermarket",
+    "shopAddress": "Atholi, Kozhikode",
+    "shopPhone": "9846345775",
+    "routeId": "route_7",
+    "routeName": "Balussery Route",
+    "agentId": "user_agent_104",
+    "agentName": "Arun Kumar (Sales Agent)",
+    "agentUsername": "agent4",
+    "status": "BILLED",
+    "cancelReason": null,
+    "isGst": false,
+    "gstRate": 0,
+    "gstNumber": "",
+    "subtotalAmount": 6535.0,
+    "discountAmount": 175,
+    "gstAmount": 0.0,
+    "totalAmount": 6535.0,
+    "hasShortageItems": false,
+    "shortageItemsCount": 0,
+    "items": [
+      {
+        "productId": "prod_clean_3",
+        "productName": "Pine Disinfectant Floor Cleaner (5L)",
+        "quantity": 7,
+        "originalPrice": 380.0,
+        "unitPrice": 355.0,
+        "discountPerUnit": 25,
+        "subtotal": 2485.0,
+        "isShortage": false
+      },
+      {
+        "productId": "prod_food_1",
+        "productName": "Premium Basmati Rice (5 Kg)",
+        "quantity": 9,
+        "originalPrice": 450.0,
+        "unitPrice": 450.0,
+        "discountPerUnit": 0,
+        "subtotal": 4050.0,
+        "isShortage": false
+      }
+    ],
+    "createdAt": "2026-10-10T15:28:00.000Z",
+    "billedAt": "2026-10-10T17:30:00.000Z",
+    "billedBy": "Anjali P (Billing Desk)"
+  },
+  {
+    "id": "ord_1085",
+    "invoiceNumber": "INV-2026-1085",
+    "shopId": "shop_6",
+    "shopName": "City Centre Mart",
+    "shopAddress": "Mavoor Road, Kozhikode",
+    "shopPhone": "9846876838",
+    "routeId": "route_1",
+    "routeName": "Calicut City Route",
+    "agentId": "user_agent_104",
+    "agentName": "Arun Kumar (Sales Agent)",
+    "agentUsername": "agent4",
+    "status": "BILLED",
+    "cancelReason": null,
+    "isGst": true,
+    "gstRate": 18,
+    "gstNumber": "32AABCS2868B1Z9",
+    "subtotalAmount": 12456.0,
+    "discountAmount": 0,
+    "gstAmount": 2242.08,
+    "totalAmount": 14698.08,
+    "hasShortageItems": false,
+    "shortageItemsCount": 0,
+    "items": [
+      {
+        "productId": "prod_clean_3",
+        "productName": "Pine Disinfectant Floor Cleaner (5L)",
+        "quantity": 8,
+        "originalPrice": 380.0,
+        "unitPrice": 380.0,
+        "discountPerUnit": 0,
+        "subtotal": 3040.0,
+        "isShortage": false
+      },
+      {
+        "productId": "prod_clean_7",
+        "productName": "Spin Mop with Stainless Bucket",
+        "quantity": 13,
+        "originalPrice": 650.0,
+        "unitPrice": 650.0,
+        "discountPerUnit": 0,
+        "subtotal": 8450.0,
+        "isShortage": false
+      },
+      {
+        "productId": "prod_food_3",
+        "productName": "Refined Sunflower Cooking Oil (1L)",
+        "quantity": 7,
+        "originalPrice": 138.0,
+        "unitPrice": 138.0,
+        "discountPerUnit": 0,
+        "subtotal": 966.0,
+        "isShortage": false
+      }
+    ],
+    "createdAt": "2026-10-10T10:25:00.000Z",
+    "billedAt": "2026-10-10T17:30:00.000Z",
+    "billedBy": "Anjali P (Billing Desk)"
+  },
+  {
+    "id": "ord_1086",
+    "invoiceNumber": "INV-2026-1086",
+    "shopId": "shop_33",
+    "shopName": "Hilltop Fresh Mart",
+    "shopAddress": "Adivaram, Kozhikode",
+    "shopPhone": "9846697609",
+    "routeId": "route_6",
+    "routeName": "Thamarassery Hill Route",
+    "agentId": "user_agent_102",
+    "agentName": "Sujith M (Sales Agent)",
+    "agentUsername": "agent2",
+    "status": "BILLED",
+    "cancelReason": null,
+    "isGst": false,
+    "gstRate": 0,
+    "gstNumber": "",
+    "subtotalAmount": 5782.0,
+    "discountAmount": 390,
+    "gstAmount": 0.0,
+    "totalAmount": 5782.0,
+    "hasShortageItems": false,
+    "shortageItemsCount": 0,
+    "items": [
+      {
+        "productId": "prod_food_5",
+        "productName": "Malabar Special Banana Chips (500g)",
+        "quantity": 6,
+        "originalPrice": 155.0,
+        "unitPrice": 130.0,
+        "discountPerUnit": 25,
+        "subtotal": 780.0,
+        "isShortage": false
+      },
+      {
+        "productId": "prod_food_8",
+        "productName": "Kashmiri Chilli Powder (1 Kg)",
+        "quantity": 4,
+        "originalPrice": 340.0,
+        "unitPrice": 340.0,
+        "discountPerUnit": 0,
+        "subtotal": 1360.0,
+        "isShortage": false
+      },
+      {
+        "productId": "prod_food_4",
+        "productName": "Pure Coconut Oil Special (1L)",
+        "quantity": 12,
+        "originalPrice": 220.0,
+        "unitPrice": 200.0,
+        "discountPerUnit": 20,
+        "subtotal": 2400.0,
+        "isShortage": false
+      },
+      {
+        "productId": "prod_food_3",
+        "productName": "Refined Sunflower Cooking Oil (1L)",
+        "quantity": 9,
+        "originalPrice": 138.0,
+        "unitPrice": 138.0,
+        "discountPerUnit": 0,
+        "subtotal": 1242.0,
+        "isShortage": false
+      }
+    ],
+    "createdAt": "2026-10-10T14:32:00.000Z",
+    "billedAt": "2026-10-10T17:30:00.000Z",
+    "billedBy": "Anjali P (Billing Desk)"
+  },
+  {
+    "id": "ord_1087",
+    "invoiceNumber": "INV-2026-1087",
+    "shopId": "shop_29",
+    "shopName": "Grand Bazaar Provisions",
+    "shopAddress": "Iringal, Kozhikode",
+    "shopPhone": "9846706156",
+    "routeId": "route_5",
+    "routeName": "Vadakara Highway Route",
+    "agentId": "user_agent_106",
+    "agentName": "Nikhil Raj (Sales Agent)",
+    "agentUsername": "agent6",
+    "status": "BILLED",
+    "cancelReason": null,
+    "isGst": true,
+    "gstRate": 12,
+    "gstNumber": "32AABCS8404B1Z1",
+    "subtotalAmount": 3232.0,
+    "discountAmount": 275,
+    "gstAmount": 387.84,
+    "totalAmount": 3619.84,
+    "hasShortageItems": false,
+    "shortageItemsCount": 0,
+    "items": [
+      {
+        "productId": "prod_food_5",
+        "productName": "Malabar Special Banana Chips (500g)",
+        "quantity": 9,
+        "originalPrice": 155.0,
+        "unitPrice": 155.0,
+        "discountPerUnit": 0,
+        "subtotal": 1395.0,
+        "isShortage": false
+      },
+      {
+        "productId": "prod_clean_5",
+        "productName": "Glass & Shiny Surface Cleaner (500ml)",
+        "quantity": 6,
+        "originalPrice": 99.0,
+        "unitPrice": 99.0,
+        "discountPerUnit": 0,
+        "subtotal": 594.0,
+        "isShortage": false
+      },
+      {
+        "productId": "prod_food_3",
+        "productName": "Refined Sunflower Cooking Oil (1L)",
+        "quantity": 11,
+        "originalPrice": 138.0,
+        "unitPrice": 113.0,
+        "discountPerUnit": 25,
+        "subtotal": 1243.0,
+        "isShortage": false
+      }
+    ],
+    "createdAt": "2026-10-05T14:50:00.000Z",
+    "billedAt": "2026-10-05T17:30:00.000Z",
+    "billedBy": "Anjali P (Billing Desk)"
+  },
+  {
+    "id": "ord_1088",
+    "invoiceNumber": "INV-2026-1088",
+    "shopId": "shop_4",
+    "shopName": "Metro Bakers & Cafe",
+    "shopAddress": "Mananchira, Kozhikode",
+    "shopPhone": "9846180114",
+    "routeId": "route_1",
+    "routeName": "Calicut City Route",
+    "agentId": "user_agent_103",
+    "agentName": "Pradeep Kumar (Sales Agent)",
+    "agentUsername": "agent3",
+    "status": "BILLED",
+    "cancelReason": null,
+    "isGst": true,
+    "gstRate": 18,
+    "gstNumber": "32AABCS8792B1Z9",
+    "subtotalAmount": 16138.0,
+    "discountAmount": 0,
+    "gstAmount": 2904.84,
+    "totalAmount": 19042.84,
+    "hasShortageItems": false,
+    "shortageItemsCount": 0,
+    "items": [
+      {
+        "productId": "prod_food_3",
+        "productName": "Refined Sunflower Cooking Oil (1L)",
+        "quantity": 11,
+        "originalPrice": 138.0,
+        "unitPrice": 138.0,
+        "discountPerUnit": 0,
+        "subtotal": 1518.0,
+        "isShortage": false
+      },
+      {
+        "productId": "prod_clean_7",
+        "productName": "Spin Mop with Stainless Bucket",
+        "quantity": 14,
+        "originalPrice": 650.0,
+        "unitPrice": 650.0,
+        "discountPerUnit": 0,
+        "subtotal": 9100.0,
+        "isShortage": false
+      },
+      {
+        "productId": "prod_clean_3",
+        "productName": "Pine Disinfectant Floor Cleaner (5L)",
+        "quantity": 2,
+        "originalPrice": 380.0,
+        "unitPrice": 380.0,
+        "discountPerUnit": 0,
+        "subtotal": 760.0,
+        "isShortage": false
+      },
+      {
+        "productId": "prod_food_8",
+        "productName": "Kashmiri Chilli Powder (1 Kg)",
+        "quantity": 14,
+        "originalPrice": 340.0,
+        "unitPrice": 340.0,
+        "discountPerUnit": 0,
+        "subtotal": 4760.0,
+        "isShortage": false
+      }
+    ],
+    "createdAt": "2026-10-05T13:14:00.000Z",
+    "billedAt": "2026-10-05T17:30:00.000Z",
+    "billedBy": "Anjali P (Billing Desk)"
+  },
+  {
+    "id": "ord_1089",
+    "invoiceNumber": "INV-2026-1089",
+    "shopId": "shop_10",
+    "shopName": "Koyilandy General Store",
+    "shopAddress": "Moodadi, Kozhikode",
+    "shopPhone": "9846791683",
     "routeId": "route_2",
     "routeName": "Koyilandy Coastal Route",
     "agentId": "user_agent_101",
@@ -7454,42 +6519,2944 @@ const SEED_ORDERS = [
     "agentUsername": "agent1",
     "status": "BILLED",
     "cancelReason": null,
-    "hasGst": true,
-    "gstRate": 18,
-    "gstNumber": "32AABCU9603R1ZM",
-    "netAmount": 5880.0,
-    "gstAmount": 1058.4,
-    "totalAmount": 6938.4,
+    "isGst": false,
+    "gstRate": 0,
+    "gstNumber": "",
+    "subtotalAmount": 7296.0,
+    "discountAmount": 205,
+    "gstAmount": 0.0,
+    "totalAmount": 7296.0,
     "hasShortageItems": false,
     "shortageItemsCount": 0,
     "items": [
       {
-        "productId": "prod_hl_2",
-        "productName": "Living Room Storage Organizer",
-        "quantity": 49,
-        "unitPrice": 120.0,
-        "subtotal": 5880.0,
+        "productId": "prod_food_3",
+        "productName": "Refined Sunflower Cooking Oil (1L)",
+        "quantity": 2,
+        "originalPrice": 138.0,
+        "unitPrice": 118.0,
+        "discountPerUnit": 20,
+        "subtotal": 236.0,
+        "isShortage": false
+      },
+      {
+        "productId": "prod_clean_7",
+        "productName": "Spin Mop with Stainless Bucket",
+        "quantity": 9,
+        "originalPrice": 650.0,
+        "unitPrice": 650.0,
+        "discountPerUnit": 0,
+        "subtotal": 5850.0,
+        "isShortage": false
+      },
+      {
+        "productId": "prod_food_6",
+        "productName": "Kerala Spicy Mixture (500g)",
+        "quantity": 11,
+        "originalPrice": 125.0,
+        "unitPrice": 110.0,
+        "discountPerUnit": 15,
+        "subtotal": 1210.0,
         "isShortage": false
       }
     ],
-    "createdAt": "2026-09-25T01:25:00",
-    "billedAt": "2026-09-25T02:01:00"
+    "createdAt": "2026-10-05T16:16:00.000Z",
+    "billedAt": "2026-10-05T17:30:00.000Z",
+    "billedBy": "Anjali P (Billing Desk)"
+  },
+  {
+    "id": "ord_1090",
+    "invoiceNumber": "INV-2026-1090",
+    "shopId": "shop_25",
+    "shopName": "Vadakara Central Hypermarket",
+    "shopAddress": "Payyoli, Kozhikode",
+    "shopPhone": "9846234021",
+    "routeId": "route_5",
+    "routeName": "Vadakara Highway Route",
+    "agentId": "user_agent_104",
+    "agentName": "Arun Kumar (Sales Agent)",
+    "agentUsername": "agent4",
+    "status": "BILLED",
+    "cancelReason": null,
+    "isGst": false,
+    "gstRate": 0,
+    "gstNumber": "",
+    "subtotalAmount": 7547.0,
+    "discountAmount": 275,
+    "gstAmount": 0.0,
+    "totalAmount": 7547.0,
+    "hasShortageItems": false,
+    "shortageItemsCount": 0,
+    "items": [
+      {
+        "productId": "prod_food_2",
+        "productName": "Chakki Fresh Wheat Atta (10 Kg)",
+        "quantity": 3,
+        "originalPrice": 395.0,
+        "unitPrice": 395.0,
+        "discountPerUnit": 0,
+        "subtotal": 1185.0,
+        "isShortage": false
+      },
+      {
+        "productId": "prod_clean_1",
+        "productName": "Heavy Duty Laundry Detergent (5 Kg)",
+        "quantity": 8,
+        "originalPrice": 399.0,
+        "unitPrice": 374.0,
+        "discountPerUnit": 25,
+        "subtotal": 2992.0,
+        "isShortage": false
+      },
+      {
+        "productId": "prod_food_3",
+        "productName": "Refined Sunflower Cooking Oil (1L)",
+        "quantity": 15,
+        "originalPrice": 138.0,
+        "unitPrice": 133.0,
+        "discountPerUnit": 5,
+        "subtotal": 1995.0,
+        "isShortage": false
+      },
+      {
+        "productId": "prod_food_6",
+        "productName": "Kerala Spicy Mixture (500g)",
+        "quantity": 11,
+        "originalPrice": 125.0,
+        "unitPrice": 125.0,
+        "discountPerUnit": 0,
+        "subtotal": 1375.0,
+        "isShortage": false
+      }
+    ],
+    "createdAt": "2026-10-05T14:53:00.000Z",
+    "billedAt": "2026-10-05T17:30:00.000Z",
+    "billedBy": "Anjali P (Billing Desk)"
+  },
+  {
+    "id": "ord_1091",
+    "invoiceNumber": "INV-2026-1091",
+    "shopId": "shop_20",
+    "shopName": "Harbour View Coolbar",
+    "shopAddress": "Meenchanda, Kozhikode",
+    "shopPhone": "9846335216",
+    "routeId": "route_4",
+    "routeName": "Beypore Port Route",
+    "agentId": "user_agent_106",
+    "agentName": "Nikhil Raj (Sales Agent)",
+    "agentUsername": "agent6",
+    "status": "BILLED",
+    "cancelReason": null,
+    "isGst": true,
+    "gstRate": 18,
+    "gstNumber": "32AABCS7937B1Z9",
+    "subtotalAmount": 14260.0,
+    "discountAmount": 0,
+    "gstAmount": 2566.8,
+    "totalAmount": 16826.8,
+    "hasShortageItems": true,
+    "shortageItemsCount": 1,
+    "items": [
+      {
+        "productId": "prod_food_3",
+        "productName": "Refined Sunflower Cooking Oil (1L)",
+        "quantity": 14,
+        "originalPrice": 138.0,
+        "unitPrice": 138.0,
+        "discountPerUnit": 0,
+        "subtotal": 1932.0,
+        "isShortage": false
+      },
+      {
+        "productId": "prod_food_10",
+        "productName": "Roasted Cashew Nuts W320 (500g)",
+        "quantity": 4,
+        "originalPrice": 460.0,
+        "unitPrice": 460.0,
+        "discountPerUnit": 0,
+        "subtotal": 1840.0,
+        "isShortage": true
+      },
+      {
+        "productId": "prod_clean_3",
+        "productName": "Pine Disinfectant Floor Cleaner (5L)",
+        "quantity": 15,
+        "originalPrice": 380.0,
+        "unitPrice": 380.0,
+        "discountPerUnit": 0,
+        "subtotal": 5700.0,
+        "isShortage": false
+      },
+      {
+        "productId": "prod_clean_1",
+        "productName": "Heavy Duty Laundry Detergent (5 Kg)",
+        "quantity": 12,
+        "originalPrice": 399.0,
+        "unitPrice": 399.0,
+        "discountPerUnit": 0,
+        "subtotal": 4788.0,
+        "isShortage": false
+      }
+    ],
+    "createdAt": "2026-10-05T15:18:00.000Z",
+    "billedAt": "2026-10-05T17:30:00.000Z",
+    "billedBy": "Anjali P (Billing Desk)"
+  },
+  {
+    "id": "ord_1092",
+    "invoiceNumber": "INV-2026-1092",
+    "shopId": "shop_24",
+    "shopName": "Fisherman Port Corner",
+    "shopAddress": "Meenchanda, Kozhikode",
+    "shopPhone": "9846626465",
+    "routeId": "route_4",
+    "routeName": "Beypore Port Route",
+    "agentId": "user_agent_101",
+    "agentName": "Rahul K (Sales Agent)",
+    "agentUsername": "agent1",
+    "status": "BILLED",
+    "cancelReason": null,
+    "isGst": true,
+    "gstRate": 12,
+    "gstNumber": "32AABCS2657B1Z9",
+    "subtotalAmount": 5635.0,
+    "discountAmount": 0,
+    "gstAmount": 676.2,
+    "totalAmount": 6311.2,
+    "hasShortageItems": false,
+    "shortageItemsCount": 0,
+    "items": [
+      {
+        "productId": "prod_food_7",
+        "productName": "Pure Filter Coffee Powder (500g)",
+        "quantity": 14,
+        "originalPrice": 260.0,
+        "unitPrice": 260.0,
+        "discountPerUnit": 0,
+        "subtotal": 3640.0,
+        "isShortage": false
+      },
+      {
+        "productId": "prod_clean_1",
+        "productName": "Heavy Duty Laundry Detergent (5 Kg)",
+        "quantity": 5,
+        "originalPrice": 399.0,
+        "unitPrice": 399.0,
+        "discountPerUnit": 0,
+        "subtotal": 1995.0,
+        "isShortage": false
+      }
+    ],
+    "createdAt": "2026-10-05T14:29:00.000Z",
+    "billedAt": "2026-10-05T17:30:00.000Z",
+    "billedBy": "Anjali P (Billing Desk)"
+  },
+  {
+    "id": "ord_1093",
+    "invoiceNumber": "INV-2026-1093",
+    "shopId": "shop_50",
+    "shopName": "Eranhikkal Spices & Bakery",
+    "shopAddress": "Kakkodi, Kozhikode",
+    "shopPhone": "9846112916",
+    "routeId": "route_9",
+    "routeName": "Koduvally Gold Market Route",
+    "agentId": "user_agent_105",
+    "agentName": "Manoj V (Sales Agent)",
+    "agentUsername": "agent5",
+    "status": "BILLED",
+    "cancelReason": null,
+    "isGst": false,
+    "gstRate": 0,
+    "gstNumber": "",
+    "subtotalAmount": 9710.0,
+    "discountAmount": 100,
+    "gstAmount": 0.0,
+    "totalAmount": 9710.0,
+    "hasShortageItems": false,
+    "shortageItemsCount": 0,
+    "items": [
+      {
+        "productId": "prod_clean_1",
+        "productName": "Heavy Duty Laundry Detergent (5 Kg)",
+        "quantity": 4,
+        "originalPrice": 399.0,
+        "unitPrice": 374.0,
+        "discountPerUnit": 25,
+        "subtotal": 1496.0,
+        "isShortage": false
+      },
+      {
+        "productId": "prod_food_5",
+        "productName": "Malabar Special Banana Chips (500g)",
+        "quantity": 14,
+        "originalPrice": 155.0,
+        "unitPrice": 155.0,
+        "discountPerUnit": 0,
+        "subtotal": 2170.0,
+        "isShortage": false
+      },
+      {
+        "productId": "prod_clean_3",
+        "productName": "Pine Disinfectant Floor Cleaner (5L)",
+        "quantity": 13,
+        "originalPrice": 380.0,
+        "unitPrice": 380.0,
+        "discountPerUnit": 0,
+        "subtotal": 4940.0,
+        "isShortage": false
+      },
+      {
+        "productId": "prod_food_3",
+        "productName": "Refined Sunflower Cooking Oil (1L)",
+        "quantity": 8,
+        "originalPrice": 138.0,
+        "unitPrice": 138.0,
+        "discountPerUnit": 0,
+        "subtotal": 1104.0,
+        "isShortage": false
+      }
+    ],
+    "createdAt": "2026-10-05T17:12:00.000Z",
+    "billedAt": "2026-10-05T17:30:00.000Z",
+    "billedBy": "Anjali P (Billing Desk)"
+  },
+  {
+    "id": "ord_1094",
+    "invoiceNumber": "INV-2026-1094",
+    "shopId": "shop_29",
+    "shopName": "Grand Bazaar Provisions",
+    "shopAddress": "Iringal, Kozhikode",
+    "shopPhone": "9846706156",
+    "routeId": "route_5",
+    "routeName": "Vadakara Highway Route",
+    "agentId": "user_agent_105",
+    "agentName": "Manoj V (Sales Agent)",
+    "agentUsername": "agent5",
+    "status": "BILLED",
+    "cancelReason": null,
+    "isGst": true,
+    "gstRate": 12,
+    "gstNumber": "32AABCS3655B1Z4",
+    "subtotalAmount": 12891.0,
+    "discountAmount": 375,
+    "gstAmount": 1546.92,
+    "totalAmount": 14437.92,
+    "hasShortageItems": false,
+    "shortageItemsCount": 0,
+    "items": [
+      {
+        "productId": "prod_clean_5",
+        "productName": "Glass & Shiny Surface Cleaner (500ml)",
+        "quantity": 14,
+        "originalPrice": 99.0,
+        "unitPrice": 99.0,
+        "discountPerUnit": 0,
+        "subtotal": 1386.0,
+        "isShortage": false
+      },
+      {
+        "productId": "prod_food_8",
+        "productName": "Kashmiri Chilli Powder (1 Kg)",
+        "quantity": 15,
+        "originalPrice": 340.0,
+        "unitPrice": 315.0,
+        "discountPerUnit": 25,
+        "subtotal": 4725.0,
+        "isShortage": false
+      },
+      {
+        "productId": "prod_clean_7",
+        "productName": "Spin Mop with Stainless Bucket",
+        "quantity": 9,
+        "originalPrice": 650.0,
+        "unitPrice": 650.0,
+        "discountPerUnit": 0,
+        "subtotal": 5850.0,
+        "isShortage": false
+      },
+      {
+        "productId": "prod_food_5",
+        "productName": "Malabar Special Banana Chips (500g)",
+        "quantity": 6,
+        "originalPrice": 155.0,
+        "unitPrice": 155.0,
+        "discountPerUnit": 0,
+        "subtotal": 930.0,
+        "isShortage": false
+      }
+    ],
+    "createdAt": "2026-10-05T13:58:00.000Z",
+    "billedAt": "2026-10-05T17:30:00.000Z",
+    "billedBy": "Anjali P (Billing Desk)"
+  },
+  {
+    "id": "ord_1095",
+    "invoiceNumber": "INV-2026-1095",
+    "shopId": "shop_52",
+    "shopName": "Jewel Street Mart",
+    "shopAddress": "Eranhikkal, Kozhikode",
+    "shopPhone": "9846541311",
+    "routeId": "route_9",
+    "routeName": "Koduvally Gold Market Route",
+    "agentId": "user_agent_105",
+    "agentName": "Manoj V (Sales Agent)",
+    "agentUsername": "agent5",
+    "status": "BILLED",
+    "cancelReason": null,
+    "isGst": false,
+    "gstRate": 0,
+    "gstNumber": "",
+    "subtotalAmount": 6285.0,
+    "discountAmount": 0,
+    "gstAmount": 0.0,
+    "totalAmount": 6285.0,
+    "hasShortageItems": false,
+    "shortageItemsCount": 0,
+    "items": [
+      {
+        "productId": "prod_clean_6",
+        "productName": "Antibacterial Handwash Refill (5L)",
+        "quantity": 10,
+        "originalPrice": 440.0,
+        "unitPrice": 440.0,
+        "discountPerUnit": 0,
+        "subtotal": 4400.0,
+        "isShortage": false
+      },
+      {
+        "productId": "prod_clean_2",
+        "productName": "Dishwash Gel Lemon Fresh (1 Litre)",
+        "quantity": 13,
+        "originalPrice": 145.0,
+        "unitPrice": 145.0,
+        "discountPerUnit": 0,
+        "subtotal": 1885.0,
+        "isShortage": false
+      }
+    ],
+    "createdAt": "2026-10-02T11:26:00.000Z",
+    "billedAt": "2026-10-02T17:30:00.000Z",
+    "billedBy": "Anjali P (Billing Desk)"
+  },
+  {
+    "id": "ord_1096",
+    "invoiceNumber": "INV-2026-1096",
+    "shopId": "shop_19",
+    "shopName": "Beypore Port Provisions",
+    "shopAddress": "Kallayi, Kozhikode",
+    "shopPhone": "9846327681",
+    "routeId": "route_4",
+    "routeName": "Beypore Port Route",
+    "agentId": "user_agent_101",
+    "agentName": "Rahul K (Sales Agent)",
+    "agentUsername": "agent1",
+    "status": "BILLED",
+    "cancelReason": null,
+    "isGst": true,
+    "gstRate": 12,
+    "gstNumber": "32AABCS9224B1Z6",
+    "subtotalAmount": 3320.0,
+    "discountAmount": 0,
+    "gstAmount": 398.4,
+    "totalAmount": 3718.4,
+    "hasShortageItems": false,
+    "shortageItemsCount": 0,
+    "items": [
+      {
+        "productId": "prod_clean_7",
+        "productName": "Spin Mop with Stainless Bucket",
+        "quantity": 3,
+        "originalPrice": 650.0,
+        "unitPrice": 650.0,
+        "discountPerUnit": 0,
+        "subtotal": 1950.0,
+        "isShortage": false
+      },
+      {
+        "productId": "prod_food_5",
+        "productName": "Malabar Special Banana Chips (500g)",
+        "quantity": 5,
+        "originalPrice": 155.0,
+        "unitPrice": 155.0,
+        "discountPerUnit": 0,
+        "subtotal": 775.0,
+        "isShortage": false
+      },
+      {
+        "productId": "prod_clean_4",
+        "productName": "Toilet Bowl Power Cleaner (500ml)",
+        "quantity": 7,
+        "originalPrice": 85.0,
+        "unitPrice": 85.0,
+        "discountPerUnit": 0,
+        "subtotal": 595.0,
+        "isShortage": false
+      }
+    ],
+    "createdAt": "2026-10-02T11:27:00.000Z",
+    "billedAt": "2026-10-02T17:30:00.000Z",
+    "billedBy": "Anjali P (Billing Desk)"
+  },
+  {
+    "id": "ord_1097",
+    "invoiceNumber": "INV-2026-1097",
+    "shopId": "shop_16",
+    "shopName": "Modern Food World",
+    "shopAddress": "Feroke Town, Kozhikode",
+    "shopPhone": "9846696379",
+    "routeId": "route_3",
+    "routeName": "Feroke - Ramanattukara Route",
+    "agentId": "user_agent_104",
+    "agentName": "Arun Kumar (Sales Agent)",
+    "agentUsername": "agent4",
+    "status": "BILLED",
+    "cancelReason": null,
+    "isGst": true,
+    "gstRate": 5,
+    "gstNumber": "32AABCS5700B1Z8",
+    "subtotalAmount": 6138.0,
+    "discountAmount": 0,
+    "gstAmount": 306.9,
+    "totalAmount": 6444.9,
+    "hasShortageItems": false,
+    "shortageItemsCount": 0,
+    "items": [
+      {
+        "productId": "prod_food_1",
+        "productName": "Premium Basmati Rice (5 Kg)",
+        "quantity": 3,
+        "originalPrice": 450.0,
+        "unitPrice": 450.0,
+        "discountPerUnit": 0,
+        "subtotal": 1350.0,
+        "isShortage": false
+      },
+      {
+        "productId": "prod_clean_1",
+        "productName": "Heavy Duty Laundry Detergent (5 Kg)",
+        "quantity": 12,
+        "originalPrice": 399.0,
+        "unitPrice": 399.0,
+        "discountPerUnit": 0,
+        "subtotal": 4788.0,
+        "isShortage": false
+      }
+    ],
+    "createdAt": "2026-10-02T10:33:00.000Z",
+    "billedAt": "2026-10-02T17:30:00.000Z",
+    "billedBy": "Anjali P (Billing Desk)"
+  },
+  {
+    "id": "ord_1098",
+    "invoiceNumber": "INV-2026-1098",
+    "shopId": "shop_45",
+    "shopName": "Chevayur Fresh Basket",
+    "shopAddress": "Kunnamangalam, Kozhikode",
+    "shopPhone": "9846304949",
+    "routeId": "route_8",
+    "routeName": "Kunnamangalam Metro Route",
+    "agentId": "user_agent_102",
+    "agentName": "Sujith M (Sales Agent)",
+    "agentUsername": "agent2",
+    "status": "BILLED",
+    "cancelReason": null,
+    "isGst": true,
+    "gstRate": 5,
+    "gstNumber": "32AABCS1782B1Z4",
+    "subtotalAmount": 5470.0,
+    "discountAmount": 0,
+    "gstAmount": 273.5,
+    "totalAmount": 5743.5,
+    "hasShortageItems": false,
+    "shortageItemsCount": 0,
+    "items": [
+      {
+        "productId": "prod_food_1",
+        "productName": "Premium Basmati Rice (5 Kg)",
+        "quantity": 5,
+        "originalPrice": 450.0,
+        "unitPrice": 450.0,
+        "discountPerUnit": 0,
+        "subtotal": 2250.0,
+        "isShortage": false
+      },
+      {
+        "productId": "prod_food_3",
+        "productName": "Refined Sunflower Cooking Oil (1L)",
+        "quantity": 10,
+        "originalPrice": 138.0,
+        "unitPrice": 138.0,
+        "discountPerUnit": 0,
+        "subtotal": 1380.0,
+        "isShortage": false
+      },
+      {
+        "productId": "prod_clean_8",
+        "productName": "Bleach & Stain Remover (1 Litre)",
+        "quantity": 11,
+        "originalPrice": 125.0,
+        "unitPrice": 125.0,
+        "discountPerUnit": 0,
+        "subtotal": 1375.0,
+        "isShortage": false
+      },
+      {
+        "productId": "prod_food_5",
+        "productName": "Malabar Special Banana Chips (500g)",
+        "quantity": 3,
+        "originalPrice": 155.0,
+        "unitPrice": 155.0,
+        "discountPerUnit": 0,
+        "subtotal": 465.0,
+        "isShortage": false
+      }
+    ],
+    "createdAt": "2026-10-02T16:38:00.000Z",
+    "billedAt": "2026-10-02T17:30:00.000Z",
+    "billedBy": "Anjali P (Billing Desk)"
+  },
+  {
+    "id": "ord_1099",
+    "invoiceNumber": "INV-2026-1099",
+    "shopId": "shop_27",
+    "shopName": "Iringal Craft & Spices",
+    "shopAddress": "Vadakara Commercial Center, Kozhikode",
+    "shopPhone": "9846534468",
+    "routeId": "route_5",
+    "routeName": "Vadakara Highway Route",
+    "agentId": "user_agent_106",
+    "agentName": "Nikhil Raj (Sales Agent)",
+    "agentUsername": "agent6",
+    "status": "BILLED",
+    "cancelReason": null,
+    "isGst": true,
+    "gstRate": 5,
+    "gstNumber": "32AABCS6780B1Z4",
+    "subtotalAmount": 7530.0,
+    "discountAmount": 0,
+    "gstAmount": 376.5,
+    "totalAmount": 7906.5,
+    "hasShortageItems": false,
+    "shortageItemsCount": 0,
+    "items": [
+      {
+        "productId": "prod_clean_6",
+        "productName": "Antibacterial Handwash Refill (5L)",
+        "quantity": 12,
+        "originalPrice": 440.0,
+        "unitPrice": 440.0,
+        "discountPerUnit": 0,
+        "subtotal": 5280.0,
+        "isShortage": false
+      },
+      {
+        "productId": "prod_food_1",
+        "productName": "Premium Basmati Rice (5 Kg)",
+        "quantity": 5,
+        "originalPrice": 450.0,
+        "unitPrice": 450.0,
+        "discountPerUnit": 0,
+        "subtotal": 2250.0,
+        "isShortage": false
+      }
+    ],
+    "createdAt": "2026-10-02T16:14:00.000Z",
+    "billedAt": "2026-10-02T17:30:00.000Z",
+    "billedBy": "Anjali P (Billing Desk)"
+  },
+  {
+    "id": "ord_1100",
+    "invoiceNumber": "INV-2026-1100",
+    "shopId": "shop_37",
+    "shopName": "Balussery Town Supermarket",
+    "shopAddress": "Atholi, Kozhikode",
+    "shopPhone": "9846345775",
+    "routeId": "route_7",
+    "routeName": "Balussery Route",
+    "agentId": "user_agent_104",
+    "agentName": "Arun Kumar (Sales Agent)",
+    "agentUsername": "agent4",
+    "status": "BILLED",
+    "cancelReason": null,
+    "isGst": false,
+    "gstRate": 0,
+    "gstNumber": "",
+    "subtotalAmount": 12520.0,
+    "discountAmount": 200,
+    "gstAmount": 0.0,
+    "totalAmount": 12520.0,
+    "hasShortageItems": false,
+    "shortageItemsCount": 0,
+    "items": [
+      {
+        "productId": "prod_food_3",
+        "productName": "Refined Sunflower Cooking Oil (1L)",
+        "quantity": 10,
+        "originalPrice": 138.0,
+        "unitPrice": 138.0,
+        "discountPerUnit": 0,
+        "subtotal": 1380.0,
+        "isShortage": false
+      },
+      {
+        "productId": "prod_clean_7",
+        "productName": "Spin Mop with Stainless Bucket",
+        "quantity": 14,
+        "originalPrice": 650.0,
+        "unitPrice": 650.0,
+        "discountPerUnit": 0,
+        "subtotal": 9100.0,
+        "isShortage": false
+      },
+      {
+        "productId": "prod_clean_2",
+        "productName": "Dishwash Gel Lemon Fresh (1 Litre)",
+        "quantity": 10,
+        "originalPrice": 145.0,
+        "unitPrice": 125.0,
+        "discountPerUnit": 20,
+        "subtotal": 1250.0,
+        "isShortage": false
+      },
+      {
+        "productId": "prod_food_2",
+        "productName": "Chakki Fresh Wheat Atta (10 Kg)",
+        "quantity": 2,
+        "originalPrice": 395.0,
+        "unitPrice": 395.0,
+        "discountPerUnit": 0,
+        "subtotal": 790.0,
+        "isShortage": false
+      }
+    ],
+    "createdAt": "2026-10-02T11:52:00.000Z",
+    "billedAt": "2026-10-02T17:30:00.000Z",
+    "billedBy": "Anjali P (Billing Desk)"
+  },
+  {
+    "id": "ord_1101",
+    "invoiceNumber": "INV-2026-1101",
+    "shopId": "shop_17",
+    "shopName": "Highway Corner Mart",
+    "shopAddress": "Ramanattukara, Kozhikode",
+    "shopPhone": "9846922555",
+    "routeId": "route_3",
+    "routeName": "Feroke - Ramanattukara Route",
+    "agentId": "user_agent_106",
+    "agentName": "Nikhil Raj (Sales Agent)",
+    "agentUsername": "agent6",
+    "status": "BILLED",
+    "cancelReason": null,
+    "isGst": false,
+    "gstRate": 0,
+    "gstNumber": "",
+    "subtotalAmount": 2905.0,
+    "discountAmount": 0,
+    "gstAmount": 0.0,
+    "totalAmount": 2905.0,
+    "hasShortageItems": false,
+    "shortageItemsCount": 0,
+    "items": [
+      {
+        "productId": "prod_clean_2",
+        "productName": "Dishwash Gel Lemon Fresh (1 Litre)",
+        "quantity": 13,
+        "originalPrice": 145.0,
+        "unitPrice": 145.0,
+        "discountPerUnit": 0,
+        "subtotal": 1885.0,
+        "isShortage": false
+      },
+      {
+        "productId": "prod_food_8",
+        "productName": "Kashmiri Chilli Powder (1 Kg)",
+        "quantity": 3,
+        "originalPrice": 340.0,
+        "unitPrice": 340.0,
+        "discountPerUnit": 0,
+        "subtotal": 1020.0,
+        "isShortage": false
+      }
+    ],
+    "createdAt": "2026-10-02T09:32:00.000Z",
+    "billedAt": "2026-10-02T17:30:00.000Z",
+    "billedBy": "Anjali P (Billing Desk)"
+  },
+  {
+    "id": "ord_1102",
+    "invoiceNumber": "INV-2026-1102",
+    "shopId": "shop_22",
+    "shopName": "Arakkinar Super Store",
+    "shopAddress": "Beypore Harbour, Kozhikode",
+    "shopPhone": "9846654497",
+    "routeId": "route_4",
+    "routeName": "Beypore Port Route",
+    "agentId": "user_agent_102",
+    "agentName": "Sujith M (Sales Agent)",
+    "agentUsername": "agent2",
+    "status": "BILLED",
+    "cancelReason": null,
+    "isGst": true,
+    "gstRate": 12,
+    "gstNumber": "32AABCS9444B1Z7",
+    "subtotalAmount": 7209.0,
+    "discountAmount": 360,
+    "gstAmount": 865.08,
+    "totalAmount": 8074.08,
+    "hasShortageItems": false,
+    "shortageItemsCount": 0,
+    "items": [
+      {
+        "productId": "prod_clean_1",
+        "productName": "Heavy Duty Laundry Detergent (5 Kg)",
+        "quantity": 9,
+        "originalPrice": 399.0,
+        "unitPrice": 399.0,
+        "discountPerUnit": 0,
+        "subtotal": 3591.0,
+        "isShortage": false
+      },
+      {
+        "productId": "prod_food_6",
+        "productName": "Kerala Spicy Mixture (500g)",
+        "quantity": 14,
+        "originalPrice": 125.0,
+        "unitPrice": 105.0,
+        "discountPerUnit": 20,
+        "subtotal": 1470.0,
+        "isShortage": false
+      },
+      {
+        "productId": "prod_clean_5",
+        "productName": "Glass & Shiny Surface Cleaner (500ml)",
+        "quantity": 2,
+        "originalPrice": 99.0,
+        "unitPrice": 94.0,
+        "discountPerUnit": 5,
+        "subtotal": 188.0,
+        "isShortage": false
+      },
+      {
+        "productId": "prod_clean_2",
+        "productName": "Dishwash Gel Lemon Fresh (1 Litre)",
+        "quantity": 14,
+        "originalPrice": 145.0,
+        "unitPrice": 140.0,
+        "discountPerUnit": 5,
+        "subtotal": 1960.0,
+        "isShortage": false
+      }
+    ],
+    "createdAt": "2026-10-02T09:32:00.000Z",
+    "billedAt": "2026-10-02T17:30:00.000Z",
+    "billedBy": "Anjali P (Billing Desk)"
+  },
+  {
+    "id": "ord_1103",
+    "invoiceNumber": "INV-2026-1103",
+    "shopId": "shop_53",
+    "shopName": "Prestige Food Point",
+    "shopAddress": "Kakkodi, Kozhikode",
+    "shopPhone": "9846876125",
+    "routeId": "route_9",
+    "routeName": "Koduvally Gold Market Route",
+    "agentId": "user_agent_105",
+    "agentName": "Manoj V (Sales Agent)",
+    "agentUsername": "agent5",
+    "status": "BILLED",
+    "cancelReason": null,
+    "isGst": true,
+    "gstRate": 5,
+    "gstNumber": "32AABCS7029B1Z7",
+    "subtotalAmount": 2740.0,
+    "discountAmount": 0,
+    "gstAmount": 137.0,
+    "totalAmount": 2877.0,
+    "hasShortageItems": true,
+    "shortageItemsCount": 1,
+    "items": [
+      {
+        "productId": "prod_food_7",
+        "productName": "Pure Filter Coffee Powder (500g)",
+        "quantity": 7,
+        "originalPrice": 260.0,
+        "unitPrice": 260.0,
+        "discountPerUnit": 0,
+        "subtotal": 1820.0,
+        "isShortage": false
+      },
+      {
+        "productId": "prod_food_10",
+        "productName": "Roasted Cashew Nuts W320 (500g)",
+        "quantity": 2,
+        "originalPrice": 460.0,
+        "unitPrice": 460.0,
+        "discountPerUnit": 0,
+        "subtotal": 920.0,
+        "isShortage": true
+      }
+    ],
+    "createdAt": "2026-09-28T16:26:00.000Z",
+    "billedAt": "2026-09-28T17:30:00.000Z",
+    "billedBy": "Anjali P (Billing Desk)"
+  },
+  {
+    "id": "ord_1104",
+    "invoiceNumber": "INV-2026-1104",
+    "shopId": "shop_57",
+    "shopName": "Puthiyangadi Beach Mart",
+    "shopAddress": "Puthiyangadi, Kozhikode",
+    "shopPhone": "9846150549",
+    "routeId": "route_10",
+    "routeName": "Nadakkavu - Kannur Road Route",
+    "agentId": "user_agent_104",
+    "agentName": "Arun Kumar (Sales Agent)",
+    "agentUsername": "agent4",
+    "status": "BILLED",
+    "cancelReason": null,
+    "isGst": true,
+    "gstRate": 5,
+    "gstNumber": "32AABCS9937B1Z5",
+    "subtotalAmount": 13675.0,
+    "discountAmount": 50,
+    "gstAmount": 683.75,
+    "totalAmount": 14358.75,
+    "hasShortageItems": false,
+    "shortageItemsCount": 0,
+    "items": [
+      {
+        "productId": "prod_food_6",
+        "productName": "Kerala Spicy Mixture (500g)",
+        "quantity": 7,
+        "originalPrice": 125.0,
+        "unitPrice": 125.0,
+        "discountPerUnit": 0,
+        "subtotal": 875.0,
+        "isShortage": false
+      },
+      {
+        "productId": "prod_clean_6",
+        "productName": "Antibacterial Handwash Refill (5L)",
+        "quantity": 10,
+        "originalPrice": 440.0,
+        "unitPrice": 435.0,
+        "discountPerUnit": 5,
+        "subtotal": 4350.0,
+        "isShortage": false
+      },
+      {
+        "productId": "prod_clean_7",
+        "productName": "Spin Mop with Stainless Bucket",
+        "quantity": 13,
+        "originalPrice": 650.0,
+        "unitPrice": 650.0,
+        "discountPerUnit": 0,
+        "subtotal": 8450.0,
+        "isShortage": false
+      }
+    ],
+    "createdAt": "2026-09-28T16:34:00.000Z",
+    "billedAt": "2026-09-28T17:30:00.000Z",
+    "billedBy": "Anjali P (Billing Desk)"
+  },
+  {
+    "id": "ord_1105",
+    "invoiceNumber": "INV-2026-1105",
+    "shopId": "shop_21",
+    "shopName": "Kallayi Timber Mart Grocery",
+    "shopAddress": "Arakkinar, Kozhikode",
+    "shopPhone": "9846672834",
+    "routeId": "route_4",
+    "routeName": "Beypore Port Route",
+    "agentId": "user_agent_101",
+    "agentName": "Rahul K (Sales Agent)",
+    "agentUsername": "agent1",
+    "status": "BILLED",
+    "cancelReason": null,
+    "isGst": true,
+    "gstRate": 5,
+    "gstNumber": "32AABCS2229B1Z7",
+    "subtotalAmount": 15511.0,
+    "discountAmount": 135,
+    "gstAmount": 775.55,
+    "totalAmount": 16286.55,
+    "hasShortageItems": true,
+    "shortageItemsCount": 1,
+    "items": [
+      {
+        "productId": "prod_food_10",
+        "productName": "Roasted Cashew Nuts W320 (500g)",
+        "quantity": 13,
+        "originalPrice": 460.0,
+        "unitPrice": 460.0,
+        "discountPerUnit": 0,
+        "subtotal": 5980.0,
+        "isShortage": true
+      },
+      {
+        "productId": "prod_clean_8",
+        "productName": "Bleach & Stain Remover (1 Litre)",
+        "quantity": 13,
+        "originalPrice": 125.0,
+        "unitPrice": 125.0,
+        "discountPerUnit": 0,
+        "subtotal": 1625.0,
+        "isShortage": false
+      },
+      {
+        "productId": "prod_clean_5",
+        "productName": "Glass & Shiny Surface Cleaner (500ml)",
+        "quantity": 9,
+        "originalPrice": 99.0,
+        "unitPrice": 84.0,
+        "discountPerUnit": 15,
+        "subtotal": 756.0,
+        "isShortage": false
+      },
+      {
+        "productId": "prod_clean_7",
+        "productName": "Spin Mop with Stainless Bucket",
+        "quantity": 11,
+        "originalPrice": 650.0,
+        "unitPrice": 650.0,
+        "discountPerUnit": 0,
+        "subtotal": 7150.0,
+        "isShortage": false
+      }
+    ],
+    "createdAt": "2026-09-28T10:30:00.000Z",
+    "billedAt": "2026-09-28T17:30:00.000Z",
+    "billedBy": "Anjali P (Billing Desk)"
+  },
+  {
+    "id": "ord_1106",
+    "invoiceNumber": "INV-2026-1106",
+    "shopId": "shop_24",
+    "shopName": "Fisherman Port Corner",
+    "shopAddress": "Meenchanda, Kozhikode",
+    "shopPhone": "9846626465",
+    "routeId": "route_4",
+    "routeName": "Beypore Port Route",
+    "agentId": "user_agent_105",
+    "agentName": "Manoj V (Sales Agent)",
+    "agentUsername": "agent5",
+    "status": "BILLED",
+    "cancelReason": null,
+    "isGst": true,
+    "gstRate": 18,
+    "gstNumber": "32AABCS3513B1Z8",
+    "subtotalAmount": 3101.0,
+    "discountAmount": 60,
+    "gstAmount": 558.18,
+    "totalAmount": 3659.18,
+    "hasShortageItems": false,
+    "shortageItemsCount": 0,
+    "items": [
+      {
+        "productId": "prod_clean_5",
+        "productName": "Glass & Shiny Surface Cleaner (500ml)",
+        "quantity": 4,
+        "originalPrice": 99.0,
+        "unitPrice": 84.0,
+        "discountPerUnit": 15,
+        "subtotal": 336.0,
+        "isShortage": false
+      },
+      {
+        "productId": "prod_food_2",
+        "productName": "Chakki Fresh Wheat Atta (10 Kg)",
+        "quantity": 7,
+        "originalPrice": 395.0,
+        "unitPrice": 395.0,
+        "discountPerUnit": 0,
+        "subtotal": 2765.0,
+        "isShortage": false
+      }
+    ],
+    "createdAt": "2026-09-28T11:11:00.000Z",
+    "billedAt": "2026-09-28T17:30:00.000Z",
+    "billedBy": "Anjali P (Billing Desk)"
+  },
+  {
+    "id": "ord_1107",
+    "invoiceNumber": "INV-2026-1107",
+    "shopId": "shop_24",
+    "shopName": "Fisherman Port Corner",
+    "shopAddress": "Meenchanda, Kozhikode",
+    "shopPhone": "9846626465",
+    "routeId": "route_4",
+    "routeName": "Beypore Port Route",
+    "agentId": "user_agent_103",
+    "agentName": "Pradeep Kumar (Sales Agent)",
+    "agentUsername": "agent3",
+    "status": "BILLED",
+    "cancelReason": null,
+    "isGst": true,
+    "gstRate": 5,
+    "gstNumber": "32AABCS9176B1Z9",
+    "subtotalAmount": 8825.0,
+    "discountAmount": 60,
+    "gstAmount": 441.25,
+    "totalAmount": 9266.25,
+    "hasShortageItems": false,
+    "shortageItemsCount": 0,
+    "items": [
+      {
+        "productId": "prod_food_5",
+        "productName": "Malabar Special Banana Chips (500g)",
+        "quantity": 7,
+        "originalPrice": 155.0,
+        "unitPrice": 155.0,
+        "discountPerUnit": 0,
+        "subtotal": 1085.0,
+        "isShortage": false
+      },
+      {
+        "productId": "prod_clean_7",
+        "productName": "Spin Mop with Stainless Bucket",
+        "quantity": 12,
+        "originalPrice": 650.0,
+        "unitPrice": 645.0,
+        "discountPerUnit": 5,
+        "subtotal": 7740.0,
+        "isShortage": false
+      }
+    ],
+    "createdAt": "2026-09-28T16:58:00.000Z",
+    "billedAt": "2026-09-28T17:30:00.000Z",
+    "billedBy": "Anjali P (Billing Desk)"
+  },
+  {
+    "id": "ord_1108",
+    "invoiceNumber": "INV-2026-1108",
+    "shopId": "shop_25",
+    "shopName": "Vadakara Central Hypermarket",
+    "shopAddress": "Payyoli, Kozhikode",
+    "shopPhone": "9846234021",
+    "routeId": "route_5",
+    "routeName": "Vadakara Highway Route",
+    "agentId": "user_agent_105",
+    "agentName": "Manoj V (Sales Agent)",
+    "agentUsername": "agent5",
+    "status": "BILLED",
+    "cancelReason": null,
+    "isGst": false,
+    "gstRate": 0,
+    "gstNumber": "",
+    "subtotalAmount": 10287.0,
+    "discountAmount": 240,
+    "gstAmount": 0.0,
+    "totalAmount": 10287.0,
+    "hasShortageItems": true,
+    "shortageItemsCount": 1,
+    "items": [
+      {
+        "productId": "prod_clean_5",
+        "productName": "Glass & Shiny Surface Cleaner (500ml)",
+        "quantity": 13,
+        "originalPrice": 99.0,
+        "unitPrice": 99.0,
+        "discountPerUnit": 0,
+        "subtotal": 1287.0,
+        "isShortage": false
+      },
+      {
+        "productId": "prod_food_7",
+        "productName": "Pure Filter Coffee Powder (500g)",
+        "quantity": 9,
+        "originalPrice": 260.0,
+        "unitPrice": 250.0,
+        "discountPerUnit": 10,
+        "subtotal": 2250.0,
+        "isShortage": false
+      },
+      {
+        "productId": "prod_food_10",
+        "productName": "Roasted Cashew Nuts W320 (500g)",
+        "quantity": 15,
+        "originalPrice": 460.0,
+        "unitPrice": 450.0,
+        "discountPerUnit": 10,
+        "subtotal": 6750.0,
+        "isShortage": true
+      }
+    ],
+    "createdAt": "2026-09-28T10:26:00.000Z",
+    "billedAt": "2026-09-28T17:30:00.000Z",
+    "billedBy": "Anjali P (Billing Desk)"
+  },
+  {
+    "id": "ord_1109",
+    "invoiceNumber": "INV-2026-1109",
+    "shopId": "shop_29",
+    "shopName": "Grand Bazaar Provisions",
+    "shopAddress": "Iringal, Kozhikode",
+    "shopPhone": "9846706156",
+    "routeId": "route_5",
+    "routeName": "Vadakara Highway Route",
+    "agentId": "user_agent_101",
+    "agentName": "Rahul K (Sales Agent)",
+    "agentUsername": "agent1",
+    "status": "BILLED",
+    "cancelReason": null,
+    "isGst": false,
+    "gstRate": 0,
+    "gstNumber": "",
+    "subtotalAmount": 11560.0,
+    "discountAmount": 200,
+    "gstAmount": 0.0,
+    "totalAmount": 11560.0,
+    "hasShortageItems": true,
+    "shortageItemsCount": 1,
+    "items": [
+      {
+        "productId": "prod_food_3",
+        "productName": "Refined Sunflower Cooking Oil (1L)",
+        "quantity": 15,
+        "originalPrice": 138.0,
+        "unitPrice": 128.0,
+        "discountPerUnit": 10,
+        "subtotal": 1920.0,
+        "isShortage": false
+      },
+      {
+        "productId": "prod_food_10",
+        "productName": "Roasted Cashew Nuts W320 (500g)",
+        "quantity": 14,
+        "originalPrice": 460.0,
+        "unitPrice": 460.0,
+        "discountPerUnit": 0,
+        "subtotal": 6440.0,
+        "isShortage": true
+      },
+      {
+        "productId": "prod_clean_7",
+        "productName": "Spin Mop with Stainless Bucket",
+        "quantity": 5,
+        "originalPrice": 650.0,
+        "unitPrice": 640.0,
+        "discountPerUnit": 10,
+        "subtotal": 3200.0,
+        "isShortage": false
+      }
+    ],
+    "createdAt": "2026-09-22T14:52:00.000Z",
+    "billedAt": "2026-09-22T17:30:00.000Z",
+    "billedBy": "Anjali P (Billing Desk)"
+  },
+  {
+    "id": "ord_1110",
+    "invoiceNumber": "INV-2026-1110",
+    "shopId": "shop_16",
+    "shopName": "Modern Food World",
+    "shopAddress": "Feroke Town, Kozhikode",
+    "shopPhone": "9846696379",
+    "routeId": "route_3",
+    "routeName": "Feroke - Ramanattukara Route",
+    "agentId": "user_agent_104",
+    "agentName": "Arun Kumar (Sales Agent)",
+    "agentUsername": "agent4",
+    "status": "BILLED",
+    "cancelReason": null,
+    "isGst": true,
+    "gstRate": 12,
+    "gstNumber": "32AABCS2215B1Z8",
+    "subtotalAmount": 6892.0,
+    "discountAmount": 60,
+    "gstAmount": 827.04,
+    "totalAmount": 7719.04,
+    "hasShortageItems": true,
+    "shortageItemsCount": 1,
+    "items": [
+      {
+        "productId": "prod_clean_2",
+        "productName": "Dishwash Gel Lemon Fresh (1 Litre)",
+        "quantity": 3,
+        "originalPrice": 145.0,
+        "unitPrice": 125.0,
+        "discountPerUnit": 20,
+        "subtotal": 375.0,
+        "isShortage": false
+      },
+      {
+        "productId": "prod_clean_5",
+        "productName": "Glass & Shiny Surface Cleaner (500ml)",
+        "quantity": 13,
+        "originalPrice": 99.0,
+        "unitPrice": 99.0,
+        "discountPerUnit": 0,
+        "subtotal": 1287.0,
+        "isShortage": false
+      },
+      {
+        "productId": "prod_food_5",
+        "productName": "Malabar Special Banana Chips (500g)",
+        "quantity": 10,
+        "originalPrice": 155.0,
+        "unitPrice": 155.0,
+        "discountPerUnit": 0,
+        "subtotal": 1550.0,
+        "isShortage": false
+      },
+      {
+        "productId": "prod_food_10",
+        "productName": "Roasted Cashew Nuts W320 (500g)",
+        "quantity": 8,
+        "originalPrice": 460.0,
+        "unitPrice": 460.0,
+        "discountPerUnit": 0,
+        "subtotal": 3680.0,
+        "isShortage": true
+      }
+    ],
+    "createdAt": "2026-09-22T09:33:00.000Z",
+    "billedAt": "2026-09-22T17:30:00.000Z",
+    "billedBy": "Anjali P (Billing Desk)"
+  },
+  {
+    "id": "ord_1111",
+    "invoiceNumber": "INV-2026-1111",
+    "shopId": "shop_30",
+    "shopName": "Malabar Coast Retailers",
+    "shopAddress": "Vadakara Commercial Center, Kozhikode",
+    "shopPhone": "9846662325",
+    "routeId": "route_5",
+    "routeName": "Vadakara Highway Route",
+    "agentId": "user_agent_106",
+    "agentName": "Nikhil Raj (Sales Agent)",
+    "agentUsername": "agent6",
+    "status": "BILLED",
+    "cancelReason": null,
+    "isGst": false,
+    "gstRate": 0,
+    "gstNumber": "",
+    "subtotalAmount": 2750.0,
+    "discountAmount": 0,
+    "gstAmount": 0.0,
+    "totalAmount": 2750.0,
+    "hasShortageItems": false,
+    "shortageItemsCount": 0,
+    "items": [
+      {
+        "productId": "prod_clean_8",
+        "productName": "Bleach & Stain Remover (1 Litre)",
+        "quantity": 14,
+        "originalPrice": 125.0,
+        "unitPrice": 125.0,
+        "discountPerUnit": 0,
+        "subtotal": 1750.0,
+        "isShortage": false
+      },
+      {
+        "productId": "prod_food_6",
+        "productName": "Kerala Spicy Mixture (500g)",
+        "quantity": 8,
+        "originalPrice": 125.0,
+        "unitPrice": 125.0,
+        "discountPerUnit": 0,
+        "subtotal": 1000.0,
+        "isShortage": false
+      }
+    ],
+    "createdAt": "2026-09-22T17:32:00.000Z",
+    "billedAt": "2026-09-22T17:30:00.000Z",
+    "billedBy": "Anjali P (Billing Desk)"
+  },
+  {
+    "id": "ord_1112",
+    "invoiceNumber": "INV-2026-1112",
+    "shopId": "shop_54",
+    "shopName": "Gold Crest Provisions",
+    "shopAddress": "Koduvally Market, Kozhikode",
+    "shopPhone": "9846435145",
+    "routeId": "route_9",
+    "routeName": "Koduvally Gold Market Route",
+    "agentId": "user_agent_101",
+    "agentName": "Rahul K (Sales Agent)",
+    "agentUsername": "agent1",
+    "status": "BILLED",
+    "cancelReason": null,
+    "isGst": true,
+    "gstRate": 18,
+    "gstNumber": "32AABCS5961B1Z9",
+    "subtotalAmount": 4294.0,
+    "discountAmount": 475,
+    "gstAmount": 772.92,
+    "totalAmount": 5066.92,
+    "hasShortageItems": false,
+    "shortageItemsCount": 0,
+    "items": [
+      {
+        "productId": "prod_food_6",
+        "productName": "Kerala Spicy Mixture (500g)",
+        "quantity": 13,
+        "originalPrice": 125.0,
+        "unitPrice": 100.0,
+        "discountPerUnit": 25,
+        "subtotal": 1300.0,
+        "isShortage": false
+      },
+      {
+        "productId": "prod_clean_8",
+        "productName": "Bleach & Stain Remover (1 Litre)",
+        "quantity": 6,
+        "originalPrice": 125.0,
+        "unitPrice": 125.0,
+        "discountPerUnit": 0,
+        "subtotal": 750.0,
+        "isShortage": false
+      },
+      {
+        "productId": "prod_clean_1",
+        "productName": "Heavy Duty Laundry Detergent (5 Kg)",
+        "quantity": 6,
+        "originalPrice": 399.0,
+        "unitPrice": 374.0,
+        "discountPerUnit": 25,
+        "subtotal": 2244.0,
+        "isShortage": false
+      }
+    ],
+    "createdAt": "2026-09-22T17:19:00.000Z",
+    "billedAt": "2026-09-22T17:30:00.000Z",
+    "billedBy": "Anjali P (Billing Desk)"
+  },
+  {
+    "id": "ord_1113",
+    "invoiceNumber": "INV-2026-1113",
+    "shopId": "shop_6",
+    "shopName": "City Centre Mart",
+    "shopAddress": "Mavoor Road, Kozhikode",
+    "shopPhone": "9846876838",
+    "routeId": "route_1",
+    "routeName": "Calicut City Route",
+    "agentId": "user_agent_105",
+    "agentName": "Manoj V (Sales Agent)",
+    "agentUsername": "agent5",
+    "status": "BILLED",
+    "cancelReason": null,
+    "isGst": false,
+    "gstRate": 0,
+    "gstNumber": "",
+    "subtotalAmount": 5534.0,
+    "discountAmount": 130,
+    "gstAmount": 0.0,
+    "totalAmount": 5534.0,
+    "hasShortageItems": false,
+    "shortageItemsCount": 0,
+    "items": [
+      {
+        "productId": "prod_food_5",
+        "productName": "Malabar Special Banana Chips (500g)",
+        "quantity": 11,
+        "originalPrice": 155.0,
+        "unitPrice": 150.0,
+        "discountPerUnit": 5,
+        "subtotal": 1650.0,
+        "isShortage": false
+      },
+      {
+        "productId": "prod_food_6",
+        "productName": "Kerala Spicy Mixture (500g)",
+        "quantity": 3,
+        "originalPrice": 125.0,
+        "unitPrice": 100.0,
+        "discountPerUnit": 25,
+        "subtotal": 300.0,
+        "isShortage": false
+      },
+      {
+        "productId": "prod_clean_1",
+        "productName": "Heavy Duty Laundry Detergent (5 Kg)",
+        "quantity": 6,
+        "originalPrice": 399.0,
+        "unitPrice": 399.0,
+        "discountPerUnit": 0,
+        "subtotal": 2394.0,
+        "isShortage": false
+      },
+      {
+        "productId": "prod_clean_4",
+        "productName": "Toilet Bowl Power Cleaner (500ml)",
+        "quantity": 14,
+        "originalPrice": 85.0,
+        "unitPrice": 85.0,
+        "discountPerUnit": 0,
+        "subtotal": 1190.0,
+        "isShortage": false
+      }
+    ],
+    "createdAt": "2026-09-22T11:47:00.000Z",
+    "billedAt": "2026-09-22T17:30:00.000Z",
+    "billedBy": "Anjali P (Billing Desk)"
+  },
+  {
+    "id": "ord_1114",
+    "invoiceNumber": "INV-2026-1114",
+    "shopId": "shop_2",
+    "shopName": "Green Stores Provision",
+    "shopAddress": "Mavoor Road, Kozhikode",
+    "shopPhone": "9846672763",
+    "routeId": "route_1",
+    "routeName": "Calicut City Route",
+    "agentId": "user_agent_104",
+    "agentName": "Arun Kumar (Sales Agent)",
+    "agentUsername": "agent4",
+    "status": "BILLED",
+    "cancelReason": null,
+    "isGst": true,
+    "gstRate": 18,
+    "gstNumber": "32AABCS3353B1Z6",
+    "subtotalAmount": 16280.0,
+    "discountAmount": 260,
+    "gstAmount": 2930.4,
+    "totalAmount": 19210.4,
+    "hasShortageItems": true,
+    "shortageItemsCount": 1,
+    "items": [
+      {
+        "productId": "prod_food_10",
+        "productName": "Roasted Cashew Nuts W320 (500g)",
+        "quantity": 14,
+        "originalPrice": 460.0,
+        "unitPrice": 460.0,
+        "discountPerUnit": 0,
+        "subtotal": 6440.0,
+        "isShortage": true
+      },
+      {
+        "productId": "prod_clean_6",
+        "productName": "Antibacterial Handwash Refill (5L)",
+        "quantity": 6,
+        "originalPrice": 440.0,
+        "unitPrice": 440.0,
+        "discountPerUnit": 0,
+        "subtotal": 2640.0,
+        "isShortage": false
+      },
+      {
+        "productId": "prod_food_8",
+        "productName": "Kashmiri Chilli Powder (1 Kg)",
+        "quantity": 13,
+        "originalPrice": 340.0,
+        "unitPrice": 320.0,
+        "discountPerUnit": 20,
+        "subtotal": 4160.0,
+        "isShortage": false
+      },
+      {
+        "productId": "prod_clean_3",
+        "productName": "Pine Disinfectant Floor Cleaner (5L)",
+        "quantity": 8,
+        "originalPrice": 380.0,
+        "unitPrice": 380.0,
+        "discountPerUnit": 0,
+        "subtotal": 3040.0,
+        "isShortage": false
+      }
+    ],
+    "createdAt": "2026-09-22T17:28:00.000Z",
+    "billedAt": "2026-09-22T17:30:00.000Z",
+    "billedBy": "Anjali P (Billing Desk)"
+  },
+  {
+    "id": "ord_1115",
+    "invoiceNumber": "INV-2026-1115",
+    "shopId": "shop_56",
+    "shopName": "Vellayil Coastal Provisions",
+    "shopAddress": "Nadakkavu, Kozhikode",
+    "shopPhone": "9846575261",
+    "routeId": "route_10",
+    "routeName": "Nadakkavu - Kannur Road Route",
+    "agentId": "user_agent_106",
+    "agentName": "Nikhil Raj (Sales Agent)",
+    "agentUsername": "agent6",
+    "status": "BILLED",
+    "cancelReason": null,
+    "isGst": true,
+    "gstRate": 5,
+    "gstNumber": "32AABCS5754B1Z7",
+    "subtotalAmount": 5720.0,
+    "discountAmount": 35,
+    "gstAmount": 286.0,
+    "totalAmount": 6006.0,
+    "hasShortageItems": false,
+    "shortageItemsCount": 0,
+    "items": [
+      {
+        "productId": "prod_clean_3",
+        "productName": "Pine Disinfectant Floor Cleaner (5L)",
+        "quantity": 10,
+        "originalPrice": 380.0,
+        "unitPrice": 380.0,
+        "discountPerUnit": 0,
+        "subtotal": 3800.0,
+        "isShortage": false
+      },
+      {
+        "productId": "prod_food_5",
+        "productName": "Malabar Special Banana Chips (500g)",
+        "quantity": 7,
+        "originalPrice": 155.0,
+        "unitPrice": 150.0,
+        "discountPerUnit": 5,
+        "subtotal": 1050.0,
+        "isShortage": false
+      },
+      {
+        "productId": "prod_clean_2",
+        "productName": "Dishwash Gel Lemon Fresh (1 Litre)",
+        "quantity": 6,
+        "originalPrice": 145.0,
+        "unitPrice": 145.0,
+        "discountPerUnit": 0,
+        "subtotal": 870.0,
+        "isShortage": false
+      }
+    ],
+    "createdAt": "2026-09-15T14:56:00.000Z",
+    "billedAt": "2026-09-15T17:30:00.000Z",
+    "billedBy": "Anjali P (Billing Desk)"
+  },
+  {
+    "id": "ord_1116",
+    "invoiceNumber": "INV-2026-1116",
+    "shopId": "shop_56",
+    "shopName": "Vellayil Coastal Provisions",
+    "shopAddress": "Nadakkavu, Kozhikode",
+    "shopPhone": "9846575261",
+    "routeId": "route_10",
+    "routeName": "Nadakkavu - Kannur Road Route",
+    "agentId": "user_agent_105",
+    "agentName": "Manoj V (Sales Agent)",
+    "agentUsername": "agent5",
+    "status": "BILLED",
+    "cancelReason": null,
+    "isGst": true,
+    "gstRate": 12,
+    "gstNumber": "32AABCS9148B1Z1",
+    "subtotalAmount": 3120.0,
+    "discountAmount": 0,
+    "gstAmount": 374.4,
+    "totalAmount": 3494.4,
+    "hasShortageItems": false,
+    "shortageItemsCount": 0,
+    "items": [
+      {
+        "productId": "prod_clean_1",
+        "productName": "Heavy Duty Laundry Detergent (5 Kg)",
+        "quantity": 5,
+        "originalPrice": 399.0,
+        "unitPrice": 399.0,
+        "discountPerUnit": 0,
+        "subtotal": 1995.0,
+        "isShortage": false
+      },
+      {
+        "productId": "prod_clean_8",
+        "productName": "Bleach & Stain Remover (1 Litre)",
+        "quantity": 9,
+        "originalPrice": 125.0,
+        "unitPrice": 125.0,
+        "discountPerUnit": 0,
+        "subtotal": 1125.0,
+        "isShortage": false
+      }
+    ],
+    "createdAt": "2026-09-15T15:25:00.000Z",
+    "billedAt": "2026-09-15T17:30:00.000Z",
+    "billedBy": "Anjali P (Billing Desk)"
+  },
+  {
+    "id": "ord_1117",
+    "invoiceNumber": "INV-2026-1117",
+    "shopId": "shop_6",
+    "shopName": "City Centre Mart",
+    "shopAddress": "Mavoor Road, Kozhikode",
+    "shopPhone": "9846876838",
+    "routeId": "route_1",
+    "routeName": "Calicut City Route",
+    "agentId": "user_agent_104",
+    "agentName": "Arun Kumar (Sales Agent)",
+    "agentUsername": "agent4",
+    "status": "BILLED",
+    "cancelReason": null,
+    "isGst": false,
+    "gstRate": 0,
+    "gstNumber": "",
+    "subtotalAmount": 2075.0,
+    "discountAmount": 40,
+    "gstAmount": 0.0,
+    "totalAmount": 2075.0,
+    "hasShortageItems": false,
+    "shortageItemsCount": 0,
+    "items": [
+      {
+        "productId": "prod_food_7",
+        "productName": "Pure Filter Coffee Powder (500g)",
+        "quantity": 2,
+        "originalPrice": 260.0,
+        "unitPrice": 240.0,
+        "discountPerUnit": 20,
+        "subtotal": 480.0,
+        "isShortage": false
+      },
+      {
+        "productId": "prod_clean_2",
+        "productName": "Dishwash Gel Lemon Fresh (1 Litre)",
+        "quantity": 11,
+        "originalPrice": 145.0,
+        "unitPrice": 145.0,
+        "discountPerUnit": 0,
+        "subtotal": 1595.0,
+        "isShortage": false
+      }
+    ],
+    "createdAt": "2026-09-15T17:39:00.000Z",
+    "billedAt": "2026-09-15T17:30:00.000Z",
+    "billedBy": "Anjali P (Billing Desk)"
+  },
+  {
+    "id": "ord_1118",
+    "invoiceNumber": "INV-2026-1118",
+    "shopId": "shop_31",
+    "shopName": "Thamarassery Ghat Store",
+    "shopAddress": "Koduvally, Kozhikode",
+    "shopPhone": "9846640296",
+    "routeId": "route_6",
+    "routeName": "Thamarassery Hill Route",
+    "agentId": "user_agent_103",
+    "agentName": "Pradeep Kumar (Sales Agent)",
+    "agentUsername": "agent3",
+    "status": "BILLED",
+    "cancelReason": null,
+    "isGst": true,
+    "gstRate": 5,
+    "gstNumber": "32AABCS4189B1Z6",
+    "subtotalAmount": 2680.0,
+    "discountAmount": 0,
+    "gstAmount": 134.0,
+    "totalAmount": 2814.0,
+    "hasShortageItems": false,
+    "shortageItemsCount": 0,
+    "items": [
+      {
+        "productId": "prod_clean_4",
+        "productName": "Toilet Bowl Power Cleaner (500ml)",
+        "quantity": 6,
+        "originalPrice": 85.0,
+        "unitPrice": 85.0,
+        "discountPerUnit": 0,
+        "subtotal": 510.0,
+        "isShortage": false
+      },
+      {
+        "productId": "prod_food_5",
+        "productName": "Malabar Special Banana Chips (500g)",
+        "quantity": 14,
+        "originalPrice": 155.0,
+        "unitPrice": 155.0,
+        "discountPerUnit": 0,
+        "subtotal": 2170.0,
+        "isShortage": false
+      }
+    ],
+    "createdAt": "2026-09-15T17:10:00.000Z",
+    "billedAt": "2026-09-15T17:30:00.000Z",
+    "billedBy": "Anjali P (Billing Desk)"
+  },
+  {
+    "id": "ord_1119",
+    "invoiceNumber": "INV-2026-1119",
+    "shopId": "shop_36",
+    "shopName": "Mountain View Mart",
+    "shopAddress": "Adivaram, Kozhikode",
+    "shopPhone": "9846752259",
+    "routeId": "route_6",
+    "routeName": "Thamarassery Hill Route",
+    "agentId": "user_agent_103",
+    "agentName": "Pradeep Kumar (Sales Agent)",
+    "agentUsername": "agent3",
+    "status": "BILLED",
+    "cancelReason": null,
+    "isGst": true,
+    "gstRate": 18,
+    "gstNumber": "32AABCS1659B1Z1",
+    "subtotalAmount": 8139.0,
+    "discountAmount": 350,
+    "gstAmount": 1465.02,
+    "totalAmount": 9604.02,
+    "hasShortageItems": true,
+    "shortageItemsCount": 1,
+    "items": [
+      {
+        "productId": "prod_clean_5",
+        "productName": "Glass & Shiny Surface Cleaner (500ml)",
+        "quantity": 3,
+        "originalPrice": 99.0,
+        "unitPrice": 99.0,
+        "discountPerUnit": 0,
+        "subtotal": 297.0,
+        "isShortage": false
+      },
+      {
+        "productId": "prod_food_9",
+        "productName": "Calicut Black Halwa (1 Kg Box)",
+        "quantity": 14,
+        "originalPrice": 290.0,
+        "unitPrice": 290.0,
+        "discountPerUnit": 0,
+        "subtotal": 4060.0,
+        "isShortage": true
+      },
+      {
+        "productId": "prod_food_4",
+        "productName": "Pure Coconut Oil Special (1L)",
+        "quantity": 10,
+        "originalPrice": 220.0,
+        "unitPrice": 220.0,
+        "discountPerUnit": 0,
+        "subtotal": 2200.0,
+        "isShortage": false
+      },
+      {
+        "productId": "prod_food_3",
+        "productName": "Refined Sunflower Cooking Oil (1L)",
+        "quantity": 14,
+        "originalPrice": 138.0,
+        "unitPrice": 113.0,
+        "discountPerUnit": 25,
+        "subtotal": 1582.0,
+        "isShortage": false
+      }
+    ],
+    "createdAt": "2026-09-15T10:34:00.000Z",
+    "billedAt": "2026-09-15T17:30:00.000Z",
+    "billedBy": "Anjali P (Billing Desk)"
+  },
+  {
+    "id": "ord_1120",
+    "invoiceNumber": "INV-2026-1120",
+    "shopId": "shop_3",
+    "shopName": "SM Hyper Supermarket",
+    "shopAddress": "SM Street, Kozhikode",
+    "shopPhone": "9846718896",
+    "routeId": "route_1",
+    "routeName": "Calicut City Route",
+    "agentId": "user_agent_102",
+    "agentName": "Sujith M (Sales Agent)",
+    "agentUsername": "agent2",
+    "status": "BILLED",
+    "cancelReason": null,
+    "isGst": false,
+    "gstRate": 0,
+    "gstNumber": "",
+    "subtotalAmount": 12154.0,
+    "discountAmount": 0,
+    "gstAmount": 0.0,
+    "totalAmount": 12154.0,
+    "hasShortageItems": false,
+    "shortageItemsCount": 0,
+    "items": [
+      {
+        "productId": "prod_clean_5",
+        "productName": "Glass & Shiny Surface Cleaner (500ml)",
+        "quantity": 11,
+        "originalPrice": 99.0,
+        "unitPrice": 99.0,
+        "discountPerUnit": 0,
+        "subtotal": 1089.0,
+        "isShortage": false
+      },
+      {
+        "productId": "prod_food_5",
+        "productName": "Malabar Special Banana Chips (500g)",
+        "quantity": 8,
+        "originalPrice": 155.0,
+        "unitPrice": 155.0,
+        "discountPerUnit": 0,
+        "subtotal": 1240.0,
+        "isShortage": false
+      },
+      {
+        "productId": "prod_clean_7",
+        "productName": "Spin Mop with Stainless Bucket",
+        "quantity": 13,
+        "originalPrice": 650.0,
+        "unitPrice": 650.0,
+        "discountPerUnit": 0,
+        "subtotal": 8450.0,
+        "isShortage": false
+      },
+      {
+        "productId": "prod_food_6",
+        "productName": "Kerala Spicy Mixture (500g)",
+        "quantity": 11,
+        "originalPrice": 125.0,
+        "unitPrice": 125.0,
+        "discountPerUnit": 0,
+        "subtotal": 1375.0,
+        "isShortage": false
+      }
+    ],
+    "createdAt": "2026-09-15T14:40:00.000Z",
+    "billedAt": "2026-09-15T17:30:00.000Z",
+    "billedBy": "Anjali P (Billing Desk)"
+  },
+  {
+    "id": "ord_1121",
+    "invoiceNumber": "INV-2026-1121",
+    "shopId": "shop_35",
+    "shopName": "Koduvally Valley Bakers",
+    "shopAddress": "Thamarassery, Kozhikode",
+    "shopPhone": "9846178699",
+    "routeId": "route_6",
+    "routeName": "Thamarassery Hill Route",
+    "agentId": "user_agent_104",
+    "agentName": "Arun Kumar (Sales Agent)",
+    "agentUsername": "agent4",
+    "status": "BILLED",
+    "cancelReason": null,
+    "isGst": false,
+    "gstRate": 0,
+    "gstNumber": "",
+    "subtotalAmount": 5889.0,
+    "discountAmount": 240,
+    "gstAmount": 0.0,
+    "totalAmount": 5889.0,
+    "hasShortageItems": false,
+    "shortageItemsCount": 0,
+    "items": [
+      {
+        "productId": "prod_clean_2",
+        "productName": "Dishwash Gel Lemon Fresh (1 Litre)",
+        "quantity": 12,
+        "originalPrice": 145.0,
+        "unitPrice": 125.0,
+        "discountPerUnit": 20,
+        "subtotal": 1500.0,
+        "isShortage": false
+      },
+      {
+        "productId": "prod_clean_1",
+        "productName": "Heavy Duty Laundry Detergent (5 Kg)",
+        "quantity": 11,
+        "originalPrice": 399.0,
+        "unitPrice": 399.0,
+        "discountPerUnit": 0,
+        "subtotal": 4389.0,
+        "isShortage": false
+      }
+    ],
+    "createdAt": "2026-09-10T13:40:00.000Z",
+    "billedAt": "2026-09-10T17:30:00.000Z",
+    "billedBy": "Anjali P (Billing Desk)"
+  },
+  {
+    "id": "ord_1122",
+    "invoiceNumber": "INV-2026-1122",
+    "shopId": "shop_56",
+    "shopName": "Vellayil Coastal Provisions",
+    "shopAddress": "Nadakkavu, Kozhikode",
+    "shopPhone": "9846575261",
+    "routeId": "route_10",
+    "routeName": "Nadakkavu - Kannur Road Route",
+    "agentId": "user_agent_106",
+    "agentName": "Nikhil Raj (Sales Agent)",
+    "agentUsername": "agent6",
+    "status": "BILLED",
+    "cancelReason": null,
+    "isGst": true,
+    "gstRate": 18,
+    "gstNumber": "32AABCS4968B1Z1",
+    "subtotalAmount": 10935.0,
+    "discountAmount": 0,
+    "gstAmount": 1968.3,
+    "totalAmount": 12903.3,
+    "hasShortageItems": true,
+    "shortageItemsCount": 1,
+    "items": [
+      {
+        "productId": "prod_food_9",
+        "productName": "Calicut Black Halwa (1 Kg Box)",
+        "quantity": 11,
+        "originalPrice": 290.0,
+        "unitPrice": 290.0,
+        "discountPerUnit": 0,
+        "subtotal": 3190.0,
+        "isShortage": true
+      },
+      {
+        "productId": "prod_food_8",
+        "productName": "Kashmiri Chilli Powder (1 Kg)",
+        "quantity": 10,
+        "originalPrice": 340.0,
+        "unitPrice": 340.0,
+        "discountPerUnit": 0,
+        "subtotal": 3400.0,
+        "isShortage": false
+      },
+      {
+        "productId": "prod_food_2",
+        "productName": "Chakki Fresh Wheat Atta (10 Kg)",
+        "quantity": 11,
+        "originalPrice": 395.0,
+        "unitPrice": 395.0,
+        "discountPerUnit": 0,
+        "subtotal": 4345.0,
+        "isShortage": false
+      }
+    ],
+    "createdAt": "2026-09-10T09:48:00.000Z",
+    "billedAt": "2026-09-10T17:30:00.000Z",
+    "billedBy": "Anjali P (Billing Desk)"
+  },
+  {
+    "id": "ord_1123",
+    "invoiceNumber": "INV-2026-1123",
+    "shopId": "shop_37",
+    "shopName": "Balussery Town Supermarket",
+    "shopAddress": "Atholi, Kozhikode",
+    "shopPhone": "9846345775",
+    "routeId": "route_7",
+    "routeName": "Balussery Route",
+    "agentId": "user_agent_106",
+    "agentName": "Nikhil Raj (Sales Agent)",
+    "agentUsername": "agent6",
+    "status": "BILLED",
+    "cancelReason": null,
+    "isGst": false,
+    "gstRate": 0,
+    "gstNumber": "",
+    "subtotalAmount": 3904.0,
+    "discountAmount": 80,
+    "gstAmount": 0.0,
+    "totalAmount": 3904.0,
+    "hasShortageItems": false,
+    "shortageItemsCount": 0,
+    "items": [
+      {
+        "productId": "prod_clean_5",
+        "productName": "Glass & Shiny Surface Cleaner (500ml)",
+        "quantity": 8,
+        "originalPrice": 99.0,
+        "unitPrice": 89.0,
+        "discountPerUnit": 10,
+        "subtotal": 712.0,
+        "isShortage": false
+      },
+      {
+        "productId": "prod_clean_1",
+        "productName": "Heavy Duty Laundry Detergent (5 Kg)",
+        "quantity": 8,
+        "originalPrice": 399.0,
+        "unitPrice": 399.0,
+        "discountPerUnit": 0,
+        "subtotal": 3192.0,
+        "isShortage": false
+      }
+    ],
+    "createdAt": "2026-09-10T10:22:00.000Z",
+    "billedAt": "2026-09-10T17:30:00.000Z",
+    "billedBy": "Anjali P (Billing Desk)"
+  },
+  {
+    "id": "ord_1124",
+    "invoiceNumber": "INV-2026-1124",
+    "shopId": "shop_31",
+    "shopName": "Thamarassery Ghat Store",
+    "shopAddress": "Koduvally, Kozhikode",
+    "shopPhone": "9846640296",
+    "routeId": "route_6",
+    "routeName": "Thamarassery Hill Route",
+    "agentId": "user_agent_106",
+    "agentName": "Nikhil Raj (Sales Agent)",
+    "agentUsername": "agent6",
+    "status": "BILLED",
+    "cancelReason": null,
+    "isGst": true,
+    "gstRate": 5,
+    "gstNumber": "32AABCS8531B1Z9",
+    "subtotalAmount": 9620.0,
+    "discountAmount": 0,
+    "gstAmount": 481.0,
+    "totalAmount": 10101.0,
+    "hasShortageItems": false,
+    "shortageItemsCount": 0,
+    "items": [
+      {
+        "productId": "prod_clean_7",
+        "productName": "Spin Mop with Stainless Bucket",
+        "quantity": 10,
+        "originalPrice": 650.0,
+        "unitPrice": 650.0,
+        "discountPerUnit": 0,
+        "subtotal": 6500.0,
+        "isShortage": false
+      },
+      {
+        "productId": "prod_food_7",
+        "productName": "Pure Filter Coffee Powder (500g)",
+        "quantity": 12,
+        "originalPrice": 260.0,
+        "unitPrice": 260.0,
+        "discountPerUnit": 0,
+        "subtotal": 3120.0,
+        "isShortage": false
+      }
+    ],
+    "createdAt": "2026-09-10T09:55:00.000Z",
+    "billedAt": "2026-09-10T17:30:00.000Z",
+    "billedBy": "Anjali P (Billing Desk)"
+  },
+  {
+    "id": "ord_1125",
+    "invoiceNumber": "INV-2026-1125",
+    "shopId": "shop_22",
+    "shopName": "Arakkinar Super Store",
+    "shopAddress": "Beypore Harbour, Kozhikode",
+    "shopPhone": "9846654497",
+    "routeId": "route_4",
+    "routeName": "Beypore Port Route",
+    "agentId": "user_agent_105",
+    "agentName": "Manoj V (Sales Agent)",
+    "agentUsername": "agent5",
+    "status": "BILLED",
+    "cancelReason": null,
+    "isGst": true,
+    "gstRate": 12,
+    "gstNumber": "32AABCS5480B1Z5",
+    "subtotalAmount": 8100.0,
+    "discountAmount": 260,
+    "gstAmount": 972.0,
+    "totalAmount": 9072.0,
+    "hasShortageItems": true,
+    "shortageItemsCount": 1,
+    "items": [
+      {
+        "productId": "prod_food_9",
+        "productName": "Calicut Black Halwa (1 Kg Box)",
+        "quantity": 6,
+        "originalPrice": 290.0,
+        "unitPrice": 290.0,
+        "discountPerUnit": 0,
+        "subtotal": 1740.0,
+        "isShortage": true
+      },
+      {
+        "productId": "prod_clean_6",
+        "productName": "Antibacterial Handwash Refill (5L)",
+        "quantity": 5,
+        "originalPrice": 440.0,
+        "unitPrice": 440.0,
+        "discountPerUnit": 0,
+        "subtotal": 2200.0,
+        "isShortage": false
+      },
+      {
+        "productId": "prod_food_7",
+        "productName": "Pure Filter Coffee Powder (500g)",
+        "quantity": 6,
+        "originalPrice": 260.0,
+        "unitPrice": 260.0,
+        "discountPerUnit": 0,
+        "subtotal": 1560.0,
+        "isShortage": false
+      },
+      {
+        "productId": "prod_food_4",
+        "productName": "Pure Coconut Oil Special (1L)",
+        "quantity": 13,
+        "originalPrice": 220.0,
+        "unitPrice": 200.0,
+        "discountPerUnit": 20,
+        "subtotal": 2600.0,
+        "isShortage": false
+      }
+    ],
+    "createdAt": "2026-09-10T14:53:00.000Z",
+    "billedAt": "2026-09-10T17:30:00.000Z",
+    "billedBy": "Anjali P (Billing Desk)"
+  },
+  {
+    "id": "ord_1126",
+    "invoiceNumber": "INV-2026-1126",
+    "shopId": "shop_8",
+    "shopName": "Kappad Beach Traders",
+    "shopAddress": "Kappad, Kozhikode",
+    "shopPhone": "9846836975",
+    "routeId": "route_2",
+    "routeName": "Koyilandy Coastal Route",
+    "agentId": "user_agent_105",
+    "agentName": "Manoj V (Sales Agent)",
+    "agentUsername": "agent5",
+    "status": "BILLED",
+    "cancelReason": null,
+    "isGst": true,
+    "gstRate": 18,
+    "gstNumber": "32AABCS5442B1Z9",
+    "subtotalAmount": 6645.0,
+    "discountAmount": 250,
+    "gstAmount": 1196.1,
+    "totalAmount": 7841.1,
+    "hasShortageItems": true,
+    "shortageItemsCount": 1,
+    "items": [
+      {
+        "productId": "prod_clean_2",
+        "productName": "Dishwash Gel Lemon Fresh (1 Litre)",
+        "quantity": 2,
+        "originalPrice": 145.0,
+        "unitPrice": 140.0,
+        "discountPerUnit": 5,
+        "subtotal": 280.0,
+        "isShortage": false
+      },
+      {
+        "productId": "prod_food_5",
+        "productName": "Malabar Special Banana Chips (500g)",
+        "quantity": 7,
+        "originalPrice": 155.0,
+        "unitPrice": 155.0,
+        "discountPerUnit": 0,
+        "subtotal": 1085.0,
+        "isShortage": false
+      },
+      {
+        "productId": "prod_food_10",
+        "productName": "Roasted Cashew Nuts W320 (500g)",
+        "quantity": 12,
+        "originalPrice": 460.0,
+        "unitPrice": 440.0,
+        "discountPerUnit": 20,
+        "subtotal": 5280.0,
+        "isShortage": true
+      }
+    ],
+    "createdAt": "2026-09-10T17:34:00.000Z",
+    "billedAt": "2026-09-10T17:30:00.000Z",
+    "billedBy": "Anjali P (Billing Desk)"
+  },
+  {
+    "id": "ord_1127",
+    "invoiceNumber": "INV-2026-1127",
+    "shopId": "shop_45",
+    "shopName": "Chevayur Fresh Basket",
+    "shopAddress": "Kunnamangalam, Kozhikode",
+    "shopPhone": "9846304949",
+    "routeId": "route_8",
+    "routeName": "Kunnamangalam Metro Route",
+    "agentId": "user_agent_103",
+    "agentName": "Pradeep Kumar (Sales Agent)",
+    "agentUsername": "agent3",
+    "status": "BILLED",
+    "cancelReason": null,
+    "isGst": true,
+    "gstRate": 18,
+    "gstNumber": "32AABCS3587B1Z7",
+    "subtotalAmount": 13443.0,
+    "discountAmount": 130,
+    "gstAmount": 2419.74,
+    "totalAmount": 15862.74,
+    "hasShortageItems": false,
+    "shortageItemsCount": 0,
+    "items": [
+      {
+        "productId": "prod_food_8",
+        "productName": "Kashmiri Chilli Powder (1 Kg)",
+        "quantity": 10,
+        "originalPrice": 340.0,
+        "unitPrice": 330.0,
+        "discountPerUnit": 10,
+        "subtotal": 3300.0,
+        "isShortage": false
+      },
+      {
+        "productId": "prod_clean_8",
+        "productName": "Bleach & Stain Remover (1 Litre)",
+        "quantity": 2,
+        "originalPrice": 125.0,
+        "unitPrice": 110.0,
+        "discountPerUnit": 15,
+        "subtotal": 220.0,
+        "isShortage": false
+      },
+      {
+        "productId": "prod_food_2",
+        "productName": "Chakki Fresh Wheat Atta (10 Kg)",
+        "quantity": 13,
+        "originalPrice": 395.0,
+        "unitPrice": 395.0,
+        "discountPerUnit": 0,
+        "subtotal": 5135.0,
+        "isShortage": false
+      },
+      {
+        "productId": "prod_clean_1",
+        "productName": "Heavy Duty Laundry Detergent (5 Kg)",
+        "quantity": 12,
+        "originalPrice": 399.0,
+        "unitPrice": 399.0,
+        "discountPerUnit": 0,
+        "subtotal": 4788.0,
+        "isShortage": false
+      }
+    ],
+    "createdAt": "2026-08-25T11:16:00.000Z",
+    "billedAt": "2026-08-25T17:30:00.000Z",
+    "billedBy": "Anjali P (Billing Desk)"
+  },
+  {
+    "id": "ord_1128",
+    "invoiceNumber": "INV-2026-1128",
+    "shopId": "shop_42",
+    "shopName": "Valley View Groceries",
+    "shopAddress": "Balussery Town, Kozhikode",
+    "shopPhone": "9846692286",
+    "routeId": "route_7",
+    "routeName": "Balussery Route",
+    "agentId": "user_agent_104",
+    "agentName": "Arun Kumar (Sales Agent)",
+    "agentUsername": "agent4",
+    "status": "BILLED",
+    "cancelReason": null,
+    "isGst": true,
+    "gstRate": 18,
+    "gstNumber": "32AABCS1611B1Z3",
+    "subtotalAmount": 7996.0,
+    "discountAmount": 350,
+    "gstAmount": 1439.28,
+    "totalAmount": 9435.28,
+    "hasShortageItems": true,
+    "shortageItemsCount": 1,
+    "items": [
+      {
+        "productId": "prod_food_10",
+        "productName": "Roasted Cashew Nuts W320 (500g)",
+        "quantity": 6,
+        "originalPrice": 460.0,
+        "unitPrice": 460.0,
+        "discountPerUnit": 0,
+        "subtotal": 2760.0,
+        "isShortage": true
+      },
+      {
+        "productId": "prod_clean_1",
+        "productName": "Heavy Duty Laundry Detergent (5 Kg)",
+        "quantity": 14,
+        "originalPrice": 399.0,
+        "unitPrice": 374.0,
+        "discountPerUnit": 25,
+        "subtotal": 5236.0,
+        "isShortage": false
+      }
+    ],
+    "createdAt": "2026-08-25T16:51:00.000Z",
+    "billedAt": "2026-08-25T17:30:00.000Z",
+    "billedBy": "Anjali P (Billing Desk)"
+  },
+  {
+    "id": "ord_1129",
+    "invoiceNumber": "INV-2026-1129",
+    "shopId": "shop_27",
+    "shopName": "Iringal Craft & Spices",
+    "shopAddress": "Vadakara Commercial Center, Kozhikode",
+    "shopPhone": "9846534468",
+    "routeId": "route_5",
+    "routeName": "Vadakara Highway Route",
+    "agentId": "user_agent_102",
+    "agentName": "Sujith M (Sales Agent)",
+    "agentUsername": "agent2",
+    "status": "BILLED",
+    "cancelReason": null,
+    "isGst": true,
+    "gstRate": 5,
+    "gstNumber": "32AABCS9261B1Z8",
+    "subtotalAmount": 4170.0,
+    "discountAmount": 225,
+    "gstAmount": 208.5,
+    "totalAmount": 4378.5,
+    "hasShortageItems": true,
+    "shortageItemsCount": 1,
+    "items": [
+      {
+        "productId": "prod_food_6",
+        "productName": "Kerala Spicy Mixture (500g)",
+        "quantity": 2,
+        "originalPrice": 125.0,
+        "unitPrice": 100.0,
+        "discountPerUnit": 25,
+        "subtotal": 200.0,
+        "isShortage": false
+      },
+      {
+        "productId": "prod_food_10",
+        "productName": "Roasted Cashew Nuts W320 (500g)",
+        "quantity": 3,
+        "originalPrice": 460.0,
+        "unitPrice": 460.0,
+        "discountPerUnit": 0,
+        "subtotal": 1380.0,
+        "isShortage": true
+      },
+      {
+        "productId": "prod_food_2",
+        "productName": "Chakki Fresh Wheat Atta (10 Kg)",
+        "quantity": 7,
+        "originalPrice": 395.0,
+        "unitPrice": 370.0,
+        "discountPerUnit": 25,
+        "subtotal": 2590.0,
+        "isShortage": false
+      }
+    ],
+    "createdAt": "2026-08-25T09:35:00.000Z",
+    "billedAt": "2026-08-25T17:30:00.000Z",
+    "billedBy": "Anjali P (Billing Desk)"
+  },
+  {
+    "id": "ord_1130",
+    "invoiceNumber": "INV-2026-1130",
+    "shopId": "shop_18",
+    "shopName": "Sunrise Wholesale Mart",
+    "shopAddress": "Pantheerankavu, Kozhikode",
+    "shopPhone": "9846833241",
+    "routeId": "route_3",
+    "routeName": "Feroke - Ramanattukara Route",
+    "agentId": "user_agent_102",
+    "agentName": "Sujith M (Sales Agent)",
+    "agentUsername": "agent2",
+    "status": "BILLED",
+    "cancelReason": null,
+    "isGst": true,
+    "gstRate": 18,
+    "gstNumber": "32AABCS7643B1Z7",
+    "subtotalAmount": 5012.0,
+    "discountAmount": 335,
+    "gstAmount": 902.16,
+    "totalAmount": 5914.16,
+    "hasShortageItems": true,
+    "shortageItemsCount": 1,
+    "items": [
+      {
+        "productId": "prod_clean_5",
+        "productName": "Glass & Shiny Surface Cleaner (500ml)",
+        "quantity": 13,
+        "originalPrice": 99.0,
+        "unitPrice": 84.0,
+        "discountPerUnit": 15,
+        "subtotal": 1092.0,
+        "isShortage": false
+      },
+      {
+        "productId": "prod_food_9",
+        "productName": "Calicut Black Halwa (1 Kg Box)",
+        "quantity": 14,
+        "originalPrice": 290.0,
+        "unitPrice": 280.0,
+        "discountPerUnit": 10,
+        "subtotal": 3920.0,
+        "isShortage": true
+      }
+    ],
+    "createdAt": "2026-08-25T10:31:00.000Z",
+    "billedAt": "2026-08-25T17:30:00.000Z",
+    "billedBy": "Anjali P (Billing Desk)"
+  },
+  {
+    "id": "ord_1131",
+    "invoiceNumber": "INV-2026-1131",
+    "shopId": "shop_33",
+    "shopName": "Hilltop Fresh Mart",
+    "shopAddress": "Adivaram, Kozhikode",
+    "shopPhone": "9846697609",
+    "routeId": "route_6",
+    "routeName": "Thamarassery Hill Route",
+    "agentId": "user_agent_103",
+    "agentName": "Pradeep Kumar (Sales Agent)",
+    "agentUsername": "agent3",
+    "status": "BILLED",
+    "cancelReason": null,
+    "isGst": false,
+    "gstRate": 0,
+    "gstNumber": "",
+    "subtotalAmount": 5545.0,
+    "discountAmount": 20,
+    "gstAmount": 0.0,
+    "totalAmount": 5545.0,
+    "hasShortageItems": false,
+    "shortageItemsCount": 0,
+    "items": [
+      {
+        "productId": "prod_food_4",
+        "productName": "Pure Coconut Oil Special (1L)",
+        "quantity": 7,
+        "originalPrice": 220.0,
+        "unitPrice": 220.0,
+        "discountPerUnit": 0,
+        "subtotal": 1540.0,
+        "isShortage": false
+      },
+      {
+        "productId": "prod_food_6",
+        "productName": "Kerala Spicy Mixture (500g)",
+        "quantity": 2,
+        "originalPrice": 125.0,
+        "unitPrice": 115.0,
+        "discountPerUnit": 10,
+        "subtotal": 230.0,
+        "isShortage": false
+      },
+      {
+        "productId": "prod_food_5",
+        "productName": "Malabar Special Banana Chips (500g)",
+        "quantity": 9,
+        "originalPrice": 155.0,
+        "unitPrice": 155.0,
+        "discountPerUnit": 0,
+        "subtotal": 1395.0,
+        "isShortage": false
+      },
+      {
+        "productId": "prod_food_8",
+        "productName": "Kashmiri Chilli Powder (1 Kg)",
+        "quantity": 7,
+        "originalPrice": 340.0,
+        "unitPrice": 340.0,
+        "discountPerUnit": 0,
+        "subtotal": 2380.0,
+        "isShortage": false
+      }
+    ],
+    "createdAt": "2026-08-15T10:35:00.000Z",
+    "billedAt": "2026-08-15T17:30:00.000Z",
+    "billedBy": "Anjali P (Billing Desk)"
+  },
+  {
+    "id": "ord_1132",
+    "invoiceNumber": "INV-2026-1132",
+    "shopId": "shop_1",
+    "shopName": "Royal Bakers & Cool Bar",
+    "shopAddress": "Palayam, Kozhikode",
+    "shopPhone": "9846384043",
+    "routeId": "route_1",
+    "routeName": "Calicut City Route",
+    "agentId": "user_agent_103",
+    "agentName": "Pradeep Kumar (Sales Agent)",
+    "agentUsername": "agent3",
+    "status": "BILLED",
+    "cancelReason": null,
+    "isGst": false,
+    "gstRate": 0,
+    "gstNumber": "",
+    "subtotalAmount": 5315.0,
+    "discountAmount": 0,
+    "gstAmount": 0.0,
+    "totalAmount": 5315.0,
+    "hasShortageItems": false,
+    "shortageItemsCount": 0,
+    "items": [
+      {
+        "productId": "prod_food_2",
+        "productName": "Chakki Fresh Wheat Atta (10 Kg)",
+        "quantity": 9,
+        "originalPrice": 395.0,
+        "unitPrice": 395.0,
+        "discountPerUnit": 0,
+        "subtotal": 3555.0,
+        "isShortage": false
+      },
+      {
+        "productId": "prod_food_4",
+        "productName": "Pure Coconut Oil Special (1L)",
+        "quantity": 8,
+        "originalPrice": 220.0,
+        "unitPrice": 220.0,
+        "discountPerUnit": 0,
+        "subtotal": 1760.0,
+        "isShortage": false
+      }
+    ],
+    "createdAt": "2026-08-15T14:54:00.000Z",
+    "billedAt": "2026-08-15T17:30:00.000Z",
+    "billedBy": "Anjali P (Billing Desk)"
+  },
+  {
+    "id": "ord_1133",
+    "invoiceNumber": "INV-2026-1133",
+    "shopId": "shop_57",
+    "shopName": "Puthiyangadi Beach Mart",
+    "shopAddress": "Puthiyangadi, Kozhikode",
+    "shopPhone": "9846150549",
+    "routeId": "route_10",
+    "routeName": "Nadakkavu - Kannur Road Route",
+    "agentId": "user_agent_106",
+    "agentName": "Nikhil Raj (Sales Agent)",
+    "agentUsername": "agent6",
+    "status": "BILLED",
+    "cancelReason": null,
+    "isGst": true,
+    "gstRate": 18,
+    "gstNumber": "32AABCS9998B1Z8",
+    "subtotalAmount": 6030.0,
+    "discountAmount": 335,
+    "gstAmount": 1085.4,
+    "totalAmount": 7115.4,
+    "hasShortageItems": true,
+    "shortageItemsCount": 1,
+    "items": [
+      {
+        "productId": "prod_food_10",
+        "productName": "Roasted Cashew Nuts W320 (500g)",
+        "quantity": 11,
+        "originalPrice": 460.0,
+        "unitPrice": 450.0,
+        "discountPerUnit": 10,
+        "subtotal": 4950.0,
+        "isShortage": true
+      },
+      {
+        "productId": "prod_clean_2",
+        "productName": "Dishwash Gel Lemon Fresh (1 Litre)",
+        "quantity": 9,
+        "originalPrice": 145.0,
+        "unitPrice": 120.0,
+        "discountPerUnit": 25,
+        "subtotal": 1080.0,
+        "isShortage": false
+      }
+    ],
+    "createdAt": "2026-08-15T13:54:00.000Z",
+    "billedAt": "2026-08-15T17:30:00.000Z",
+    "billedBy": "Anjali P (Billing Desk)"
+  },
+  {
+    "id": "ord_1134",
+    "invoiceNumber": "INV-2026-1134",
+    "shopId": "shop_49",
+    "shopName": "Koduvally Gold Market Grocery",
+    "shopAddress": "Eranhikkal, Kozhikode",
+    "shopPhone": "9846754810",
+    "routeId": "route_9",
+    "routeName": "Koduvally Gold Market Route",
+    "agentId": "user_agent_105",
+    "agentName": "Manoj V (Sales Agent)",
+    "agentUsername": "agent5",
+    "status": "BILLED",
+    "cancelReason": null,
+    "isGst": true,
+    "gstRate": 18,
+    "gstNumber": "32AABCS9281B1Z4",
+    "subtotalAmount": 5617.0,
+    "discountAmount": 175,
+    "gstAmount": 1011.06,
+    "totalAmount": 6628.06,
+    "hasShortageItems": false,
+    "shortageItemsCount": 0,
+    "items": [
+      {
+        "productId": "prod_food_3",
+        "productName": "Refined Sunflower Cooking Oil (1L)",
+        "quantity": 9,
+        "originalPrice": 138.0,
+        "unitPrice": 138.0,
+        "discountPerUnit": 0,
+        "subtotal": 1242.0,
+        "isShortage": false
+      },
+      {
+        "productId": "prod_clean_7",
+        "productName": "Spin Mop with Stainless Bucket",
+        "quantity": 7,
+        "originalPrice": 650.0,
+        "unitPrice": 625.0,
+        "discountPerUnit": 25,
+        "subtotal": 4375.0,
+        "isShortage": false
+      }
+    ],
+    "createdAt": "2026-08-15T12:58:00.000Z",
+    "billedAt": "2026-08-15T17:30:00.000Z",
+    "billedBy": "Anjali P (Billing Desk)"
+  },
+  {
+    "id": "ord_1135",
+    "invoiceNumber": "INV-2026-1135",
+    "shopId": "shop_37",
+    "shopName": "Balussery Town Supermarket",
+    "shopAddress": "Atholi, Kozhikode",
+    "shopPhone": "9846345775",
+    "routeId": "route_7",
+    "routeName": "Balussery Route",
+    "agentId": "user_agent_105",
+    "agentName": "Manoj V (Sales Agent)",
+    "agentUsername": "agent5",
+    "status": "BILLED",
+    "cancelReason": null,
+    "isGst": true,
+    "gstRate": 18,
+    "gstNumber": "32AABCS7806B1Z8",
+    "subtotalAmount": 10146.0,
+    "discountAmount": 525,
+    "gstAmount": 1826.28,
+    "totalAmount": 11972.28,
+    "hasShortageItems": false,
+    "shortageItemsCount": 0,
+    "items": [
+      {
+        "productId": "prod_clean_7",
+        "productName": "Spin Mop with Stainless Bucket",
+        "quantity": 12,
+        "originalPrice": 650.0,
+        "unitPrice": 625.0,
+        "discountPerUnit": 25,
+        "subtotal": 7500.0,
+        "isShortage": false
+      },
+      {
+        "productId": "prod_clean_5",
+        "productName": "Glass & Shiny Surface Cleaner (500ml)",
+        "quantity": 9,
+        "originalPrice": 99.0,
+        "unitPrice": 74.0,
+        "discountPerUnit": 25,
+        "subtotal": 666.0,
+        "isShortage": false
+      },
+      {
+        "productId": "prod_food_4",
+        "productName": "Pure Coconut Oil Special (1L)",
+        "quantity": 9,
+        "originalPrice": 220.0,
+        "unitPrice": 220.0,
+        "discountPerUnit": 0,
+        "subtotal": 1980.0,
+        "isShortage": false
+      }
+    ],
+    "createdAt": "2026-08-05T11:20:00.000Z",
+    "billedAt": "2026-08-05T17:30:00.000Z",
+    "billedBy": "Anjali P (Billing Desk)"
+  },
+  {
+    "id": "ord_1136",
+    "invoiceNumber": "INV-2026-1136",
+    "shopId": "shop_37",
+    "shopName": "Balussery Town Supermarket",
+    "shopAddress": "Atholi, Kozhikode",
+    "shopPhone": "9846345775",
+    "routeId": "route_7",
+    "routeName": "Balussery Route",
+    "agentId": "user_agent_101",
+    "agentName": "Rahul K (Sales Agent)",
+    "agentUsername": "agent1",
+    "status": "BILLED",
+    "cancelReason": null,
+    "isGst": false,
+    "gstRate": 0,
+    "gstNumber": "",
+    "subtotalAmount": 15690.0,
+    "discountAmount": 370,
+    "gstAmount": 0.0,
+    "totalAmount": 15690.0,
+    "hasShortageItems": true,
+    "shortageItemsCount": 1,
+    "items": [
+      {
+        "productId": "prod_food_10",
+        "productName": "Roasted Cashew Nuts W320 (500g)",
+        "quantity": 15,
+        "originalPrice": 460.0,
+        "unitPrice": 450.0,
+        "discountPerUnit": 10,
+        "subtotal": 6750.0,
+        "isShortage": true
+      },
+      {
+        "productId": "prod_food_1",
+        "productName": "Premium Basmati Rice (5 Kg)",
+        "quantity": 11,
+        "originalPrice": 450.0,
+        "unitPrice": 430.0,
+        "discountPerUnit": 20,
+        "subtotal": 4730.0,
+        "isShortage": false
+      },
+      {
+        "productId": "prod_clean_3",
+        "productName": "Pine Disinfectant Floor Cleaner (5L)",
+        "quantity": 7,
+        "originalPrice": 380.0,
+        "unitPrice": 380.0,
+        "discountPerUnit": 0,
+        "subtotal": 2660.0,
+        "isShortage": false
+      },
+      {
+        "productId": "prod_food_5",
+        "productName": "Malabar Special Banana Chips (500g)",
+        "quantity": 10,
+        "originalPrice": 155.0,
+        "unitPrice": 155.0,
+        "discountPerUnit": 0,
+        "subtotal": 1550.0,
+        "isShortage": false
+      }
+    ],
+    "createdAt": "2026-08-05T17:39:00.000Z",
+    "billedAt": "2026-08-05T17:30:00.000Z",
+    "billedBy": "Anjali P (Billing Desk)"
+  },
+  {
+    "id": "ord_1137",
+    "invoiceNumber": "INV-2026-1137",
+    "shopId": "shop_5",
+    "shopName": "Malabar Spices & Dryfruits",
+    "shopAddress": "Palayam, Kozhikode",
+    "shopPhone": "9846490301",
+    "routeId": "route_1",
+    "routeName": "Calicut City Route",
+    "agentId": "user_agent_104",
+    "agentName": "Arun Kumar (Sales Agent)",
+    "agentUsername": "agent4",
+    "status": "BILLED",
+    "cancelReason": null,
+    "isGst": false,
+    "gstRate": 0,
+    "gstNumber": "",
+    "subtotalAmount": 2795.0,
+    "discountAmount": 0,
+    "gstAmount": 0.0,
+    "totalAmount": 2795.0,
+    "hasShortageItems": false,
+    "shortageItemsCount": 0,
+    "items": [
+      {
+        "productId": "prod_food_6",
+        "productName": "Kerala Spicy Mixture (500g)",
+        "quantity": 7,
+        "originalPrice": 125.0,
+        "unitPrice": 125.0,
+        "discountPerUnit": 0,
+        "subtotal": 875.0,
+        "isShortage": false
+      },
+      {
+        "productId": "prod_food_5",
+        "productName": "Malabar Special Banana Chips (500g)",
+        "quantity": 8,
+        "originalPrice": 155.0,
+        "unitPrice": 155.0,
+        "discountPerUnit": 0,
+        "subtotal": 1240.0,
+        "isShortage": false
+      },
+      {
+        "productId": "prod_clean_4",
+        "productName": "Toilet Bowl Power Cleaner (500ml)",
+        "quantity": 8,
+        "originalPrice": 85.0,
+        "unitPrice": 85.0,
+        "discountPerUnit": 0,
+        "subtotal": 680.0,
+        "isShortage": false
+      }
+    ],
+    "createdAt": "2026-08-05T09:28:00.000Z",
+    "billedAt": "2026-08-05T17:30:00.000Z",
+    "billedBy": "Anjali P (Billing Desk)"
+  },
+  {
+    "id": "ord_1138",
+    "invoiceNumber": "INV-2026-1138",
+    "shopId": "shop_43",
+    "shopName": "Kunnamangalam Metro Mart",
+    "shopAddress": "Chevayur, Kozhikode",
+    "shopPhone": "9846732556",
+    "routeId": "route_8",
+    "routeName": "Kunnamangalam Metro Route",
+    "agentId": "user_agent_105",
+    "agentName": "Manoj V (Sales Agent)",
+    "agentUsername": "agent5",
+    "status": "BILLED",
+    "cancelReason": null,
+    "isGst": false,
+    "gstRate": 0,
+    "gstNumber": "",
+    "subtotalAmount": 6180.0,
+    "discountAmount": 175,
+    "gstAmount": 0.0,
+    "totalAmount": 6180.0,
+    "hasShortageItems": false,
+    "shortageItemsCount": 0,
+    "items": [
+      {
+        "productId": "prod_food_4",
+        "productName": "Pure Coconut Oil Special (1L)",
+        "quantity": 10,
+        "originalPrice": 220.0,
+        "unitPrice": 210.0,
+        "discountPerUnit": 10,
+        "subtotal": 2100.0,
+        "isShortage": false
+      },
+      {
+        "productId": "prod_food_6",
+        "productName": "Kerala Spicy Mixture (500g)",
+        "quantity": 15,
+        "originalPrice": 125.0,
+        "unitPrice": 120.0,
+        "discountPerUnit": 5,
+        "subtotal": 1800.0,
+        "isShortage": false
+      },
+      {
+        "productId": "prod_clean_3",
+        "productName": "Pine Disinfectant Floor Cleaner (5L)",
+        "quantity": 6,
+        "originalPrice": 380.0,
+        "unitPrice": 380.0,
+        "discountPerUnit": 0,
+        "subtotal": 2280.0,
+        "isShortage": false
+      }
+    ],
+    "createdAt": "2026-08-05T11:51:00.000Z",
+    "billedAt": "2026-08-05T17:30:00.000Z",
+    "billedBy": "Anjali P (Billing Desk)"
   }
 ];
 
 const DEFAULT_SALARY_CONFIG = {
-  baseSalaries: {
-    SUPER_ADMIN: 50000,
-    BILLING_STAFF: 28000,
-    FIELD_AGENT: 20000
+  "baseSalaries": {
+    "SUPER_ADMIN": 50000,
+    "BILLING_STAFF": 28000,
+    "FIELD_AGENT": 20000
   },
-  tiers: [
-    { minSales: 200000, incentiveAmount: 15000, label: "Elite Achiever (> ₹2,00,000)" },
-    { minSales: 120000, incentiveAmount: 8000,  label: "Star Performer (> ₹1,20,000)" },
-    { minSales: 75000,  incentiveAmount: 4500,  label: "Target Achiever (> ₹75,000)" },
-    { minSales: 50000,  incentiveAmount: 2500,  label: "Rising Performer (> ₹50,000)" }
+  "tiers": [
+    {
+      "minSales": 200000,
+      "incentiveAmount": 15000,
+      "label": "Tier 4: Elite (> \u20b92.0L)"
+    },
+    {
+      "minSales": 120000,
+      "incentiveAmount": 8000,
+      "label": "Tier 3: Gold (> \u20b91.2L)"
+    },
+    {
+      "minSales": 75000,
+      "incentiveAmount": 4500,
+      "label": "Tier 2: Silver (> \u20b975k)"
+    },
+    {
+      "minSales": 50000,
+      "incentiveAmount": 2500,
+      "label": "Tier 1: Bronze (> \u20b950k)"
+    }
   ]
 };
+
 
 class AppState {
   constructor() {
@@ -7502,25 +9469,30 @@ class AppState {
     this.stockLogs = [];
     this.rejections = [];
     this.salaryConfig = DEFAULT_SALARY_CONFIG;
+    this.vouchers = [];
+    this.suppliers = [];
+    this.purchases = [];
+    this.salesReturns = [];
+    this.purchaseOrders = [];
+    this.purchaseReturns = [];
+    this.myMenu = [];
+    this.activeBranch = "Trivandrum";
     this.listeners = [];
   }
 
   async init() {
-    // Attempt to restore user session
     const savedUser = localStorage.getItem("current_user_session");
     if (savedUser) {
-      this.currentUser = JSON.parse(savedUser);
+      try { this.currentUser = JSON.parse(savedUser); } catch (e) {}
     }
 
-    // Check seed version to automatically load our rich 10-routes, 60-shops, 138-orders dataset
-    const SEED_VERSION = "v3_rich_oct24";
+    const SEED_VERSION = "v5_spanish_trading_erp";
     const currentVersion = localStorage.getItem("route_sales_crm_seed_ver");
     if (currentVersion !== SEED_VERSION) {
       console.log("Upgrading database seed to " + SEED_VERSION);
       await this.resetToDemoData(false);
       localStorage.setItem("route_sales_crm_seed_ver", SEED_VERSION);
     } else {
-      // Load data from StorageService (Firebase or local fallback)
       this.users = await window.storageService.getCollection("users", SEED_USERS);
       this.routes = await window.storageService.getCollection("routes", SEED_ROUTES);
       this.shops = await window.storageService.getCollection("shops", SEED_SHOPS);
@@ -7533,32 +9505,14 @@ class AppState {
       if (savedSalary) {
         try { this.salaryConfig = JSON.parse(savedSalary); } catch (e) { this.salaryConfig = DEFAULT_SALARY_CONFIG; }
       }
-    }
-
-    // Auto-migrate any old Malayalam seed names to English for existing cached data
-    this.normalizeDataToEnglish();
-
-    // Ensure all SEED_PRODUCTS exist in this.products and have sku, distributor, icon
-    let updatedProducts = false;
-    for (const seedP of SEED_PRODUCTS) {
-      const existing = this.products.find(p => p.id === seedP.id);
-      if (!existing) {
-        this.products.push(seedP);
-        updatedProducts = true;
-      } else {
-        if (!existing.sku) { existing.sku = seedP.sku; updatedProducts = true; }
-        if (!existing.distributor) { existing.distributor = seedP.distributor; updatedProducts = true; }
-        if (!existing.icon) { existing.icon = seedP.icon; updatedProducts = true; }
+      if (typeof this.ensureErpData === "function") {
+        await this.ensureErpData(false);
       }
-    }
-    if (updatedProducts) {
-      await window.storageService.saveCollection("products", this.products);
     }
 
     this.notify();
   }
 
-  // Reset or reload full demo dataset
   async resetToDemoData(shouldNotify = true) {
     this.users = JSON.parse(JSON.stringify(SEED_USERS));
     this.routes = JSON.parse(JSON.stringify(SEED_ROUTES));
@@ -7568,6 +9522,10 @@ class AppState {
     this.stockLogs = JSON.parse(JSON.stringify(SEED_STOCK_LOGS));
     this.rejections = JSON.parse(JSON.stringify(SEED_REJECTIONS));
     this.salaryConfig = JSON.parse(JSON.stringify(DEFAULT_SALARY_CONFIG));
+
+    if (typeof this.ensureErpData === "function") {
+      await this.ensureErpData(true);
+    }
 
     await window.storageService.saveCollection("users", this.users);
     await window.storageService.saveCollection("routes", this.routes);
@@ -7580,68 +9538,6 @@ class AppState {
 
     if (shouldNotify) {
       this.notify();
-    }
-  }
-
-  normalizeDataToEnglish() {
-    const productNameMap = {
-      "മലബാർ ചിപ്സ് (സ്പെഷ്യൽ വറുത്തത്)": "Malabar Banana Chips (Special)",
-      "കേരള മിക്സ്ചർ (പ്രീമിയം ഹോട്ട്)": "Kerala Spicy Mixture (Premium)",
-      "കോക്കനട്ട് കുക്കീസ് ബിസ്കറ്റ്": "Coconut Cookies Biscuit",
-      "റോസ്റ്റഡ് കാഷ്യൂനട്ട് (കശുവണ്ടി)": "Roasted Cashew Nuts",
-      "പൈനാപ്പിൾ ഹൽവ (Calicut Halwa)": "Pineapple Halwa (Calicut Special)",
-      "ബട്ടർ റസ്ക് (ക്രിസ്പി)": "Crispy Butter Rusk"
-    };
-
-    const categoryMap = {
-      "സ്നാക്സ് (Snacks)": "Snacks",
-      "ബേക്കറി (Bakery)": "Bakery",
-      "നട്ട്സ് (Nuts & Dry Fruits)": "Nuts & Dry Fruits",
-      "സ്വീറ്റ്സ് (Sweets)": "Sweets",
-      "General (ജനറൽ)": "General"
-    };
-
-    let pDirty = false;
-    this.products.forEach(p => {
-      if (productNameMap[p.name]) {
-        p.name = productNameMap[p.name];
-        pDirty = true;
-      }
-      if (categoryMap[p.category]) {
-        p.category = categoryMap[p.category];
-        pDirty = true;
-      }
-    });
-    if (pDirty) window.storageService.saveCollection("products", this.products);
-
-    let rDirty = false;
-    this.routes.forEach(r => {
-      if (r.name.includes("കോഴിക്കോട് സിറ്റി")) { r.name = "Calicut City Route"; rDirty = true; }
-      if (r.name.includes("കൊയിലാണ്ടി")) { r.name = "Koyilandy Route"; rDirty = true; }
-      if (r.name.includes("ഫറോക്ക്")) { r.name = "Feroke - Ramanattukara Route"; rDirty = true; }
-    });
-    if (rDirty) window.storageService.saveCollection("routes", this.routes);
-
-    let sDirty = false;
-    this.shops.forEach(s => {
-      if (s.name.includes("റോയൽ ബേക്കേഴ്സ്")) { s.name = "Royal Bakers & Cool Bar"; sDirty = true; }
-      if (s.name.includes("ഗ്രീൻ സ്റ്റോഴ്സ്")) { s.name = "Green Stores Provision"; sDirty = true; }
-      if (s.name.includes("കോസ്റ്റൽ")) { s.name = "Coastal Hypermarket"; sDirty = true; }
-    });
-    if (sDirty) window.storageService.saveCollection("shops", this.shops);
-
-    let uDirty = false;
-    this.users.forEach(u => {
-      if (u.fullName.includes("സൂപ്പർ അഡ്മിൻ")) { u.fullName = "Super Admin"; uDirty = true; }
-      if (u.fullName.includes("രാഹുൽ")) { u.fullName = "Rahul K (Sales Agent)"; uDirty = true; }
-      if (u.fullName.includes("സുജിത്ത്")) { u.fullName = "Sujith M (Sales Agent)"; uDirty = true; }
-      if (u.fullName.includes("അഞ്ജലി")) { u.fullName = "Anjali P (Billing & Accounts)"; uDirty = true; }
-    });
-    if (uDirty) window.storageService.saveCollection("users", this.users);
-
-    if (this.currentUser && this.currentUser.fullName.includes("സൂപ്പർ അഡ്മിൻ")) {
-      this.currentUser.fullName = "Super Admin";
-      localStorage.setItem("current_user_session", JSON.stringify(this.currentUser));
     }
   }
 
@@ -7683,7 +9579,7 @@ class AppState {
     this.notify();
   }
 
-  // Super Admin: Create new Staff / Employee
+  // Staff Management (CRUD + Bulk Delete + Details)
   async createUser({ username, password, fullName, role, phone, baseSalary }) {
     if (this.users.some(u => u.username.toLowerCase() === username.trim().toLowerCase())) {
       throw new Error("This username is already taken. Please choose another.");
@@ -7693,7 +9589,7 @@ class AppState {
       username: username.trim(),
       password: password.trim(),
       fullName: fullName.trim(),
-      role, // 'FIELD_AGENT' or 'BILLING_STAFF' or 'SUPER_ADMIN'
+      role,
       phone: phone || "",
       baseSalary: parseFloat(baseSalary) || this.salaryConfig.baseSalaries[role] || 20000,
       isActive: true,
@@ -7705,6 +9601,38 @@ class AppState {
     return newUser;
   }
 
+  async updateUser(userId, data) {
+    const user = this.users.find(u => u.id === userId);
+    if (!user) throw new Error("Staff account not found.");
+    if (data.fullName) user.fullName = data.fullName.trim();
+    if (data.phone !== undefined) user.phone = data.phone.trim();
+    if (data.role && user.role !== "SUPER_ADMIN") user.role = data.role;
+    if (data.baseSalary) user.baseSalary = parseFloat(data.baseSalary) || user.baseSalary;
+    if (data.password && data.password.trim()) user.password = data.password.trim();
+    
+    await window.storageService.setItem("users", user);
+    this.notify();
+    return user;
+  }
+
+  async deleteUser(userId) {
+    const user = this.users.find(u => u.id === userId);
+    if (!user) return;
+    if (user.role === "SUPER_ADMIN") {
+      throw new Error("Cannot delete master Super Admin account.");
+    }
+    this.users = this.users.filter(u => u.id !== userId);
+    await window.storageService.saveCollection("users", this.users);
+    this.notify();
+  }
+
+  async bulkDeleteUsers(userIds) {
+    const idsSet = new Set(userIds);
+    this.users = this.users.filter(u => !(idsSet.has(u.id) && u.role !== "SUPER_ADMIN"));
+    await window.storageService.saveCollection("users", this.users);
+    this.notify();
+  }
+
   async toggleUserStatus(userId) {
     const user = this.users.find(u => u.id === userId);
     if (user && user.role !== "SUPER_ADMIN") {
@@ -7712,6 +9640,84 @@ class AppState {
       await window.storageService.setItem("users", user);
       this.notify();
     }
+  }
+
+  // Get Detailed Staff Profile, Calendar Attendance & Daily Collections
+  getStaffDetails(userId, targetYear = new Date().getFullYear(), targetMonth = new Date().getMonth()) {
+    const user = this.users.find(u => u.id === userId);
+    if (!user) return null;
+
+    const staffOrders = this.orders.filter(o => o.agentId === userId && o.status !== "CANCELLED");
+    const totalSales = staffOrders.reduce((sum, o) => sum + (o.totalAmount || 0), 0);
+    const totalDiscounts = staffOrders.reduce((sum, o) => sum + (o.discountAmount || 0), 0);
+    const uniqueShops = new Set(staffOrders.map(o => o.shopId)).size;
+
+    // Daily log grouped by date
+    const dailyMap = {};
+    for (const ord of staffOrders) {
+      const d = ord.createdAt.split("T")[0];
+      const ordDate = new Date(ord.createdAt);
+      if (ordDate.getFullYear() === targetYear && ordDate.getMonth() === targetMonth) {
+        if (!dailyMap[d]) {
+          dailyMap[d] = {
+            date: d,
+            ordersCount: 0,
+            salesAmount: 0,
+            discountsGiven: 0,
+            shops: new Set(),
+            orders: []
+          };
+        }
+        dailyMap[d].ordersCount++;
+        dailyMap[d].salesAmount += (ord.totalAmount || 0);
+        dailyMap[d].discountsGiven += (ord.discountAmount || 0);
+        dailyMap[d].shops.add(ord.shopName);
+        dailyMap[d].orders.push(ord);
+      }
+    }
+
+    const dailyLog = Object.values(dailyMap).map(d => ({
+      ...d,
+      outletsVisited: d.shops.size
+    })).sort((a, b) => b.date.localeCompare(a.date));
+
+    // Calendar matrix for the month
+    const daysInMonth = new Date(targetYear, targetMonth + 1, 0).getDate();
+    const firstDayIndex = new Date(targetYear, targetMonth, 1).getDay(); // 0 is Sunday
+    const calendarDays = [];
+
+    // Empty lead cells
+    for (let i = 0; i < firstDayIndex; i++) {
+      calendarDays.push({ dayNumber: null, isCurrentMonth: false });
+    }
+
+    // Days of month
+    for (let day = 1; day <= daysInMonth; day++) {
+      const dateStr = `${targetYear}-${String(targetMonth + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+      const log = dailyMap[dateStr];
+      calendarDays.push({
+        dayNumber: day,
+        dateStr,
+        isCurrentMonth: true,
+        hasWork: Boolean(log),
+        salesAmount: log ? log.salesAmount : 0,
+        ordersCount: log ? log.ordersCount : 0,
+        discountsGiven: log ? log.discountsGiven : 0
+      });
+    }
+
+    return {
+      user,
+      totalSales,
+      ordersCount: staffOrders.length,
+      totalDiscounts,
+      uniqueShops,
+      dailyLog,
+      calendarDays,
+      targetYear,
+      targetMonth,
+      monthName: new Date(targetYear, targetMonth, 1).toLocaleString('default', { month: 'long', year: 'numeric' })
+    };
   }
 
   // Routes Management
@@ -7727,7 +9733,67 @@ class AppState {
     return newRoute;
   }
 
-  // Shops Management (with Geolocation)
+  async updateRoute(routeId, data) {
+    const route = this.routes.find(r => r.id === routeId);
+    if (!route) throw new Error("Route not found.");
+    if (data.name) route.name = data.name.trim();
+    if (data.area !== undefined) route.area = data.area.trim();
+    await window.storageService.setItem("routes", route);
+    this.notify();
+    return route;
+  }
+
+  async deleteRoute(routeId) {
+    this.routes = this.routes.filter(r => r.id !== routeId);
+    await window.storageService.saveCollection("routes", this.routes);
+    this.notify();
+  }
+
+  // Get Route Outlets Status on a specific date (Active vs Missing / Skipped Outlets)
+  getRouteOutletsStatus(routeId = "ALL", targetDate = new Date().toISOString().split("T")[0]) {
+    const targetShops = routeId === "ALL" ? this.shops : this.shops.filter(s => s.routeId === routeId);
+    const dayOrders = this.orders.filter(o => o.createdAt.startsWith(targetDate) && o.status !== "CANCELLED");
+
+    const activeShopIds = new Set(dayOrders.map(o => o.shopId));
+    const shopSalesMap = {};
+    for (const ord of dayOrders) {
+      shopSalesMap[ord.shopId] = (shopSalesMap[ord.shopId] || 0) + (ord.totalAmount || 0);
+    }
+
+    const allShops = targetShops.map(s => {
+      const routeObj = this.routes.find(r => r.id === s.routeId);
+      const hasOrder = activeShopIds.has(s.id);
+      return {
+        ...s,
+        routeName: routeObj ? routeObj.name : 'Route',
+        hasOrder,
+        daySales: shopSalesMap[s.id] || 0
+      };
+    });
+
+    const activeShops = allShops.filter(s => s.hasOrder);
+    const missingShops = allShops.filter(s => !s.hasOrder);
+    const routeTotalSales = activeShops.reduce((sum, s) => sum + s.daySales, 0);
+
+    const selectedRouteObj = routeId === "ALL" ? { name: "All Delivery Routes", area: "Entire Territory" } : this.routes.find(r => r.id === routeId);
+
+    return {
+      route: selectedRouteObj,
+      routeName: selectedRouteObj ? selectedRouteObj.name : 'All Routes',
+      targetDate,
+      allShops,
+      activeShops,
+      missingShops,
+      routeTotalSales,
+      totalRouteSales: routeTotalSales,
+      totalShops: allShops.length,
+      totalCount: allShops.length,
+      activeCount: activeShops.length,
+      missingCount: missingShops.length
+    };
+  }
+
+  // Shops Management (CRUD + Bulk Delete + Detailed History)
   async createShop({ routeId, name, ownerName, phone, address, latitude, longitude }) {
     const newShop = {
       id: `shop_${Date.now()}`,
@@ -7747,18 +9813,80 @@ class AppState {
     return newShop;
   }
 
-  // Product & Inventory Management
-  async addProduct({ name, category, unit, price, currentStock, minAlertLevel, sku, distributor, icon }) {
-    const stockVal = parseInt(currentStock, 10) || 0;
+  async updateShop(shopId, data) {
+    const shop = this.shops.find(s => s.id === shopId);
+    if (!shop) throw new Error("Store not found.");
+    if (data.name) shop.name = data.name.trim();
+    if (data.ownerName !== undefined) shop.ownerName = data.ownerName.trim();
+    if (data.phone !== undefined) shop.phone = data.phone.trim();
+    if (data.address !== undefined) shop.address = data.address.trim();
+    if (data.routeId) shop.routeId = data.routeId;
+    if (data.latitude !== undefined) shop.latitude = data.latitude;
+    if (data.longitude !== undefined) shop.longitude = data.longitude;
+
+    await window.storageService.setItem("shops", shop);
+    this.notify();
+    return shop;
+  }
+
+  async deleteShop(shopId) {
+    this.shops = this.shops.filter(s => s.id !== shopId);
+    await window.storageService.saveCollection("shops", this.shops);
+    this.notify();
+  }
+
+  async bulkDeleteShops(shopIds) {
+    const idsSet = new Set(shopIds);
+    this.shops = this.shops.filter(s => !idsSet.has(s.id));
+    await window.storageService.saveCollection("shops", this.shops);
+    this.notify();
+  }
+
+  getShopDetails(shopId) {
+    const shop = this.shops.find(s => s.id === shopId);
+    if (!shop) return null;
+    const route = this.routes.find(r => r.id === shop.routeId);
+    const shopOrders = this.orders.filter(o => o.shopId === shopId && o.status !== "CANCELLED");
+    const totalSales = shopOrders.reduce((sum, o) => sum + (o.totalAmount || 0), 0);
+
+    return {
+      shop,
+      route,
+      orders: shopOrders,
+      ordersCount: shopOrders.length,
+      totalSales,
+      lastOrder: shopOrders.length > 0 ? shopOrders[0] : null
+    };
+  }
+
+  // Products Management (CRUD + Bulk Delete + Cost & Margin + ERP Stock Fields)
+  async addProduct({ name, category, unit, costPrice, price, currentStock, minAlertLevel, sku, distributor, gstRate, icon, barcode, hsn, brand, godown, materialType, openingStock, openingStockRate, mrp, wholesalePrice }) {
+    const stockVal = parseFloat(currentStock) || 0;
     const randomHex = Math.random().toString(36).substring(2, 4).toUpperCase();
+    const costVal = parseFloat(costPrice) || (parseFloat(price) * 0.8) || 0;
+    const openStockVal = openingStock !== undefined && openingStock !== "" ? parseFloat(openingStock) : stockVal;
+    const openRateVal = openingStockRate !== undefined && openingStockRate !== "" ? parseFloat(openingStockRate) : costVal;
+    const salePrice = parseFloat(price) || 0;
     const newProduct = {
       id: `prod_${Date.now()}`,
-      sku: sku ? sku.trim() : `#F012214${randomHex}`,
+      sku: sku ? sku.trim() : `#FMCG-${randomHex}`,
+      barcode: barcode ? barcode.trim() : `Y${this.products.length + 1}`,
+      hsn: hsn ? hsn.trim() : (category === "Cleaning Products" ? "3402" : "2106"),
+      brand: brand ? brand.trim() : "Spanish Trading",
+      godown: godown ? godown.trim() : "Main Location",
+      materialType: materialType ? materialType.trim() : "Finished Goods",
       name: name.trim(),
-      category: category ? category.trim() : "Electronic",
-      distributor: distributor ? distributor.trim() : "Jojo Optima",
+      category: category ? category.trim() : "Food Products",
+      distributor: distributor ? distributor.trim() : "General FMCG Distributor",
       unit: unit || "Pcs",
-      price: parseFloat(price) || 0,
+      costPrice: costVal,
+      openingStock: openStockVal,
+      openingStockRate: openRateVal,
+      closingStockRate: costVal,
+      price: salePrice,
+      wholesalePrice: wholesalePrice !== undefined && wholesalePrice !== "" ? parseFloat(wholesalePrice) : salePrice,
+      mrp: mrp !== undefined && mrp !== "" ? parseFloat(mrp) : Math.round(salePrice * 1.18 * 100) / 100,
+      gstRate: gstRate !== undefined && gstRate !== "" ? parseFloat(gstRate) : 5,
       currentStock: stockVal,
       minAlertLevel: parseInt(minAlertLevel, 10) || 10,
       totalAddedStock: stockVal,
@@ -7768,72 +9896,54 @@ class AppState {
     this.products.unshift(newProduct);
 
     if (stockVal > 0) {
-      await this.recordStockIn(newProduct.id, stockVal, "Initial Inventory Inflow");
+      await this.recordStockIn(newProduct.id, stockVal, "Initial Stock Intake");
     }
     this.notify();
     return newProduct;
   }
 
-  getWarehouseMetrics(targetCapacity = 49816) {
-    const totalItems = this.products.reduce((acc, p) => acc + (parseInt(p.currentStock, 10) || 0), 0);
-    const usedPercentage = Math.min(100, Math.round((totalItems / targetCapacity) * 100));
-
-    const catCounts = {};
-    for (const p of this.products) {
-      const cat = p.category || "General";
-      catCounts[cat] = (catCounts[cat] || 0) + (parseInt(p.currentStock, 10) || 0);
+  async updateProduct(productId, data) {
+    const product = this.products.find(p => p.id === productId);
+    if (!product) throw new Error("Product not found in catalog.");
+    if (data.name) product.name = data.name.trim();
+    if (data.sku) product.sku = data.sku.trim();
+    if (data.barcode !== undefined) product.barcode = data.barcode.trim();
+    if (data.hsn !== undefined) product.hsn = data.hsn.trim();
+    if (data.brand !== undefined) product.brand = data.brand.trim();
+    if (data.godown !== undefined) product.godown = data.godown.trim();
+    if (data.materialType !== undefined) product.materialType = data.materialType.trim();
+    if (data.category) product.category = data.category.trim();
+    if (data.distributor) product.distributor = data.distributor.trim();
+    if (data.unit) product.unit = data.unit.trim();
+    if (data.costPrice !== undefined) {
+      product.costPrice = parseFloat(data.costPrice) || 0;
+      product.closingStockRate = product.costPrice;
     }
+    if (data.openingStock !== undefined && data.openingStock !== "") product.openingStock = parseFloat(data.openingStock) || 0;
+    if (data.openingStockRate !== undefined && data.openingStockRate !== "") product.openingStockRate = parseFloat(data.openingStockRate) || 0;
+    if (data.price !== undefined) product.price = parseFloat(data.price) || 0;
+    if (data.wholesalePrice !== undefined && data.wholesalePrice !== "") product.wholesalePrice = parseFloat(data.wholesalePrice) || 0;
+    if (data.mrp !== undefined && data.mrp !== "") product.mrp = parseFloat(data.mrp) || 0;
+    if (data.gstRate !== undefined) product.gstRate = parseFloat(data.gstRate) || 0;
+    if (data.minAlertLevel !== undefined) product.minAlertLevel = parseInt(data.minAlertLevel, 10) || 10;
+    if (data.currentStock !== undefined) product.currentStock = parseFloat(data.currentStock) || 0;
 
-    const homeLivingCount = catCounts["Home Living"] || 13250;
-    const electronicCount = catCounts["Electronic"] || 24112;
-
-    return {
-      totalItems,
-      targetCapacity,
-      usedPercentage: usedPercentage || 75,
-      homeLivingCount,
-      electronicCount,
-      catCounts
-    };
-  }
-
-  getRejectionsSummary() {
-    const total = this.rejections.reduce((acc, r) => acc + (parseInt(r.count, 10) || 0), 0);
-    const segments = this.rejections.map(r => {
-      const percentage = total > 0 ? Math.round((r.count / total) * 100) : 0;
-      return {
-        ...r,
-        percentage
-      };
-    });
-    return {
-      total: total || 210,
-      segments
-    };
-  }
-
-  async logRejection({ channel, count, reason, notes }) {
-    const qty = parseInt(count, 10) || 0;
-    if (qty <= 0) throw new Error("Please enter a valid quantity.");
-
-    let rej = this.rejections.find(r => r.channel.toLowerCase() === channel.toLowerCase());
-    if (rej) {
-      rej.count += qty;
-    } else {
-      rej = {
-        id: `rej_${Date.now()}`,
-        channel,
-        label: channel,
-        count: qty,
-        color: "teal",
-        description: reason || "Return"
-      };
-      this.rejections.push(rej);
-    }
-
-    await window.storageService.saveCollection("rejections", this.rejections);
+    await window.storageService.setItem("products", product);
     this.notify();
-    return rej;
+    return product;
+  }
+
+  async deleteProduct(productId) {
+    this.products = this.products.filter(p => p.id !== productId);
+    await window.storageService.saveCollection("products", this.products);
+    this.notify();
+  }
+
+  async bulkDeleteProducts(productIds) {
+    const idsSet = new Set(productIds);
+    this.products = this.products.filter(p => !idsSet.has(p.id));
+    await window.storageService.saveCollection("products", this.products);
+    this.notify();
   }
 
   async restockProduct(productId, quantityAdded, notes = "") {
@@ -7868,19 +9978,104 @@ class AppState {
     this.stockLogs.unshift(newLog);
   }
 
-  // Create Order with Route identification & GST options
-  async createOrder({ shopId, items, isGst = false, gstRate = 0, gstNumber = "" }) {
-    const shop = this.shops.find(s => s.id === shopId);
-    if (!shop) throw new Error("Store / Retail outlet not found.");
-    const route = this.routes.find(r => r.id === shop.routeId);
+  getWarehouseMetrics(targetCapacity = 30000) {
+    const totalItems = this.products.reduce((acc, p) => acc + (parseInt(p.currentStock, 10) || 0), 0);
+    const usedPercentage = Math.min(100, Math.round((totalItems / targetCapacity) * 100));
 
-    let subtotalAmount = 0;
+    const catCounts = {};
+    let totalCostValue = 0;
+    let totalWholesaleValue = 0;
+
+    for (const p of this.products) {
+      const cat = p.category || "General";
+      const stock = parseInt(p.currentStock, 10) || 0;
+      catCounts[cat] = (catCounts[cat] || 0) + stock;
+      totalCostValue += (p.costPrice || (p.price * 0.8)) * stock;
+      totalWholesaleValue += (p.price || 0) * stock;
+    }
+
+    const foodCount = catCounts["Food Products"] || 0;
+    const cleaningCount = catCounts["Cleaning Products"] || 0;
+
+    return {
+      totalItems,
+      targetCapacity,
+      usedPercentage: usedPercentage || 76,
+      foodCount,
+      cleaningCount,
+      catCounts,
+      totalCostValue,
+      totalWholesaleValue,
+      potentialProfit: totalWholesaleValue - totalCostValue
+    };
+  }
+
+  getRejectionsSummary() {
+    const total = this.rejections.reduce((acc, r) => acc + (parseInt(r.count, 10) || 0), 0);
+    const segments = this.rejections.map(r => {
+      const percentage = total > 0 ? Math.round((r.count / total) * 100) : 0;
+      return {
+        ...r,
+        percentage
+      };
+    });
+    return {
+      total: total || 185,
+      segments
+    };
+  }
+
+  async logRejection({ channel, count, reason, notes, productId }) {
+    const qty = parseInt(count, 10) || 1;
+    const existing = this.rejections.find(r => r.channel === channel || r.label === channel);
+    if (existing) {
+      existing.count = (parseInt(existing.count, 10) || 0) + qty;
+    } else {
+      this.rejections.push({
+        id: `rej_${Date.now()}`,
+        channel: channel || "Transit Damage",
+        label: channel || "Transit Damage",
+        count: qty,
+        color: "teal",
+        description: notes || reason || "Damaged or returned items"
+      });
+    }
+    await window.storageService.saveCollection("rejections", this.rejections);
+    this.notify();
+    return true;
+  }
+
+  // Create Order with Full ERP Billing Fields (B2B/B2C, GST Inc/Exc, Free Qty, Dis Amt/%, Cash/Bank/Credit, Vehicle, Godown, etc.)
+  async createOrder({
+    shopId, items, isGst = false, gstRate = 0, gstNumber = "",
+    billType, gstType, gstMode = "EXCLUDED", saleRateType = "Sale Rate",
+    refNo = "", billingName = "", billingPhone = "", billingAddress = "",
+    paymentMode = "Cash", bankName = "", bankAmount = null, cashAmount = null, creditAmount = null,
+    distance = "", vehicle = "KL21V2875", salesMan = "", packedBy = "", packingDetails = "",
+    remarks = "", printSize = "FULL", branch = "Trivandrum", invoiceDate = null, status = "PENDING",
+    extraDiscount = 0, additionalLedgerName = "", additionalLedgerAmount = 0,
+    collectedAmount = null, signature = ""
+  }) {
+    const shop = this.shops.find(s => s.id === shopId);
+    if (!shop && !billingName) throw new Error("Store / Retail outlet not found.");
+    const route = shop ? this.routes.find(r => r.id === shop.routeId) : null;
+
+    const resolvedGstType = (gstType || (isGst ? "b2b" : "b2c")).toLowerCase();
+    const resolvedBillType = billType || (resolvedGstType === "b2b" ? "TVM B2B" : "TVM B2C");
+    const effectiveIsGst = Boolean(isGst || resolvedGstType === "b2b" || gstMode === "INCLUDED");
+
+    let taxableTotal = 0;
+    let totalGstAmount = 0;
+    let totalLineDiscount = 0;
     let hasShortageItems = false;
     let shortageItemsCount = 0;
 
     const processedItems = items.map(item => {
       const product = this.products.find(p => p.id === item.productId);
-      const isShortage = Boolean(item.isShortage || (product && product.currentStock < item.quantity));
+      const qty = parseFloat(item.quantity) || 0;
+      const freeQty = parseFloat(item.freeQty) || 0;
+      const totalDeduct = qty + freeQty;
+      const isShortage = Boolean(item.isShortage || (product && product.currentStock < totalDeduct));
       if (isShortage) {
         hasShortageItems = true;
         shortageItemsCount++;
@@ -7888,68 +10083,345 @@ class AppState {
 
       if (product) {
         if (!isShortage) {
-          product.currentStock = Math.max(0, product.currentStock - item.quantity);
+          product.currentStock = Math.max(0, product.currentStock - totalDeduct);
         } else {
-          if (product.currentStock > 0) {
-            product.currentStock = 0;
-          }
+          product.currentStock = 0;
         }
       }
 
-      const itemPrice = product ? product.price : item.unitPrice;
-      const subtotal = itemPrice * item.quantity;
-      subtotalAmount += subtotal;
+      const origPrice = product ? product.price : (parseFloat(item.originalPrice) || parseFloat(item.unitPrice) || 0);
+      const unitPrice = item.unitPrice !== undefined && item.unitPrice !== "" ? parseFloat(item.unitPrice) : origPrice;
+      const itemGstRate = item.gstRate !== undefined && item.gstRate !== ""
+        ? parseFloat(item.gstRate)
+        : (effectiveIsGst ? (product ? (parseFloat(product.gstRate) || parseFloat(gstRate) || 18) : (parseFloat(gstRate) || 18)) : 0);
+
+      const grossLine = unitPrice * qty;
+      let disAmt = 0;
+      let disPct = 0;
+      if (item.disAmt !== undefined && item.disAmt !== "" && parseFloat(item.disAmt) > 0) {
+        disAmt = parseFloat(item.disAmt);
+        disPct = grossLine > 0 ? Math.round((disAmt / grossLine) * 10000) / 100 : 0;
+      } else if (item.disPct !== undefined && item.disPct !== "" && parseFloat(item.disPct) > 0) {
+        disPct = parseFloat(item.disPct);
+        disAmt = Math.round((grossLine * disPct / 100) * 100) / 100;
+      }
+      const priceOverrideDisc = Math.max(0, (origPrice - unitPrice) * qty);
+      const lineAfterDisc = Math.max(0, grossLine - disAmt);
+
+      let lineTaxable = lineAfterDisc;
+      let lineGstAmt = 0;
+      let lineTotal = lineAfterDisc;
+      if (effectiveIsGst && itemGstRate > 0) {
+        if (gstMode === "INCLUDED") {
+          lineTaxable = lineAfterDisc / (1 + itemGstRate / 100);
+          lineGstAmt = lineAfterDisc - lineTaxable;
+          lineTotal = lineAfterDisc;
+        } else {
+          lineTaxable = lineAfterDisc;
+          lineGstAmt = lineAfterDisc * (itemGstRate / 100);
+          lineTotal = lineAfterDisc + lineGstAmt;
+        }
+      }
+
+      lineTaxable = Math.round(lineTaxable * 100) / 100;
+      lineGstAmt = Math.round(lineGstAmt * 100) / 100;
+      lineTotal = Math.round(lineTotal * 100) / 100;
+
+      taxableTotal += lineTaxable;
+      totalGstAmount += lineGstAmt;
+      totalLineDiscount += (disAmt + priceOverrideDisc);
 
       return {
         productId: item.productId,
         productName: product ? product.name : item.productName,
-        quantity: item.quantity,
-        unitPrice: itemPrice,
-        subtotal,
+        barcode: product ? (product.barcode || "") : (item.barcode || ""),
+        godown: item.godown || (product ? product.godown : "Main Location"),
+        quantity: qty,
+        freeQty,
+        unit: item.unit || (product ? product.unit : "Pcs"),
+        gstRate: itemGstRate,
+        originalPrice: origPrice,
+        unitPrice,
+        disAmt: Math.round(disAmt * 100) / 100,
+        disPct,
+        gstAmt: lineGstAmt,
+        discountPerUnit: Math.max(0, origPrice - unitPrice),
+        subtotal: lineTotal,
+        taxableAmount: lineTaxable,
         isShortage
       };
     });
 
-    // Save updated products stock
     await window.storageService.saveCollection("products", this.products);
 
     const now = new Date();
-    const invoiceNumber = `INV-${now.getFullYear()}-${String(this.orders.length + 1).padStart(4, '0')}`;
+    const invDate = invoiceDate || now.toISOString().split("T")[0];
+    const prefix = resolvedGstType === "b2b" ? "TVM/B" : "TVM/C";
+    const seqBase = resolvedGstType === "b2b" ? 2748 : 11947;
+    const sameTypeCount = this.orders.filter(o => (o.invoiceNumber || "").startsWith(prefix)).length;
+    const invoiceNumber = `${prefix}${seqBase + sameTypeCount}`;
 
-    // Calculate GST
-    const rate = isGst ? (parseFloat(gstRate) || 18) : 0;
-    const gstAmount = isGst ? (subtotalAmount * (rate / 100)) : 0;
-    const totalAmount = Math.round((subtotalAmount + gstAmount) * 100) / 100;
+    const totalDiscount = Math.round((totalLineDiscount + (parseFloat(extraDiscount) || 0)) * 100) / 100;
+    const subtotalBeforeGst = Math.round(taxableTotal * 100) / 100;
+    const finalGstAmt = Math.round(totalGstAmount * 100) / 100;
+    const rawGrand = Math.max(0, subtotalBeforeGst + finalGstAmt + (parseFloat(additionalLedgerAmount) || 0) - (parseFloat(extraDiscount) || 0));
+    const roundedGrand = Math.round(rawGrand);
+    const roundOff = Math.round((roundedGrand - rawGrand) * 100) / 100;
+
+    // Payment split calculation
+    let finalCash = 0, finalBank = 0, finalCredit = 0;
+    if (cashAmount !== null || bankAmount !== null || creditAmount !== null) {
+      finalCash = parseFloat(cashAmount) || 0;
+      finalBank = parseFloat(bankAmount) || 0;
+      finalCredit = creditAmount !== null ? (parseFloat(creditAmount) || 0) : Math.max(0, roundedGrand - finalCash - finalBank);
+    } else if (paymentMode === "Credit") {
+      finalCredit = roundedGrand;
+    } else if (paymentMode === "Bank") {
+      finalBank = roundedGrand;
+    } else {
+      finalCash = roundedGrand;
+    }
+
+    const finalCollected = collectedAmount !== null ? parseFloat(collectedAmount) : (finalCash + finalBank);
+    const balanceAmount = Math.max(0, Math.round((roundedGrand - finalCollected) * 100) / 100);
+
+    const avgGstRate = effectiveIsGst ? (parseFloat(gstRate) || (processedItems[0] ? processedItems[0].gstRate : 18)) : 0;
 
     const newOrder = {
       id: `ord_${Date.now()}`,
       invoiceNumber,
-      shopId: shop.id,
-      shopName: shop.name,
-      shopAddress: shop.address,
-      shopPhone: shop.phone,
-      routeId: shop.routeId,
-      routeName: route ? route.name : "Unassigned Route",
+      refNo: refNo || "",
+      invoiceDate: invDate,
+      branch: branch || this.activeBranch || "Trivandrum",
+      billType: resolvedBillType,
+      gstType: resolvedGstType,
+      gstMode,
+      saleRateType,
+      paymentMode,
+      bankName: bankName || "",
+      bankAmount: finalBank,
+      cashAmount: finalCash,
+      creditAmount: finalCredit,
+      collectedAmount: finalCollected,
+      balanceAmount,
+      signature: signature || "",
+      distance: distance || "",
+      vehicle: vehicle || "KL21V2875",
+      packedBy: packedBy || "",
+      packingDetails: packingDetails || "",
+      remarks: remarks || "",
+      printSize: printSize || "FULL",
+      additionalLedgerName: additionalLedgerName || "",
+      additionalLedgerAmount: parseFloat(additionalLedgerAmount) || 0,
+      extraDiscount: parseFloat(extraDiscount) || 0,
+      roundOff,
+      shopId: shop ? shop.id : `walkin_${Date.now()}`,
+      shopName: billingName || (shop ? shop.name : "Walk-in Customer"),
+      shopAddress: billingAddress || (shop ? shop.address : ""),
+      shopPhone: billingPhone || (shop ? shop.phone : ""),
+      area: shop ? (route ? (route.area || "").split(",")[0].trim() : "") : "",
+      routeId: shop ? shop.routeId : "",
+      routeName: route ? route.name : "Direct Counter Sale",
       agentId: this.currentUser ? this.currentUser.id : "unknown",
-      agentName: this.currentUser ? this.currentUser.fullName : "Field Agent",
-      status: "PENDING",
+      agentName: salesMan || (this.currentUser ? this.currentUser.fullName : "Field Agent"),
+      agentUsername: this.currentUser ? this.currentUser.username : "agent",
+      status,
       items: processedItems,
-      subtotalAmount,
-      isGst: Boolean(isGst),
-      gstRate: rate,
-      gstAmount,
-      gstNumber: gstNumber || (isGst ? "32AABCS1429B1Z" + Math.floor(100+Math.random()*900) : ""),
-      totalAmount,
+      subtotalAmount: subtotalBeforeGst,
+      discountAmount: totalDiscount,
+      isGst: effectiveIsGst,
+      gstRate: avgGstRate,
+      gstAmount: finalGstAmt,
+      gstNumber: gstNumber || (resolvedGstType === "b2b" ? "32AABCS" + Math.floor(1000 + Math.random() * 9000) + "B1Z5" : ""),
+      totalAmount: roundedGrand,
       hasShortageItems,
       shortageItemsCount,
       createdAt: now.toISOString(),
-      billedAt: null
+      billedAt: status === "BILLED" ? now.toISOString() : null,
+      billedBy: status === "BILLED" ? (this.currentUser ? this.currentUser.fullName : "Billing Desk") : null
     };
 
     await window.storageService.setItem("orders", newOrder);
     this.orders.unshift(newOrder);
     this.notify();
     return newOrder;
+  }
+
+  // Edit / Update an existing Order (In-place update)
+  async updateOrder(orderId, updatedData) {
+    const orderIndex = this.orders.findIndex(o => o.id === orderId);
+    if (orderIndex === -1) throw new Error("Order not found.");
+    const order = this.orders[orderIndex];
+
+    // If items changed, restore old non-shortage stock first
+    if (updatedData.items) {
+      for (const oldIt of order.items) {
+        if (!oldIt.isShortage) {
+          const prod = this.products.find(p => p.id === oldIt.productId);
+          if (prod) prod.currentStock += oldIt.quantity;
+        }
+      }
+
+      let subtotalAmount = 0;
+      let totalDiscount = 0;
+      let hasShortageItems = false;
+      let shortageItemsCount = 0;
+
+      const processedItems = updatedData.items.map(item => {
+        const product = this.products.find(p => p.id === item.productId);
+        const isShortage = Boolean(item.isShortage || (product && product.currentStock < item.quantity));
+        if (isShortage) {
+          hasShortageItems = true;
+          shortageItemsCount++;
+        }
+
+        if (product) {
+          if (!isShortage) {
+            product.currentStock = Math.max(0, product.currentStock - item.quantity);
+          } else {
+            product.currentStock = 0;
+          }
+        }
+
+        const origPrice = product ? product.price : (item.originalPrice || item.unitPrice || 0);
+        const unitPrice = item.unitPrice !== undefined ? parseFloat(item.unitPrice) : origPrice;
+        const discountPerUnit = Math.max(0, origPrice - unitPrice);
+        const subtotal = Math.round(unitPrice * item.quantity * 100) / 100;
+
+        subtotalAmount += subtotal;
+        totalDiscount += (discountPerUnit * item.quantity);
+
+        return {
+          productId: item.productId,
+          productName: product ? product.name : item.productName,
+          barcode: item.barcode || (product ? product.barcode : ""),
+          godown: item.godown || (product ? product.godown : "Main Location"),
+          quantity: item.quantity,
+          freeQty: parseFloat(item.freeQty) || 0,
+          unit: item.unit || (product ? product.unit : "Pcs"),
+          gstRate: item.gstRate !== undefined ? parseFloat(item.gstRate) : (product ? (parseFloat(product.gstRate) || 0) : 0),
+          disAmt: parseFloat(item.disAmt) || 0,
+          disPct: parseFloat(item.disPct) || 0,
+          gstAmt: parseFloat(item.gstAmt) || 0,
+          originalPrice: origPrice,
+          unitPrice: unitPrice,
+          discountPerUnit: discountPerUnit,
+          subtotal,
+          isShortage
+        };
+      });
+
+      await window.storageService.saveCollection("products", this.products);
+
+      const isGst = updatedData.isGst !== undefined ? updatedData.isGst : order.isGst;
+      const rate = isGst ? (parseFloat(updatedData.gstRate !== undefined ? updatedData.gstRate : order.gstRate) || 18) : 0;
+      const gstAmount = isGst ? Math.round(subtotalAmount * (rate / 100) * 100) / 100 : 0;
+      const totalAmount = Math.round((subtotalAmount + gstAmount) * 100) / 100;
+
+      order.items = processedItems;
+      order.subtotalAmount = subtotalAmount;
+      order.discountAmount = totalDiscount;
+      order.isGst = isGst;
+      order.gstRate = rate;
+      order.gstAmount = gstAmount;
+      order.totalAmount = totalAmount;
+      order.hasShortageItems = hasShortageItems;
+      order.shortageItemsCount = shortageItemsCount;
+    }
+
+    if (updatedData.status) order.status = updatedData.status;
+    if (updatedData.refNo !== undefined) order.refNo = updatedData.refNo;
+    if (updatedData.billType !== undefined) order.billType = updatedData.billType;
+    if (updatedData.gstType !== undefined) order.gstType = updatedData.gstType;
+    if (updatedData.gstMode !== undefined) order.gstMode = updatedData.gstMode;
+    if (updatedData.vehicle !== undefined) order.vehicle = updatedData.vehicle;
+    if (updatedData.paymentMode !== undefined) order.paymentMode = updatedData.paymentMode;
+    if (updatedData.bankName !== undefined) order.bankName = updatedData.bankName;
+    if (updatedData.bankAmount !== undefined) order.bankAmount = parseFloat(updatedData.bankAmount) || 0;
+    if (updatedData.cashAmount !== undefined) order.cashAmount = parseFloat(updatedData.cashAmount) || 0;
+    if (updatedData.creditAmount !== undefined) order.creditAmount = parseFloat(updatedData.creditAmount) || 0;
+    if (updatedData.collectedAmount !== undefined) {
+      order.collectedAmount = parseFloat(updatedData.collectedAmount) || 0;
+      order.balanceAmount = Math.max(0, Math.round(((order.totalAmount || 0) - order.collectedAmount) * 100) / 100);
+    }
+    if (updatedData.signature !== undefined) order.signature = updatedData.signature;
+    if (updatedData.packedBy !== undefined) order.packedBy = updatedData.packedBy;
+    if (updatedData.packingDetails !== undefined) order.packingDetails = updatedData.packingDetails;
+    if (updatedData.distance !== undefined) order.distance = updatedData.distance;
+    if (updatedData.remarks !== undefined) order.remarks = updatedData.remarks;
+    if (updatedData.printSize !== undefined) order.printSize = updatedData.printSize;
+    order.updatedAt = new Date().toISOString();
+
+    await window.storageService.setItem("orders", order);
+    this.notify();
+    return order;
+  }
+
+  // Delete Order completely (Removing it from cards & restoring inventory)
+  async deleteOrder(orderId) {
+    const orderIndex = this.orders.findIndex(o => o.id === orderId);
+    if (orderIndex === -1) return;
+    const order = this.orders[orderIndex];
+
+    // Restore stock
+    for (const item of order.items) {
+      if (!item.isShortage) {
+        const prod = this.products.find(p => p.id === item.productId);
+        if (prod) {
+          prod.currentStock += item.quantity;
+        }
+      }
+    }
+    await window.storageService.saveCollection("products", this.products);
+
+    // Completely remove order
+    this.orders.splice(orderIndex, 1);
+    await window.storageService.saveCollection("orders", this.orders);
+    this.notify();
+  }
+
+  // Bulk Delete Orders
+  async bulkDeleteOrders(orderIds) {
+    const idsSet = new Set(orderIds);
+    for (const id of orderIds) {
+      const order = this.orders.find(o => o.id === id);
+      if (order) {
+        for (const item of order.items) {
+          if (!item.isShortage) {
+            const prod = this.products.find(p => p.id === item.productId);
+            if (prod) prod.currentStock += item.quantity;
+          }
+        }
+      }
+    }
+    await window.storageService.saveCollection("products", this.products);
+
+    this.orders = this.orders.filter(o => !idsSet.has(o.id));
+    await window.storageService.saveCollection("orders", this.orders);
+    this.notify();
+  }
+
+  async cancelOrder(orderId, reason = "") {
+    const order = this.orders.find(o => o.id === orderId);
+    if (!order) throw new Error("Order not found.");
+    if (order.status === "CANCELLED") return order;
+
+    for (const item of order.items) {
+      if (!item.isShortage) {
+        const prod = this.products.find(p => p.id === item.productId);
+        if (prod) prod.currentStock += item.quantity;
+      }
+    }
+    await window.storageService.saveCollection("products", this.products);
+
+    order.status = "CANCELLED";
+    order.cancelReason = reason || "Cancelled by user request";
+    order.cancelledAt = new Date().toISOString();
+    order.cancelledBy = this.currentUser ? this.currentUser.fullName : "Unknown";
+
+    await window.storageService.setItem("orders", order);
+    this.notify();
+    return order;
   }
 
   async markOrderBilled(orderId) {
@@ -7963,112 +10435,172 @@ class AppState {
     return order;
   }
 
-  async cancelOrder(orderId, reason = "") {
-    const order = this.orders.find(o => o.id === orderId);
-    if (!order) throw new Error("Order not found.");
-    if (order.status === "CANCELLED") throw new Error("This order is already cancelled.");
+  // Van / Vehicle Loading Sheet Calculation (ലോഡിംഗ് ലിസ്റ്റ്)
+  getVanLoadingSheet(routeId = "ALL", dateStr = new Date().toISOString().split("T")[0]) {
+    const activeOrders = this.orders.filter(o => 
+      o.status !== "CANCELLED" && 
+      o.createdAt.startsWith(dateStr) &&
+      (routeId === "ALL" || o.routeId === routeId)
+    );
 
-    // Restore stock for non-shortage items
-    for (const item of order.items) {
-      if (!item.isShortage) {
-        const prod = this.products.find(p => p.id === item.productId);
-        if (prod) {
-          prod.currentStock += item.quantity;
+    const productAggMap = {};
+    let totalPhysicalUnits = 0;
+    let totalAmount = 0;
+    const orderingShops = new Set();
+
+    for (const ord of activeOrders) {
+      totalAmount += (ord.totalAmount || 0);
+      orderingShops.add(ord.shopId);
+
+      for (const it of ord.items) {
+        const pId = it.productId;
+        const qty = it.quantity || 0;
+        totalPhysicalUnits += qty;
+
+        if (!productAggMap[pId]) {
+          const prodObj = this.products.find(p => p.id === pId);
+          productAggMap[pId] = {
+            productId: pId,
+            sku: prodObj ? prodObj.sku : (it.sku || '#FMCG'),
+            name: it.productName,
+            category: prodObj ? prodObj.category : "Food Products",
+            unit: prodObj ? prodObj.unit : "Pcs",
+            unitPrice: it.unitPrice,
+            totalQty: 0,
+            ordersCount: 0,
+            shopsSet: new Set()
+          };
         }
+        productAggMap[pId].totalQty += qty;
+        productAggMap[pId].ordersCount++;
+        productAggMap[pId].shopsSet.add(ord.shopName);
       }
     }
-    await window.storageService.saveCollection("products", this.products);
 
-    order.status = "CANCELLED";
-    order.cancelReason = reason || "Cancelled by customer / agent request";
-    order.cancelledAt = new Date().toISOString();
-    order.cancelledBy = this.currentUser ? this.currentUser.fullName : "Unknown";
+    const items = Object.values(productAggMap).map(p => ({
+      ...p,
+      quantity: p.totalQty,
+      price: p.unitPrice || 0,
+      totalValue: (p.unitPrice || 0) * p.totalQty,
+      shopsCount: p.shopsSet.size
+    })).sort((a, b) => b.totalQty - a.totalQty);
 
-    await window.storageService.setItem("orders", order);
-    this.notify();
-    return order;
+    const routeObj = routeId === "ALL" ? { name: "All Combined Delivery Routes", area: "Entire Territory" } : this.routes.find(r => r.id === routeId);
+
+    return {
+      route: routeObj,
+      routeName: routeObj ? routeObj.name : "All Routes",
+      dateStr,
+      orders: activeOrders,
+      totalOrders: activeOrders.length,
+      ordersCount: activeOrders.length,
+      totalShops: orderingShops.size,
+      totalUnits: totalPhysicalUnits,
+      totalAmount,
+      totalValue: totalAmount,
+      items
+    };
   }
 
-  async updateOrderItems(orderId, updatedItems) {
-    const order = this.orders.find(o => o.id === orderId);
-    if (!order) throw new Error("Order not found.");
-    if (order.status === "CANCELLED") throw new Error("Cancelled orders cannot be modified.");
+  // Route Intelligence & Automated Sales Alert Announcements
+  getRouteSalesIntelligence() {
+    const activeOrders = this.orders.filter(o => o.status !== "CANCELLED");
+    
+    // Group by route
+    const routeStats = this.routes.map(route => {
+      const routeOrders = activeOrders.filter(o => o.routeId === route.id);
+      const totalSales = routeOrders.reduce((sum, o) => sum + (o.totalAmount || 0), 0);
+      const shopsInRoute = this.shops.filter(s => s.routeId === route.id);
+      
+      // Calculate current month vs previous month
+      const now = new Date();
+      const currYear = now.getFullYear();
+      const currMonth = now.getMonth();
+      const prevMonth = currMonth === 0 ? 11 : currMonth - 1;
+      const prevYear = currMonth === 0 ? currYear - 1 : currYear;
 
-    // Revert previous stock
-    for (const oldItem of order.items) {
-      if (!oldItem.isShortage) {
-        const prod = this.products.find(p => p.id === oldItem.productId);
-        if (prod) prod.currentStock += oldItem.quantity;
+      const currMonthSales = routeOrders.filter(o => {
+        const d = new Date(o.createdAt);
+        return d.getFullYear() === currYear && d.getMonth() === currMonth;
+      }).reduce((sum, o) => sum + (o.totalAmount || 0), 0);
+
+      const prevMonthSales = routeOrders.filter(o => {
+        const d = new Date(o.createdAt);
+        return d.getFullYear() === prevYear && d.getMonth() === prevMonth;
+      }).reduce((sum, o) => sum + (o.totalAmount || 0), 0);
+
+      let growthPct = 0;
+      if (prevMonthSales > 0) {
+        growthPct = Math.round(((currMonthSales - prevMonthSales) / prevMonthSales) * 100);
+      } else if (currMonthSales > 0) {
+        growthPct = 100;
       }
-    }
 
-    let subtotalAmount = 0;
-    let hasShortageItems = false;
-    let shortageItemsCount = 0;
-
-    const newProcessedItems = updatedItems.map(item => {
-      const product = this.products.find(p => p.id === item.productId);
-      const isShortage = Boolean(item.isShortage || (product && product.currentStock < item.quantity));
-      if (isShortage) {
-        hasShortageItems = true;
-        shortageItemsCount++;
-      }
-
-      if (product) {
-        if (!isShortage) {
-          product.currentStock = Math.max(0, product.currentStock - item.quantity);
-        } else {
-          product.currentStock = 0;
-        }
-      }
-
-      const itemPrice = product ? product.price : item.unitPrice;
-      const subtotal = itemPrice * item.quantity;
-      subtotalAmount += subtotal;
+      const isDeclining = growthPct < 0;
 
       return {
-        productId: item.productId,
-        productName: product ? product.name : item.productName,
-        quantity: item.quantity,
-        unitPrice: itemPrice,
-        subtotal,
-        isShortage
+        id: route.id,
+        name: route.name,
+        routeId: route.id,
+        routeName: route.name,
+        area: route.area,
+        totalSales,
+        ordersCount: routeOrders.length,
+        totalShops: shopsInRoute.length,
+        currMonthSales,
+        prevMonthSales,
+        growthPct,
+        isDeclining
       };
     });
 
-    await window.storageService.saveCollection("products", this.products);
+    routeStats.sort((a, b) => b.totalSales - a.totalSales);
 
-    const rate = order.isGst ? (order.gstRate || 18) : 0;
-    const gstAmount = order.isGst ? (subtotalAmount * (rate / 100)) : 0;
-    const totalAmount = Math.round((subtotalAmount + gstAmount) * 100) / 100;
+    // Generate announcements / alerts
+    const announcements = [];
+    routeStats.forEach(r => {
+      if (r.growthPct <= -10) {
+        announcements.push({
+          type: "DECLINE",
+          level: "CRITICAL",
+          routeId: r.routeId,
+          routeName: r.routeName,
+          growthPct: r.growthPct,
+          message: `🚨 Alert: ${r.routeName} shows a ${Math.abs(r.growthPct)}% drop in monthly bookings! Field sales follow-up and store visits urgently needed.`,
+          action: "Inspect Outlets"
+        });
+      } else if (r.growthPct >= 20) {
+        announcements.push({
+          type: "GROWTH",
+          level: "POSITIVE",
+          routeId: r.routeId,
+          routeName: r.routeName,
+          growthPct: r.growthPct,
+          message: `🌟 Growth Milestone: ${r.routeName} expanded by +${r.growthPct}% with ₹${r.currMonthSales.toLocaleString('en-IN')} booked this month!`,
+          action: "View Leaderboard"
+        });
+      }
+    });
 
-    order.items = newProcessedItems;
-    order.subtotalAmount = subtotalAmount;
-    order.gstAmount = gstAmount;
-    order.totalAmount = totalAmount;
-    order.hasShortageItems = hasShortageItems;
-    order.shortageItemsCount = shortageItemsCount;
-    order.updatedAt = new Date().toISOString();
-
-    await window.storageService.setItem("orders", order);
-    this.notify();
-    return order;
+    return {
+      routeStats,
+      announcements,
+      alerts: announcements
+    };
   }
 
-  // Update Salary Configuration & Incentive Tiers
+  // Salary Configuration & Incentive Tiers
   async updateSalaryConfig(newConfig) {
     this.salaryConfig = { ...this.salaryConfig, ...newConfig };
     localStorage.setItem("route_sales_crm_salary_config", JSON.stringify(this.salaryConfig));
     this.notify();
   }
 
-  // Calculate Monthly Salary & Incentive Statement for all staff
   getSalaryStatements(year = new Date().getFullYear(), month = new Date().getMonth()) {
     const activeAgents = this.users.filter(u => u.role === "FIELD_AGENT");
     const billingStaff = this.users.filter(u => u.role === "BILLING_STAFF");
     const activeOrders = this.orders.filter(o => o.status !== "CANCELLED");
 
-    // Filter orders by month/year
     const monthOrders = activeOrders.filter(o => {
       const d = new Date(o.createdAt);
       return d.getFullYear() === year && d.getMonth() === month;
@@ -8077,23 +10609,20 @@ class AppState {
     const agentStatements = activeAgents.map(agent => {
       const agentOrders = monthOrders.filter(o => o.agentId === agent.id);
       const totalSales = agentOrders.reduce((sum, o) => sum + (o.totalAmount || 0), 0);
+      const totalDiscounts = agentOrders.reduce((sum, o) => sum + (o.discountAmount || 0), 0);
       const ordersCount = agentOrders.length;
-
-      // Base salary
       const baseSalary = agent.baseSalary || this.salaryConfig.baseSalaries.FIELD_AGENT || 20000;
 
-      // Find applicable incentive tier
       let earnedIncentive = 0;
       let matchedTier = null;
       for (const tier of this.salaryConfig.tiers) {
         if (totalSales >= tier.minSales) {
           earnedIncentive = tier.incentiveAmount;
           matchedTier = tier;
-          break; // Since tiers are ordered descending
+          break;
         }
       }
 
-      // Next tier target calculation
       let nextTier = null;
       const sortedAsc = [...this.salaryConfig.tiers].sort((a, b) => a.minSales - b.minSales);
       for (const t of sortedAsc) {
@@ -8116,6 +10645,7 @@ class AppState {
         role: "FIELD_AGENT",
         baseSalary,
         totalSales,
+        totalDiscounts,
         ordersCount,
         matchedTier,
         earnedIncentive,
@@ -8125,7 +10655,6 @@ class AppState {
       };
     });
 
-    // Billing staff statements
     const billingStatements = billingStaff.map(staff => {
       const baseSalary = staff.baseSalary || this.salaryConfig.baseSalaries.BILLING_STAFF || 28000;
       const processedCount = this.orders.filter(o => o.status === "BILLED").length;
@@ -8137,6 +10666,7 @@ class AppState {
         role: "BILLING_STAFF",
         baseSalary,
         totalSales: 0,
+        totalDiscounts: 0,
         ordersCount: processedCount,
         matchedTier: null,
         earnedIncentive: 0,
@@ -8157,7 +10687,6 @@ class AppState {
     };
   }
 
-  // Today's Sales Live Summary
   getTodaySalesSummary() {
     const todayStr = new Date().toISOString().split("T")[0];
     const activeOrders = this.orders.filter(o => o.status !== "CANCELLED");
@@ -8169,7 +10698,6 @@ class AppState {
     const billedSales = billedOrders.reduce((sum, o) => sum + (o.totalAmount || 0), 0);
     const pendingSales = pendingOrders.reduce((sum, o) => sum + (o.totalAmount || 0), 0);
 
-    // Sales by route
     const routeMap = {};
     for (const ord of todayOrders) {
       const rId = ord.routeId || "unassigned";
@@ -8186,7 +10714,6 @@ class AppState {
       routeMap[rId].ordersCount++;
     }
 
-    // Sales by agent
     const agentMap = {};
     for (const ord of todayOrders) {
       const aId = ord.agentId || "unknown";
@@ -8215,7 +10742,6 @@ class AppState {
     };
   }
 
-  // Filter Sales Analytics by multiple criteria (Employee, Route, Date Range, Specific Date)
   getFilteredSalesAnalytics({ agentId, routeId, startDate, endDate, specificDate }) {
     let activeOrders = this.orders.filter(o => o.status !== "CANCELLED");
 
@@ -8242,8 +10768,8 @@ class AppState {
 
     const totalSales = activeOrders.reduce((sum, o) => sum + (o.totalAmount || 0), 0);
     const totalGst = activeOrders.reduce((sum, o) => sum + (o.gstAmount || 0), 0);
+    const totalDiscounts = activeOrders.reduce((sum, o) => sum + (o.discountAmount || 0), 0);
 
-    // Grouping by Date
     const dailyMap = {};
     for (const ord of activeOrders) {
       const dateKey = ord.createdAt.split("T")[0];
@@ -8260,11 +10786,11 @@ class AppState {
       ordersCount: activeOrders.length,
       totalSales,
       totalGst,
+      totalDiscounts,
       dailyTrend
     };
   }
 
-  // Performance Metrics & Leaderboard Calculations
   getStaffPerformance(periodType = "month") {
     const now = new Date();
     const currentYear = now.getFullYear();
@@ -8282,22 +10808,24 @@ class AppState {
       return true;
     });
 
-    // Sales staff stats
     const salesAgents = this.users.filter(u => u.role === "FIELD_AGENT");
     const agentStats = salesAgents.map(agent => {
       const agentOrders = filteredOrders.filter(o => o.agentId === agent.id);
       const totalSales = agentOrders.reduce((sum, o) => sum + (o.totalAmount || 0), 0);
+      const totalDiscounts = agentOrders.reduce((sum, o) => sum + (o.discountAmount || 0), 0);
       const ordersCount = agentOrders.length;
       
       const distinctShops = new Set(agentOrders.map(o => o.shopId)).size;
       const newShopsCreated = this.shops.filter(s => s.createdBy === agent.id).length;
 
       return {
+        id: agent.id,
         agentId: agent.id,
         name: agent.fullName,
         username: agent.username,
         phone: agent.phone,
         totalSales,
+        totalDiscounts,
         ordersCount,
         shopsVisited: distinctShops,
         newShopsCreated,
@@ -8308,11 +10836,11 @@ class AppState {
     agentStats.sort((a, b) => b.totalSales - a.totalSales);
     const topPerformer = agentStats.length > 0 && agentStats[0].totalSales > 0 ? agentStats[0] : null;
 
-    // Billing staff stats
     const billingStaff = this.users.filter(u => u.role === "BILLING_STAFF");
     const billingStats = billingStaff.map(staff => {
       const billedOrders = this.orders.filter(o => o.status === "BILLED");
       return {
+        id: staff.id,
         staffId: staff.id,
         name: staff.fullName,
         username: staff.username,
@@ -8327,11 +10855,11 @@ class AppState {
       topPerformer,
       billingStats,
       totalRevenue: agentStats.reduce((sum, a) => sum + a.totalSales, 0),
+      totalDiscounts: agentStats.reduce((sum, a) => sum + a.totalDiscounts, 0),
       totalOrders: filteredOrders.length
     };
   }
 
-  // Stock & Sales Date-Range Report
   getDateRangeReport(startDateStr, endDateStr) {
     const start = startDateStr ? new Date(startDateStr) : new Date(2020, 0, 1);
     const end = endDateStr ? new Date(endDateStr + "T23:59:59") : new Date(2099, 11, 31);

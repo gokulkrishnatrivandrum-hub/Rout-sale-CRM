@@ -12,8 +12,8 @@ window.renderAuthView = function() {
           <div class="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-blue-600 text-white shadow-lg shadow-blue-500/30 mb-4">
             <i data-lucide="truck" class="w-8 h-8"></i>
           </div>
-          <h1 class="text-2xl font-black text-slate-900 tracking-tight">Route Sales CRM</h1>
-          <p class="text-xs text-slate-500 mt-1">Enterprise Distribution & Field Operations</p>
+          <h1 class="text-2xl font-black text-slate-900 tracking-tight">Spanish Trading</h1>
+          <p class="text-xs text-slate-500 mt-1">Route Sales CRM, Billing & ERP Suite</p>
         </div>
 
         <form id="loginForm" class="space-y-4">

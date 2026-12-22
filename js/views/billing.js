@@ -1,13 +1,12 @@
 /**
  * Billing & Accounts Staff View (Office Billing & Accounts Desk)
- * - Complete English SaaS Theme matching Kotez Dashboard
- * - Mobile View Bottom Navigation Bar
- * - Active Orders Queue excluding cancelled orders
- * - Store Name & Order Amount cards with Click-to-Expand Products
- * - Route Batch Invoicing with Page-by-Page breaks for all orders in route
- * - Salesman tracking & Individual Performance Dashboards
- * - Real-time Today's Sales Live Tracker & Back-end sync
- * - GST and Non-GST Billing Support
+ * - Complete FMCG Food & Cleaning Products Integration
+ * - Active Orders Queue excluding cancelled orders with instant deletion & stock rollback
+ * - Van Loading Sheet (വാഹനം ലോഡിംഗ് ലിസ്റ്റ്) with consolidated items & PDF export
+ * - Route Batch Invoicing with PDF and Page-by-Page printing
+ * - Salesman tracking with Discount tracking, Monthly PDF Statement & Attendance Calendar
+ * - Batch Action Bar for multi-select print and PDF download
+ * - Dual printing (Thermal & A4) and direct PDF downloads
  */
 
 window.renderBillingView = function() {
@@ -15,13 +14,15 @@ window.renderBillingView = function() {
   const state = window.appState;
   const user = state.currentUser;
 
-  // View tabs: 'queue', 'route_batch', 'salesmen', 'today_live'
-  let activeTab = window.billingActiveTab || "queue";
+  // View tabs: 'sales_bill', 'sales_register', 'queue', 'van_loading', 'route_batch', 'payment_vouchers', 'receipt_vouchers', 'route_customer_bills', 'area_item_report', 'stock_report', 'salesmen', 'today_live'
+  let activeTab = window.billingActiveTab || "sales_bill";
   let filterStatus = window.billingFilterStatus || "ALL"; // 'ALL', 'PENDING', 'BILLED', 'SHORTAGE'
   let selectedRouteId = window.billingSelectedRouteId || (state.routes.length > 0 ? state.routes[0].id : "ALL");
   let selectedAgentId = window.billingSelectedAgentId || "ALL";
   let selectedOrderId = window.billingSelectedOrderId || null;
   let isMobileSidebarOpen = window.billingMobileSidebarOpen || false;
+  let vanDate = window.billingVanDate || "2026-10-24";
+  let selectedOrderIds = window.selectedOrderIds || new Set();
 
   // Active non-cancelled orders for queue
   const activeOrders = state.orders.filter(o => o.status !== "CANCELLED");
@@ -70,8 +71,8 @@ window.renderBillingView = function() {
               <i data-lucide="printer" class="w-5 h-5"></i>
             </div>
             <div>
-              <div class="text-sm font-black text-white tracking-tight">Route Sales CRM</div>
-              <p class="text-[11px] text-purple-300 font-medium">Billing & Accounts Desk</p>
+              <div class="text-sm font-black text-white tracking-tight">Spanish Trading</div>
+              <p class="text-[11px] text-purple-300 font-medium">Billing & Dispatch Desk</p>
             </div>
           </div>
           <button onclick="window.toggleBillingSidebar(false)" class="md:hidden text-slate-400 hover:text-white p-1">
@@ -94,46 +95,75 @@ window.renderBillingView = function() {
         </div>
 
         <!-- Sidebar Navigation Menu -->
-        <div class="px-3 py-2 flex-1 overflow-y-auto space-y-6">
+        <div class="px-3 py-2 flex-1 overflow-y-auto space-y-5">
           <div>
-            <div class="px-3 mb-2 text-[10px] font-black tracking-wider text-slate-400 uppercase">Billing Desk Workflow</div>
+            <div class="px-3 mb-1.5 text-[10px] font-black tracking-wider text-slate-400 uppercase">Billing & Vouchers</div>
+            <nav class="space-y-1">
+              <button onclick="window.switchBillingTab('sales_bill')"
+                class="w-full px-3.5 py-2 rounded-xl text-xs font-bold flex items-center justify-between transition-all ${activeTab === 'sales_bill' ? 'bg-purple-600 text-white shadow-md shadow-purple-500/25' : 'text-slate-400 hover:text-white hover:bg-slate-800/60'}">
+                <div class="flex items-center gap-2.5"><i data-lucide="file-plus-2" class="w-4 h-4"></i><span>Sales Bill (New)</span></div>
+              </button>
+
+              <button onclick="window.switchBillingTab('sales_register')"
+                class="w-full px-3.5 py-2 rounded-xl text-xs font-bold flex items-center justify-between transition-all ${activeTab === 'sales_register' ? 'bg-purple-600 text-white shadow-md shadow-purple-500/25' : 'text-slate-400 hover:text-white hover:bg-slate-800/60'}">
+                <div class="flex items-center gap-2.5"><i data-lucide="receipt" class="w-4 h-4"></i><span>Sales Register</span></div>
+                <span class="px-2 py-0.5 rounded-md text-[10px] font-black ${activeTab === 'sales_register' ? 'bg-white/20 text-white' : 'bg-slate-800 text-slate-400'}">${activeOrders.length}</span>
+              </button>
+
+              <button onclick="window.switchBillingTab('payment_vouchers')"
+                class="w-full px-3.5 py-2 rounded-xl text-xs font-bold flex items-center justify-between transition-all ${activeTab === 'payment_vouchers' ? 'bg-purple-600 text-white shadow-md shadow-purple-500/25' : 'text-slate-400 hover:text-white hover:bg-slate-800/60'}">
+                <div class="flex items-center gap-2.5"><i data-lucide="arrow-up-circle" class="w-4 h-4"></i><span>Payment Vouchers</span></div>
+              </button>
+
+              <button onclick="window.switchBillingTab('receipt_vouchers')"
+                class="w-full px-3.5 py-2 rounded-xl text-xs font-bold flex items-center justify-between transition-all ${activeTab === 'receipt_vouchers' ? 'bg-purple-600 text-white shadow-md shadow-purple-500/25' : 'text-slate-400 hover:text-white hover:bg-slate-800/60'}">
+                <div class="flex items-center gap-2.5"><i data-lucide="arrow-down-circle" class="w-4 h-4"></i><span>Receipt Vouchers</span></div>
+              </button>
+            </nav>
+          </div>
+
+          <div>
+            <div class="px-3 mb-1.5 text-[10px] font-black tracking-wider text-slate-400 uppercase">Dispatch & Queue</div>
             <nav class="space-y-1">
               <button onclick="window.switchBillingTab('queue')" 
-                class="w-full px-3.5 py-2.5 rounded-xl text-xs font-bold flex items-center justify-between transition-all ${activeTab === 'queue' ? 'bg-purple-600 text-white shadow-md shadow-purple-500/25' : 'text-slate-400 hover:text-white hover:bg-slate-800/60'}">
-                <div class="flex items-center gap-2.5">
-                  <i data-lucide="layers" class="w-4 h-4"></i>
-                  <span>Active Orders Queue</span>
-                </div>
-                <span class="px-2 py-0.5 rounded-md text-[10px] font-black ${activeTab === 'queue' ? 'bg-white/20 text-white' : 'bg-slate-800 text-slate-400'}">
-                  ${activeOrders.length}
-                </span>
+                class="w-full px-3.5 py-2 rounded-xl text-xs font-bold flex items-center justify-between transition-all ${activeTab === 'queue' ? 'bg-purple-600 text-white shadow-md shadow-purple-500/25' : 'text-slate-400 hover:text-white hover:bg-slate-800/60'}">
+                <div class="flex items-center gap-2.5"><i data-lucide="layers" class="w-4 h-4"></i><span>Active Orders Queue</span></div>
+                <span class="px-2 py-0.5 rounded-md text-[10px] font-black ${activeTab === 'queue' ? 'bg-white/20 text-white' : 'bg-slate-800 text-slate-400'}">${pendingCount}</span>
+              </button>
+
+              <button onclick="window.switchBillingTab('van_loading')" 
+                class="w-full px-3.5 py-2 rounded-xl text-xs font-bold flex items-center justify-between transition-all ${activeTab === 'van_loading' ? 'bg-purple-600 text-white shadow-md shadow-purple-500/25' : 'text-slate-400 hover:text-white hover:bg-slate-800/60'}">
+                <div class="flex items-center gap-2.5"><i data-lucide="truck" class="w-4 h-4"></i><span>Van Loading Sheet</span></div>
               </button>
 
               <button onclick="window.switchBillingTab('route_batch')" 
-                class="w-full px-3.5 py-2.5 rounded-xl text-xs font-bold flex items-center justify-between transition-all ${activeTab === 'route_batch' ? 'bg-purple-600 text-white shadow-md shadow-purple-500/25' : 'text-slate-400 hover:text-white hover:bg-slate-800/60'}">
-                <div class="flex items-center gap-2.5">
-                  <i data-lucide="printer" class="w-4 h-4"></i>
-                  <span>Route Batch Printing</span>
-                </div>
-                <span class="px-1.5 py-0.5 rounded text-[9px] font-black bg-purple-500/30 text-purple-200">
-                  Batch
-                </span>
+                class="w-full px-3.5 py-2 rounded-xl text-xs font-bold flex items-center justify-between transition-all ${activeTab === 'route_batch' ? 'bg-purple-600 text-white shadow-md shadow-purple-500/25' : 'text-slate-400 hover:text-white hover:bg-slate-800/60'}">
+                <div class="flex items-center gap-2.5"><i data-lucide="printer" class="w-4 h-4"></i><span>Route Batch Invoicing</span></div>
+              </button>
+
+              <button onclick="window.switchBillingTab('route_customer_bills')"
+                class="w-full px-3.5 py-2 rounded-xl text-xs font-bold flex items-center justify-between transition-all ${activeTab === 'route_customer_bills' ? 'bg-purple-600 text-white shadow-md shadow-purple-500/25' : 'text-slate-400 hover:text-white hover:bg-slate-800/60'}">
+                <div class="flex items-center gap-2.5"><i data-lucide="clipboard-list" class="w-4 h-4"></i><span>Route Customer Bills</span></div>
+              </button>
+
+              <button onclick="window.switchBillingTab('area_item_report')"
+                class="w-full px-3.5 py-2 rounded-xl text-xs font-bold flex items-center justify-between transition-all ${activeTab === 'area_item_report' ? 'bg-purple-600 text-white shadow-md shadow-purple-500/25' : 'text-slate-400 hover:text-white hover:bg-slate-800/60'}">
+                <div class="flex items-center gap-2.5"><i data-lucide="bar-chart-3" class="w-4 h-4"></i><span>Area Wise Item Report</span></div>
+              </button>
+
+              <button onclick="window.switchBillingTab('stock_report')"
+                class="w-full px-3.5 py-2 rounded-xl text-xs font-bold flex items-center justify-between transition-all ${activeTab === 'stock_report' ? 'bg-purple-600 text-white shadow-md shadow-purple-500/25' : 'text-slate-400 hover:text-white hover:bg-slate-800/60'}">
+                <div class="flex items-center gap-2.5"><i data-lucide="boxes" class="w-4 h-4"></i><span>Stock Report</span></div>
               </button>
 
               <button onclick="window.switchBillingTab('salesmen')" 
-                class="w-full px-3.5 py-2.5 rounded-xl text-xs font-bold flex items-center justify-between transition-all ${activeTab === 'salesmen' ? 'bg-purple-600 text-white shadow-md shadow-purple-500/25' : 'text-slate-400 hover:text-white hover:bg-slate-800/60'}">
-                <div class="flex items-center gap-2.5">
-                  <i data-lucide="users" class="w-4 h-4"></i>
-                  <span>Salesman Dashboards</span>
-                </div>
+                class="w-full px-3.5 py-2 rounded-xl text-xs font-bold flex items-center justify-between transition-all ${activeTab === 'salesmen' ? 'bg-purple-600 text-white shadow-md shadow-purple-500/25' : 'text-slate-400 hover:text-white hover:bg-slate-800/60'}">
+                <div class="flex items-center gap-2.5"><i data-lucide="users" class="w-4 h-4"></i><span>Salesman Dashboards</span></div>
               </button>
 
               <button onclick="window.switchBillingTab('today_live')" 
-                class="w-full px-3.5 py-2.5 rounded-xl text-xs font-bold flex items-center justify-between transition-all ${activeTab === 'today_live' ? 'bg-purple-600 text-white shadow-md shadow-purple-500/25' : 'text-slate-400 hover:text-white hover:bg-slate-800/60'}">
-                <div class="flex items-center gap-2.5">
-                  <i data-lucide="activity" class="w-4 h-4"></i>
-                  <span>Today's Live Sales</span>
-                </div>
+                class="w-full px-3.5 py-2 rounded-xl text-xs font-bold flex items-center justify-between transition-all ${activeTab === 'today_live' ? 'bg-purple-600 text-white shadow-md shadow-purple-500/25' : 'text-slate-400 hover:text-white hover:bg-slate-800/60'}">
+                <div class="flex items-center gap-2.5"><i data-lucide="activity" class="w-4 h-4"></i><span>Today's Live Sales</span></div>
                 <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
               </button>
             </nav>
@@ -142,6 +172,12 @@ window.renderBillingView = function() {
 
         <!-- Sidebar Bottom Footer -->
         <div class="p-3 border-t border-slate-800/80 space-y-1.5">
+          <button onclick="window.reloadCRMData()"
+            class="w-full px-3.5 py-2 rounded-xl text-xs font-bold text-amber-400 hover:text-white hover:bg-amber-500/20 flex items-center gap-2.5 transition-all">
+            <i data-lucide="refresh-cw" class="w-4 h-4 text-amber-400"></i>
+            <span>Reset Demo Data (10 Routes)</span>
+          </button>
+
           <button onclick="window.openFirebaseModal()"
             class="w-full px-3.5 py-2 rounded-xl text-xs font-bold text-slate-400 hover:text-white hover:bg-slate-800/80 flex items-center gap-2.5 transition-all">
             <i data-lucide="cloud" class="w-4 h-4 text-amber-500"></i>
@@ -169,14 +205,13 @@ window.renderBillingView = function() {
                 <i data-lucide="menu" class="w-5 h-5"></i>
               </button>
 
+              ${window.ERP ? window.ERP.renderQuickSearchBar(window.switchBillingTab) : `
               <div class="flex items-center gap-2 text-xs text-slate-500">
                 <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-purple-50 text-purple-700 font-semibold border border-purple-200/60">
                   <span class="w-1.5 h-1.5 rounded-full bg-purple-500 animate-pulse"></span>
                   <span>POS Terminal Active</span>
                 </span>
-                <span class="text-slate-300 hidden sm:inline">•</span>
-                <span class="font-medium hidden sm:inline">${new Date().toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' })}</span>
-              </div>
+              </div>`}
             </div>
 
             <!-- Quick Action Info: Today Sales Live Indicator -->
@@ -203,25 +238,30 @@ window.renderBillingView = function() {
       </div>
 
       <!-- ================= MOBILE BOTTOM NAVIGATION ================= -->
-      <nav class="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-slate-900/95 backdrop-blur-md border-t border-slate-800 px-3 py-2 flex justify-around items-center text-slate-400 shadow-2xl">
-        <button onclick="window.switchBillingTab('queue')" class="flex flex-col items-center gap-1 py-1 px-2.5 rounded-xl transition-all ${activeTab === 'queue' ? 'text-purple-400 font-bold' : 'hover:text-slate-200'}">
+      <nav class="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-slate-900/95 backdrop-blur-md border-t border-slate-800 px-2 py-2 flex justify-around items-center text-slate-400 shadow-2xl">
+        <button onclick="window.switchBillingTab('queue')" class="flex flex-col items-center gap-1 py-1 px-2 rounded-xl transition-all ${activeTab === 'queue' ? 'text-purple-400 font-bold' : 'hover:text-slate-200'}">
           <i data-lucide="layers" class="w-4 h-4"></i>
-          <span class="text-[10px]">Queue</span>
+          <span class="text-[9px]">Queue</span>
         </button>
 
-        <button onclick="window.switchBillingTab('route_batch')" class="flex flex-col items-center gap-1 py-1 px-2.5 rounded-xl transition-all ${activeTab === 'route_batch' ? 'text-purple-400 font-bold' : 'hover:text-slate-200'}">
+        <button onclick="window.switchBillingTab('van_loading')" class="flex flex-col items-center gap-1 py-1 px-2 rounded-xl transition-all ${activeTab === 'van_loading' ? 'text-purple-400 font-bold' : 'hover:text-slate-200'}">
+          <i data-lucide="truck" class="w-4 h-4"></i>
+          <span class="text-[9px]">Van Loading</span>
+        </button>
+
+        <button onclick="window.switchBillingTab('route_batch')" class="flex flex-col items-center gap-1 py-1 px-2 rounded-xl transition-all ${activeTab === 'route_batch' ? 'text-purple-400 font-bold' : 'hover:text-slate-200'}">
           <i data-lucide="printer" class="w-4 h-4"></i>
-          <span class="text-[10px]">Batch Print</span>
+          <span class="text-[9px]">Batch</span>
         </button>
 
-        <button onclick="window.switchBillingTab('salesmen')" class="flex flex-col items-center gap-1 py-1 px-2.5 rounded-xl transition-all ${activeTab === 'salesmen' ? 'text-purple-400 font-bold' : 'hover:text-slate-200'}">
+        <button onclick="window.switchBillingTab('salesmen')" class="flex flex-col items-center gap-1 py-1 px-2 rounded-xl transition-all ${activeTab === 'salesmen' ? 'text-purple-400 font-bold' : 'hover:text-slate-200'}">
           <i data-lucide="users" class="w-4 h-4"></i>
-          <span class="text-[10px]">Salesmen</span>
+          <span class="text-[9px]">Salesmen</span>
         </button>
 
-        <button onclick="window.switchBillingTab('today_live')" class="flex flex-col items-center gap-1 py-1 px-2.5 rounded-xl transition-all ${activeTab === 'today_live' ? 'text-purple-400 font-bold' : 'hover:text-slate-200'}">
+        <button onclick="window.switchBillingTab('today_live')" class="flex flex-col items-center gap-1 py-1 px-2 rounded-xl transition-all ${activeTab === 'today_live' ? 'text-purple-400 font-bold' : 'hover:text-slate-200'}">
           <i data-lucide="activity" class="w-4 h-4"></i>
-          <span class="text-[10px]">Today Live</span>
+          <span class="text-[9px]">Live</span>
         </button>
       </nav>
 
@@ -249,32 +289,30 @@ window.renderBillingView = function() {
     window.renderBillingView();
   };
 
-  window.setBillingFilter = function(status) {
-    window.billingFilterStatus = status;
-    window.renderBillingView();
-  };
-
-  window.setBillingRouteFilter = function(rId) {
-    window.billingSelectedRouteId = rId;
-    window.renderBillingView();
-  };
-
-  window.setBillingAgentFilter = function(aId) {
-    window.billingSelectedAgentId = aId;
-    window.renderBillingView();
-  };
-
-  window.selectBillingOrder = function(orderId) {
-    window.billingSelectedOrderId = orderId;
-    window.renderBillingView();
-  };
-
   function renderActiveScreen() {
     const mainArea = document.getElementById("billingMainContentArea");
     if (!mainArea) return;
 
-    if (activeTab === "queue") {
+    if (activeTab === "sales_bill" && window.ERP) {
+      window.ERP.renderSalesBillView(mainArea, () => window.switchBillingTab("sales_register"));
+    } else if (activeTab === "sales_register" && window.ERP) {
+      window.ERP.renderSalesRegisterView(mainArea, window.switchBillingTab);
+    } else if (activeTab === "payment_vouchers" && window.ERP) {
+      window.ERP.renderVouchersView(mainArea, "PAYMENT");
+    } else if (activeTab === "receipt_vouchers" && window.ERP) {
+      window.ERP.renderVouchersView(mainArea, "RECEIPT");
+    } else if (activeTab === "route_customer_bills" && window.ERP) {
+      window.ERP.renderRouteCustomerBillDetailsView(mainArea);
+    } else if (activeTab === "area_item_report" && window.ERP) {
+      window.ERP.renderAreaWiseItemReportView(mainArea);
+    } else if (activeTab === "stock_report" && window.ERP) {
+      window.ERP.renderStockReportView(mainArea);
+    } else if (activeTab === "purchases_returns" && window.ERP) {
+      window.ERP.renderPurchasesReturnsView(mainArea);
+    } else if (activeTab === "queue") {
       renderOrdersQueue(mainArea);
+    } else if (activeTab === "van_loading") {
+      renderVanLoadingSheetTab(mainArea);
     } else if (activeTab === "route_batch") {
       renderRouteBatchPrinting(mainArea);
     } else if (activeTab === "salesmen") {
@@ -304,8 +342,8 @@ window.renderBillingView = function() {
               <i data-lucide="chevron-right" class="w-3.5 h-3.5 text-slate-400"></i>
               <span class="font-bold text-slate-800">Billing Desk</span>
             </div>
-            <h2 class="text-2xl font-black text-slate-900 tracking-tight">Active Invoicing Queue</h2>
-            <p class="text-xs text-slate-500 mt-0.5">Real-time incoming orders, click-to-expand details, and dual printing</p>
+            <h2 class="text-2xl font-black text-slate-900 tracking-tight">Active Invoicing Queue & Batch Actions</h2>
+            <p class="text-xs text-slate-500 mt-0.5">Select multiple orders to batch print or download PDF invoices, view discounts, and edit orders</p>
           </div>
         </div>
 
@@ -384,73 +422,138 @@ window.renderBillingView = function() {
 
         </div>
 
+        <!-- Batch Action Bar when items selected -->
+        ${selectedOrderIds.size > 0 ? `
+          <div class="bg-purple-50 px-6 py-3 rounded-2xl border border-purple-200 flex flex-wrap items-center justify-between gap-3 text-xs font-bold text-purple-900 shadow-sm transition-all">
+            <div class="flex items-center gap-2">
+              <i data-lucide="check-square" class="w-4 h-4 text-purple-700"></i>
+              <span>${selectedOrderIds.size} orders selected</span>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <button onclick="window.downloadSelectedOrdersPDF()" class="px-3 py-1.5 rounded-xl bg-purple-600 hover:bg-purple-700 text-white text-xs font-bold shadow-xs transition-all flex items-center gap-1.5">
+                <i data-lucide="file-down" class="w-3.5 h-3.5"></i>
+                <span>Download Batch PDF (${selectedOrderIds.size})</span>
+              </button>
+              <button onclick="window.batchPrintSelectedOrders()" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs font-bold shadow-xs transition-all flex items-center gap-1.5">
+                <i data-lucide="printer" class="w-3.5 h-3.5"></i>
+                <span>Batch Print Selected</span>
+              </button>
+              <button onclick="window.deleteSelectedOrders()" class="px-3 py-1.5 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs font-bold shadow-xs transition-all flex items-center gap-1.5">
+                <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                <span>Delete Selected</span>
+              </button>
+              <button onclick="window.clearSelectedOrders()" class="px-2.5 py-1 text-slate-500 hover:text-slate-800 text-xs font-semibold">
+                Clear
+              </button>
+            </div>
+          </div>
+        ` : ''}
+
         <!-- Two Column Workspace: Orders Cards & Detailed Preview -->
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
           
           <!-- Left Column: Orders Cards Feed (5 Cols) -->
           <div class="lg:col-span-5 space-y-3 max-h-[calc(100vh-280px)] overflow-y-auto pr-1">
+            <div class="flex items-center justify-between px-2 text-xs text-slate-500 font-semibold">
+              <label class="flex items-center gap-2 cursor-pointer">
+                <input type="checkbox" onchange="window.toggleSelectAllOrders(this.checked)"
+                  class="rounded border-slate-300 text-purple-600 focus:ring-purple-500 cursor-pointer"
+                  ${selectedOrderIds.size > 0 && selectedOrderIds.size === filteredOrders.length ? 'checked' : ''}>
+                <span>Select All Orders (${filteredOrders.length})</span>
+              </label>
+              <span>Click card to inspect</span>
+            </div>
+
             ${filteredOrders.length > 0 ? filteredOrders.map(ord => {
               const isSelected = selectedOrder && selectedOrder.id === ord.id;
               const isBilled = ord.status === "BILLED";
+              const isChecked = selectedOrderIds.has(ord.id);
 
               return `
-                <div class="bg-white p-4 rounded-2xl border ${isSelected ? 'border-purple-600 ring-2 ring-purple-500/20 shadow-md' : 'border-slate-200/80'} shadow-xs hover:border-purple-300 transition-all">
+                <div class="bg-white p-4 rounded-2xl border ${isSelected ? 'border-purple-600 ring-2 ring-purple-500/20 shadow-md' : 'border-slate-200/80'} shadow-xs hover:border-purple-300 transition-all ${isChecked ? 'bg-purple-50/20' : ''}">
                   
-                  <div onclick="window.selectBillingOrder('${ord.id}')" class="cursor-pointer">
-                    <div class="flex justify-between items-start">
-                      <div>
-                        <div class="flex items-center gap-2">
-                          <span class="font-mono text-xs font-bold text-purple-700">${ord.invoiceNumber}</span>
-                          ${ord.hasShortageItems ? `
-                            <span class="px-2 py-0.5 rounded-md bg-red-100 text-red-700 text-[10px] font-black border border-red-200 animate-pulse">
-                              SHORTAGE
-                            </span>
-                          ` : ''}
-                          ${ord.isGst ? `
-                            <span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-blue-100 text-blue-700">GST</span>
-                          ` : ''}
+                  <div class="flex items-start gap-2.5">
+                    <input type="checkbox" onchange="window.toggleSelectOrder('${ord.id}')"
+                      class="mt-1 rounded border-slate-300 text-purple-600 focus:ring-purple-500 cursor-pointer"
+                      ${isChecked ? 'checked' : ''}>
+
+                    <div onclick="window.selectBillingOrder('${ord.id}')" class="cursor-pointer flex-1 min-w-0">
+                      <div class="flex justify-between items-start">
+                        <div>
+                          <div class="flex items-center gap-2">
+                            <span class="font-mono text-xs font-bold text-purple-700">${ord.invoiceNumber}</span>
+                            ${ord.hasShortageItems ? `
+                              <span class="px-2 py-0.5 rounded-md bg-red-100 text-red-700 text-[10px] font-black border border-red-200">
+                                SHORTAGE
+                              </span>
+                            ` : ''}
+                            ${ord.isGst ? `
+                              <span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-blue-100 text-blue-700">GST</span>
+                            ` : ''}
+                            ${ord.discountAmount > 0 ? `
+                              <span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-amber-100 text-amber-800">
+                                Disc: ₹${ord.discountAmount.toFixed(0)}
+                              </span>
+                            ` : ''}
+                          </div>
+                          <h4 class="font-bold text-slate-900 text-sm mt-1 truncate">${ord.shopName}</h4>
+                          <div class="text-[11px] text-slate-500 mt-0.5">
+                            <span>Route: <b>${ord.routeName || 'Assigned Route'}</b></span>
+                          </div>
+                          <div class="text-[11px] text-slate-500">
+                            <span>Booked by: <b>${ord.agentName}</b></span>
+                          </div>
                         </div>
-                        <h4 class="font-bold text-slate-900 text-sm mt-1">${ord.shopName}</h4>
-                        <div class="text-[11px] text-slate-500 mt-0.5">
-                          <span>Route: <b>${ord.routeName || 'Assigned Route'}</b></span>
-                        </div>
-                        <div class="text-[11px] text-slate-500">
-                          <span>Booked by: <b>${ord.agentName}</b></span>
+
+                        <div class="text-right shrink-0">
+                          <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold ${isBilled ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-700'}">
+                            ${isBilled ? 'Billed' : 'Pending'}
+                          </span>
+                          <div class="font-black text-slate-900 text-base mt-1 font-mono">₹${ord.totalAmount.toLocaleString('en-IN', { maximumFractionDigits: 2 })}</div>
                         </div>
                       </div>
 
-                      <div class="text-right">
-                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-bold ${isBilled ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-700'}">
-                          ${isBilled ? 'Billed' : 'Pending'}
-                        </span>
-                        <div class="font-black text-slate-900 text-base mt-1 font-mono">₹${ord.totalAmount.toLocaleString('en-IN', { maximumFractionDigits: 2 })}</div>
+                      <div class="mt-2.5 pt-2 border-t border-slate-100 flex justify-between items-center text-[11px] text-slate-400">
+                        <span>${new Date(ord.createdAt).toLocaleString([], { dateStyle: 'short', timeStyle: 'short' })}</span>
+                        <span>${ord.items.length} Products</span>
                       </div>
-                    </div>
-
-                    <div class="mt-2.5 pt-2 border-t border-slate-100 flex justify-between items-center text-[11px] text-slate-400">
-                      <span>${new Date(ord.createdAt).toLocaleString([], { dateStyle: 'short', timeStyle: 'short' })}</span>
-                      <span>${ord.items.length} Products Added</span>
                     </div>
                   </div>
 
-                  <!-- Click to Expand Products Accordion -->
-                  <div class="mt-2 pt-2 border-t border-slate-100">
-                    <button type="button" onclick="const el = document.getElementById('billing-items-${ord.id}'); el.classList.toggle('hidden');"
-                      class="w-full text-left py-1 text-[11px] font-bold text-purple-600 hover:text-purple-800 flex items-center justify-between">
-                      <span>View ${ord.items.length} Product Items</span>
-                      <i data-lucide="chevron-down" class="w-3.5 h-3.5"></i>
-                    </button>
-                    <div id="billing-items-${ord.id}" class="hidden mt-1.5 p-2 bg-slate-50 rounded-xl space-y-1 text-xs">
-                      ${ord.items.map(it => `
-                        <div class="flex justify-between items-center py-0.5 border-b border-slate-200/40 last:border-0">
-                          <div>
-                            <span class="font-medium text-slate-800">${it.productName}</span>
-                            <span class="text-slate-400 ml-1">× ${it.quantity}</span>
-                            ${it.isShortage ? '<span class="ml-1 text-[10px] text-red-600 font-bold">[Shortage]</span>' : ''}
-                          </div>
-                          <span class="font-mono font-bold text-slate-900">₹${it.subtotal.toLocaleString('en-IN')}</span>
-                        </div>
-                      `).join('')}
+                  <!-- Quick Action Buttons on Card -->
+                  <div class="mt-2.5 pt-2 border-t border-slate-100 flex flex-wrap items-center justify-between gap-1.5">
+                    <div class="flex items-center gap-1">
+                      <button onclick="window.downloadSingleInvoicePDF('${ord.id}')"
+                        class="px-2 py-1 bg-purple-50 hover:bg-purple-100 text-purple-700 font-bold rounded-lg text-[10px] border border-purple-200 flex items-center gap-1 transition-all"
+                        title="Download PDF Invoice">
+                        <i data-lucide="file-down" class="w-3 h-3"></i>
+                        <span>PDF</span>
+                      </button>
+
+                      <button onclick="window.printSingleThermal('${ord.id}')"
+                        class="px-2 py-1 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold rounded-lg text-[10px] flex items-center gap-1 transition-all"
+                        title="Print Thermal POS Receipt">
+                        <i data-lucide="receipt" class="w-3 h-3"></i>
+                        <span>Thermal</span>
+                      </button>
+
+                      <button onclick="window.printSingleA4('${ord.id}')"
+                        class="px-2 py-1 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold rounded-lg text-[10px] flex items-center gap-1 transition-all"
+                        title="Print Standard A4 Invoice">
+                        <i data-lucide="printer" class="w-3 h-3"></i>
+                        <span>A4</span>
+                      </button>
+                    </div>
+
+                    <div class="flex items-center gap-1">
+                      <button onclick="window.openEditOrderModal('${ord.id}')"
+                        class="p-1 rounded-lg text-blue-600 hover:bg-blue-50 border border-slate-200" title="Edit Order">
+                        <i data-lucide="edit-2" class="w-3.5 h-3.5"></i>
+                      </button>
+                      <button onclick="window.deleteOrder('${ord.id}')"
+                        class="p-1 rounded-lg text-red-600 hover:bg-red-50 border border-red-200" title="Delete & Remove Order">
+                        <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                      </button>
                     </div>
                   </div>
 
@@ -492,18 +595,24 @@ window.renderBillingView = function() {
                     <p class="text-xs text-slate-500 mt-0.5">Booked by Sales Agent: <b>${selectedOrder.agentName}</b> (ID: ${selectedOrder.agentId})</p>
                   </div>
 
-                  <!-- Print Buttons -->
+                  <!-- Print & PDF Buttons -->
                   <div class="flex flex-wrap gap-2 w-full sm:w-auto">
-                    <button onclick="window.printThermalReceipt()"
+                    <button onclick="window.downloadSingleInvoicePDF('${selectedOrder.id}')"
                       class="flex-1 sm:flex-none px-3.5 py-2 rounded-xl bg-purple-600 hover:bg-purple-700 text-white text-xs font-bold flex items-center justify-center gap-1.5 shadow-md shadow-purple-500/20 transition-all">
+                      <i data-lucide="file-down" class="w-4 h-4"></i>
+                      <span>Download PDF</span>
+                    </button>
+
+                    <button onclick="window.printThermalReceipt()"
+                      class="flex-1 sm:flex-none px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs font-bold flex items-center justify-center gap-1.5 transition-all">
                       <i data-lucide="receipt" class="w-4 h-4"></i>
-                      <span>Thermal Print (58/80mm)</span>
+                      <span>Thermal</span>
                     </button>
 
                     <button onclick="window.printA4Invoice()"
-                      class="flex-1 sm:flex-none px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs font-bold flex items-center justify-center gap-1.5 transition-all">
+                      class="flex-1 sm:flex-none px-3.5 py-2 rounded-xl border border-slate-300 hover:bg-slate-50 text-slate-700 text-xs font-bold flex items-center justify-center gap-1.5 transition-all">
                       <i data-lucide="printer" class="w-4 h-4"></i>
-                      <span>A4 Invoice</span>
+                      <span>A4 Print</span>
                     </button>
                   </div>
                 </div>
@@ -514,7 +623,7 @@ window.renderBillingView = function() {
                     <div>
                       <h4 class="text-xs font-bold text-red-900">Warehouse Stock Shortage Detected</h4>
                       <p class="text-[11px] text-red-700 mt-0.5">
-                        This order includes items where store demand exceeded current warehouse stock. These items are flagged below as pre-order demand.
+                        This order includes items where store demand exceeded current warehouse stock.
                       </p>
                     </div>
                   </div>
@@ -536,7 +645,7 @@ window.renderBillingView = function() {
                         <tr class="hover:bg-slate-50/50">
                           <td class="py-2.5">
                             <span class="font-bold text-slate-900">${it.productName}</span>
-                            ${it.isShortage ? '<span class="ml-1.5 px-1.5 py-0.5 rounded bg-red-100 text-red-700 text-[10px] font-bold">SHORTAGE PRE-ORDER</span>' : ''}
+                            ${it.isShortage ? '<span class="ml-1.5 px-1.5 py-0.5 rounded bg-red-100 text-red-700 text-[10px] font-bold">SHORTAGE</span>' : ''}
                           </td>
                           <td class="py-2.5 text-center font-bold text-slate-700">${it.quantity}</td>
                           <td class="py-2.5 text-right font-mono text-slate-600">₹${it.unitPrice.toFixed(2)}</td>
@@ -545,9 +654,15 @@ window.renderBillingView = function() {
                       `).join('')}
                     </tbody>
                     <tfoot class="border-t-2 border-slate-200">
+                      ${selectedOrder.discountAmount > 0 ? `
+                        <tr>
+                          <td colspan="3" class="pt-2 text-right text-amber-600 font-medium text-xs">Negotiated Discount:</td>
+                          <td class="pt-2 text-right font-mono font-bold text-amber-600 text-xs">- ₹${selectedOrder.discountAmount.toFixed(2)}</td>
+                        </tr>
+                      ` : ''}
                       ${selectedOrder.isGst ? `
                         <tr>
-                          <td colspan="3" class="pt-2 text-right text-slate-500 font-medium text-xs">Subtotal:</td>
+                          <td colspan="3" class="pt-2 text-right text-slate-500 font-medium text-xs">Taxable Subtotal:</td>
                           <td class="pt-2 text-right font-mono font-bold text-slate-700 text-xs">₹${(selectedOrder.subtotalAmount || (selectedOrder.totalAmount - (selectedOrder.gstAmount||0))).toFixed(2)}</td>
                         </tr>
                         <tr>
@@ -563,7 +678,7 @@ window.renderBillingView = function() {
                   </table>
                 </div>
 
-                <!-- Footer Actions: Mark Billed / Edit / Cancel -->
+                <!-- Footer Actions: Mark Billed / Edit / Delete -->
                 <div class="flex flex-wrap justify-between items-center gap-4 pt-4 border-t border-slate-200">
                   <div class="flex items-center gap-2">
                     ${selectedOrder.status === 'PENDING' ? `
@@ -584,13 +699,13 @@ window.renderBillingView = function() {
                     <button onclick="window.openEditOrderModal('${selectedOrder.id}')"
                       class="px-3.5 py-2 rounded-xl border border-blue-200 text-blue-700 hover:bg-blue-50 text-xs font-bold flex items-center gap-1.5 transition-all">
                       <i data-lucide="edit-3" class="w-4 h-4"></i>
-                      <span>Edit Quantities</span>
+                      <span>Edit Order</span>
                     </button>
 
-                    <button onclick="window.cancelBillingOrder('${selectedOrder.id}')"
+                    <button onclick="window.deleteOrder('${selectedOrder.id}')"
                       class="px-3.5 py-2 rounded-xl border border-red-200 text-red-600 hover:bg-red-50 text-xs font-bold flex items-center gap-1.5 transition-all">
                       <i data-lucide="trash-2" class="w-4 h-4"></i>
-                      <span>Cancel Order</span>
+                      <span>Delete Order</span>
                     </button>
                   </div>
                 </div>
@@ -612,7 +727,239 @@ window.renderBillingView = function() {
   }
 
   // ==========================================
-  // 2. ROUTE BATCH PRINTING (Page-by-Page)
+  // 2. VAN LOADING SHEET TAB (വാഹനം ലോഡിംഗ് ലിസ്റ്റ്)
+  // ==========================================
+  function renderVanLoadingSheetTab(area) {
+    const routeObj = state.routes.find(r => r.id === selectedRouteId) || state.routes[0];
+    const loadingData = state.getVanLoadingSheet(routeObj ? routeObj.id : "ALL", vanDate);
+
+    area.innerHTML = `
+      <div class="space-y-6">
+        
+        <!-- Breadcrumb & Top Page Header -->
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div>
+            <div class="flex items-center gap-2 text-xs text-slate-500 mb-1.5 font-medium">
+              <span class="flex items-center gap-1">
+                <i data-lucide="home" class="w-3.5 h-3.5"></i>
+                <span>Home</span>
+              </span>
+              <i data-lucide="chevron-right" class="w-3.5 h-3.5 text-slate-400"></i>
+              <span class="font-bold text-slate-800">Van Loading Sheet</span>
+            </div>
+            <h2 class="text-2xl font-black text-slate-900 tracking-tight">Van Dispatch & Vehicle Loading Manifest (ലോഡിംഗ് ലിസ്റ്റ്)</h2>
+            <p class="text-xs text-slate-500 mt-0.5">Aggregated product quantities required for vehicle loading before route dispatch</p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2.5">
+            <button onclick="window.downloadVanLoadingPDF()"
+              class="px-3.5 py-2 rounded-xl bg-purple-600 hover:bg-purple-700 text-white text-xs font-bold shadow-md shadow-purple-500/20 flex items-center gap-1.5 transition-all">
+              <i data-lucide="file-down" class="w-4 h-4"></i>
+              <span>Download Loading Sheet (PDF)</span>
+            </button>
+            <button onclick="window.printVanLoadingManifest()"
+              class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs font-bold flex items-center gap-1.5 transition-all">
+              <i data-lucide="printer" class="w-4 h-4"></i>
+              <span>Print Manifest</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Filter Controls -->
+        <div class="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-xs flex flex-wrap items-center justify-between gap-4">
+          <div class="flex flex-wrap items-center gap-3">
+            <div class="flex items-center gap-1.5 text-xs font-bold text-slate-700">
+              <i data-lucide="map-pin" class="w-4 h-4 text-purple-600"></i>
+              <span>Select Route:</span>
+              <select onchange="window.setBillingVanRoute(this.value)" class="bg-slate-50 border border-slate-200 rounded-xl px-3 py-1.5 text-xs font-bold text-slate-900 outline-none">
+                ${state.routes.map(r => `
+                  <option value="${r.id}" ${routeObj && routeObj.id === r.id ? 'selected' : ''}>${r.name}</option>
+                `).join('')}
+              </select>
+            </div>
+
+            <div class="flex items-center gap-1.5 text-xs font-bold text-slate-700">
+              <i data-lucide="calendar" class="w-4 h-4 text-emerald-600"></i>
+              <span>Dispatch Date:</span>
+              <input type="date" value="${vanDate}" onchange="window.setBillingVanDate(this.value)"
+                class="bg-slate-50 border border-slate-200 rounded-xl px-3 py-1.5 text-xs font-bold text-slate-900 outline-none">
+            </div>
+          </div>
+
+          <div class="text-xs font-bold text-slate-600">
+            Delivery Route: <span class="text-purple-700 font-black">${routeObj ? routeObj.name : 'Selected Route'}</span>
+          </div>
+        </div>
+
+        <!-- Summary KPI Cards -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+          <div class="bg-gradient-to-r from-purple-800 to-indigo-900 rounded-2xl p-5 text-white shadow-lg shadow-purple-900/20">
+            <div class="text-xs font-bold text-purple-200 uppercase tracking-wider mb-1">Total Cargo Worth</div>
+            <div class="text-2xl font-black mt-1 font-mono">₹${loadingData.totalValue.toLocaleString('en-IN', { maximumFractionDigits: 2 })}</div>
+            <div class="text-[11px] text-purple-100 mt-1">${loadingData.ordersCount} Customer Bills</div>
+          </div>
+
+          <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-xs">
+            <div class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-1">Total Units to Load</div>
+            <div class="text-2xl font-black text-slate-900 font-mono">${loadingData.totalUnits.toLocaleString('en-IN')}</div>
+            <div class="text-[11px] text-slate-500 mt-1">Total physical packets/bags</div>
+          </div>
+
+          <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-xs">
+            <div class="text-xs font-bold text-purple-600 uppercase tracking-wider mb-1">Distinct Products</div>
+            <div class="text-2xl font-black text-purple-700 font-mono">${loadingData.items.length} SKUs</div>
+            <div class="text-[11px] text-slate-500 mt-1">Food & Cleaning catalog</div>
+          </div>
+
+          <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-xs">
+            <div class="text-xs font-bold text-emerald-600 uppercase tracking-wider mb-1">Covered Outlets</div>
+            <div class="text-2xl font-black text-emerald-600 font-mono">${new Set(loadingData.orders.map(o => o.shopId)).size} Stores</div>
+            <div class="text-[11px] text-slate-500 mt-1">Receiving orders on ${vanDate}</div>
+          </div>
+        </div>
+
+        <!-- Consolidated Loading Table -->
+        <div class="bg-white rounded-2xl border border-slate-200/80 shadow-xs overflow-hidden">
+          <div class="px-6 py-4 border-b border-slate-100 flex justify-between items-center bg-slate-50/50">
+            <div>
+              <h3 class="font-bold text-slate-900 text-base flex items-center gap-2">
+                <i data-lucide="package-check" class="w-5 h-5 text-purple-600"></i>
+                <span>Vehicle Loading Cargo Table</span>
+              </h3>
+              <p class="text-xs text-slate-500 mt-0.5">Physical items to pack in delivery van before starting route</p>
+            </div>
+            <span class="text-xs font-bold px-3 py-1 rounded-full bg-purple-50 text-purple-700 border border-purple-200">
+              ${loadingData.items.length} Product Lines
+            </span>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-sm">
+              <thead class="bg-slate-50/70 text-slate-500 text-xs font-semibold border-b border-slate-100">
+                <tr>
+                  <th class="px-6 py-3.5 w-16">#</th>
+                  <th class="px-6 py-3.5">Product Name</th>
+                  <th class="px-6 py-3.5">Category</th>
+                  <th class="px-6 py-3.5">SKU / Code</th>
+                  <th class="px-6 py-3.5 text-center font-bold text-purple-700">Units to Load</th>
+                  <th class="px-6 py-3.5 text-right">Unit Wholesale Price</th>
+                  <th class="px-6 py-3.5 text-right font-bold text-slate-900">Total Value</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100">
+                ${loadingData.items.length > 0 ? loadingData.items.map((it, idx) => `
+                  <tr class="hover:bg-slate-50/80 transition-colors">
+                    <td class="px-6 py-3.5 text-slate-400 font-bold">${idx + 1}</td>
+                    <td class="px-6 py-3.5 font-bold text-slate-900">${it.name}</td>
+                    <td class="px-6 py-3.5 text-xs text-slate-500">${it.category}</td>
+                    <td class="px-6 py-3.5 text-xs font-mono text-slate-600">${it.sku}</td>
+                    <td class="px-6 py-3.5 text-center font-mono font-black text-purple-700 text-base">
+                      ${it.quantity} <span class="text-xs font-normal text-slate-400">${it.unit}</span>
+                    </td>
+                    <td class="px-6 py-3.5 text-right font-mono text-slate-600">₹${it.price.toFixed(2)}</td>
+                    <td class="px-6 py-3.5 text-right font-mono font-bold text-slate-900">₹${it.totalValue.toLocaleString('en-IN', { maximumFractionDigits: 2 })}</td>
+                  </tr>
+                `).join('') : `
+                  <tr>
+                    <td colspan="7" class="px-6 py-10 text-center text-slate-400 text-xs">
+                      No orders scheduled for this route on ${vanDate}.
+                    </td>
+                  </tr>
+                `}
+              </tbody>
+              <tfoot class="bg-slate-50 font-bold border-t border-slate-200">
+                <tr>
+                  <td colspan="4" class="px-6 py-3.5 text-right text-xs uppercase text-slate-600">Total Delivery Van Load:</td>
+                  <td class="px-6 py-3.5 text-center text-purple-700 font-black font-mono text-base">${loadingData.totalUnits} Units</td>
+                  <td></td>
+                  <td class="px-6 py-3.5 text-right text-slate-900 font-black font-mono text-base">₹${loadingData.totalValue.toLocaleString('en-IN', { maximumFractionDigits: 2 })}</td>
+                </tr>
+              </tfoot>
+            </table>
+          </div>
+        </div>
+
+      </div>
+    `;
+
+    window.setBillingVanRoute = function(rId) {
+      window.billingSelectedRouteId = rId;
+      selectedRouteId = rId;
+      renderVanLoadingSheetTab(area);
+    };
+
+    window.setBillingVanDate = function(dStr) {
+      window.billingVanDate = dStr;
+      vanDate = dStr;
+      renderVanLoadingSheetTab(area);
+    };
+
+    window.downloadVanLoadingPDF = function() {
+      window.downloadVanLoadingSheetPDF(loadingData);
+    };
+
+    window.printVanLoadingManifest = function() {
+      const printContainer = document.getElementById("a4PrintSection");
+      printContainer.innerHTML = `
+        <div style="max-width: 800px; margin: 0 auto; padding: 20px; font-family: sans-serif;">
+          <div style="border-bottom: 2px solid #7c3aed; padding-bottom: 15px; margin-bottom: 20px; display: flex; justify-content: space-between;">
+            <div>
+              <h1 style="font-size: 22px; font-weight: bold; color: #5b21b6; margin: 0;">VEHICLE DISPATCH LOADING MANIFEST</h1>
+              <p style="color: #64748b; font-size: 12px; margin: 4px 0 0 0;">Route Sales FMCG Distribution Hub</p>
+            </div>
+            <div style="text-align: right;">
+              <div style="font-size: 14px; font-weight: bold;">Route: ${loadingData.routeName}</div>
+              <div style="font-size: 12px; color: #64748b;">Dispatch Date: ${loadingData.dateStr}</div>
+            </div>
+          </div>
+
+          <table style="width: 100%; border-collapse: collapse; margin-bottom: 20px;">
+            <thead>
+              <tr style="background: #f1f5f9; border-bottom: 2px solid #cbd5e1; text-align: left;">
+                <th style="padding: 8px; font-size: 11px;">#</th>
+                <th style="padding: 8px; font-size: 11px;">Product Name</th>
+                <th style="padding: 8px; font-size: 11px;">SKU</th>
+                <th style="padding: 8px; font-size: 11px; text-align: center;">Qty to Load</th>
+                <th style="padding: 8px; font-size: 11px; text-align: right;">Unit Rate</th>
+                <th style="padding: 8px; font-size: 11px; text-align: right;">Total Worth</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${loadingData.items.map((it, idx) => `
+                <tr style="border-bottom: 1px solid #e2e8f0; font-size: 12px;">
+                  <td style="padding: 8px;">${idx + 1}</td>
+                  <td style="padding: 8px; font-weight: bold;">${it.name}</td>
+                  <td style="padding: 8px; font-family: monospace;">${it.sku}</td>
+                  <td style="padding: 8px; text-align: center; font-weight: bold;">${it.quantity} ${it.unit}</td>
+                  <td style="padding: 8px; text-align: right;">₹${it.price.toFixed(2)}</td>
+                  <td style="padding: 8px; text-align: right; font-weight: bold;">₹${it.totalValue.toFixed(2)}</td>
+                </tr>
+              `).join('')}
+            </tbody>
+            <tfoot>
+              <tr style="border-top: 2px solid #5b21b6; font-size: 14px; font-weight: bold;">
+                <td colspan="3" style="padding: 10px; text-align: right;">Total Units:</td>
+                <td style="padding: 10px; text-align: center;">${loadingData.totalUnits}</td>
+                <td style="padding: 10px; text-align: right;">Total Worth:</td>
+                <td style="padding: 10px; text-align: right; color: #5b21b6;">₹${loadingData.totalValue.toFixed(2)}</td>
+              </tr>
+            </tfoot>
+          </table>
+
+          <div style="margin-top: 40px; display: flex; justify-content: space-between; font-size: 12px; color: #64748b;">
+            <div>Warehouse Dispatcher: ___________________</div>
+            <div>Driver / Salesman Sign: ___________________</div>
+          </div>
+        </div>
+      `;
+      document.body.classList.remove("print-batch");
+      document.body.classList.add("print-a4");
+      window.print();
+    };
+  }
+
+  // ==========================================
+  // 3. ROUTE BATCH PRINTING (Page-by-Page & PDF)
   // ==========================================
   function renderRouteBatchPrinting(area) {
     const routeObj = state.routes.find(r => r.id === selectedRouteId) || state.routes[0];
@@ -632,8 +979,8 @@ window.renderBillingView = function() {
               <i data-lucide="chevron-right" class="w-3.5 h-3.5 text-slate-400"></i>
               <span class="font-bold text-slate-800">Route Batch Printing</span>
             </div>
-            <h2 class="text-2xl font-black text-slate-900 tracking-tight">Full Route Invoices Batch Print</h2>
-            <p class="text-xs text-slate-500 mt-0.5">Select a route to view total route orders and print all invoices page-by-page</p>
+            <h2 class="text-2xl font-black text-slate-900 tracking-tight">Full Route Invoices Batch Print & PDF</h2>
+            <p class="text-xs text-slate-500 mt-0.5">Select a route to view total route orders, print page-by-page or download unified PDF bundle</p>
           </div>
 
           <!-- Select Route Dropdown -->
@@ -665,14 +1012,18 @@ window.renderBillingView = function() {
             <div class="text-xs text-slate-500 mt-1">${routeObj ? routeObj.area : ''}</div>
           </div>
 
-          <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-xs flex flex-col justify-between">
-            <span class="text-xs font-bold text-slate-400 uppercase tracking-wider">Batch Print Trigger</span>
-            <button onclick="window.printRouteBatch('${routeObj ? routeObj.id : ''}')"
-              class="mt-2 w-full py-3 bg-purple-600 hover:bg-purple-700 text-white font-bold rounded-xl text-xs flex items-center justify-center gap-2 shadow-md shadow-purple-600/25 transition-all">
-              <i data-lucide="printer" class="w-4 h-4"></i>
-              <span>Print All ${routeOrders.length} Invoices (Page-by-Page)</span>
+          <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-xs space-y-2">
+            <span class="text-xs font-bold text-slate-400 uppercase tracking-wider">Batch Operations</span>
+            <button onclick="window.downloadRouteBatchPDF()"
+              class="w-full py-2 bg-purple-600 hover:bg-purple-700 text-white font-bold rounded-xl text-xs flex items-center justify-center gap-2 shadow-md shadow-purple-600/25 transition-all">
+              <i data-lucide="file-down" class="w-4 h-4"></i>
+              <span>Download Batch Invoices PDF</span>
             </button>
-            <div class="text-[11px] text-slate-400 text-center mt-1">Inserts automatic page break per bill</div>
+            <button onclick="window.printRouteBatch('${routeObj ? routeObj.id : ''}')"
+              class="w-full py-2 bg-slate-800 hover:bg-slate-900 text-white font-bold rounded-xl text-xs flex items-center justify-center gap-2 transition-all">
+              <i data-lucide="printer" class="w-4 h-4"></i>
+              <span>Print All ${routeOrders.length} Invoices</span>
+            </button>
           </div>
         </div>
 
@@ -694,8 +1045,10 @@ window.renderBillingView = function() {
                   <th class="py-3 px-6">Store Name</th>
                   <th class="py-3 px-6">Sales Agent</th>
                   <th class="py-3 px-6">Items</th>
+                  <th class="py-3 px-6">Discount</th>
                   <th class="py-3 px-6">Tax Status</th>
                   <th class="py-3 px-6 text-right">Amount</th>
+                  <th class="py-3 px-6 text-center">PDF</th>
                 </tr>
               </thead>
               <tbody class="divide-y divide-slate-100">
@@ -705,16 +1058,25 @@ window.renderBillingView = function() {
                     <td class="py-3.5 px-6 font-bold text-slate-900">${ord.shopName}</td>
                     <td class="py-3.5 px-6 text-slate-600 font-medium">${ord.agentName}</td>
                     <td class="py-3.5 px-6 text-slate-600">${ord.items.length} line items</td>
+                    <td class="py-3.5 px-6 font-mono ${ord.discountAmount > 0 ? 'text-amber-600 font-bold' : 'text-slate-400'}">
+                      ${ord.discountAmount > 0 ? `₹${ord.discountAmount.toFixed(0)}` : '—'}
+                    </td>
                     <td class="py-3.5 px-6">
                       <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${ord.isGst ? 'bg-blue-100 text-blue-700' : 'bg-slate-100 text-slate-600'}">
                         ${ord.isGst ? `GST ${ord.gstRate || 18}%` : 'Non-GST'}
                       </span>
                     </td>
                     <td class="py-3.5 px-6 text-right font-mono font-bold text-slate-900">₹${ord.totalAmount.toLocaleString('en-IN', { maximumFractionDigits: 2 })}</td>
+                    <td class="py-3.5 px-6 text-center">
+                      <button onclick="window.downloadSingleInvoicePDF('${ord.id}')"
+                        class="p-1 rounded-lg hover:bg-purple-50 text-purple-600 transition-all" title="Download PDF">
+                        <i data-lucide="file-down" class="w-4 h-4"></i>
+                      </button>
+                    </td>
                   </tr>
                 `).join('') : `
                   <tr>
-                    <td colspan="6" class="py-10 text-center text-slate-400">No active orders placed on this route yet.</td>
+                    <td colspan="8" class="py-10 text-center text-slate-400">No active orders placed on this route yet.</td>
                   </tr>
                 `}
               </tbody>
@@ -724,10 +1086,18 @@ window.renderBillingView = function() {
 
       </div>
     `;
+
+    window.downloadRouteBatchPDF = function() {
+      if (routeOrders.length === 0) {
+        alert("No active orders found on this route to download.");
+        return;
+      }
+      window.downloadBatchInvoicesPDF(routeOrders);
+    };
   }
 
   // ==========================================
-  // 3. SALESMAN DASHBOARDS & MONTHLY STATEMENTS
+  // 4. SALESMAN DASHBOARDS & MONTHLY STATEMENTS
   // ==========================================
   function renderSalesmanDashboards(area) {
     const agents = state.users.filter(u => u.role === "FIELD_AGENT");
@@ -735,6 +1105,7 @@ window.renderBillingView = function() {
     const agentOrders = activeOrders.filter(o => o.agentId === (activeAgent ? activeAgent.id : ""));
     const agentTotalSales = agentOrders.reduce((sum, o) => sum + (o.totalAmount || 0), 0);
     const agentShops = new Set(agentOrders.map(o => o.shopId)).size;
+    const totalDiscountsGiven = agentOrders.reduce((sum, o) => sum + (o.discountAmount || 0), 0);
 
     area.innerHTML = `
       <div class="space-y-6">
@@ -750,22 +1121,36 @@ window.renderBillingView = function() {
               <span class="font-bold text-slate-800">Salesman Dashboards</span>
             </div>
             <h2 class="text-2xl font-black text-slate-900 tracking-tight">Sales Staff Performance & Order Tracking</h2>
-            <p class="text-xs text-slate-500 mt-0.5">Track every order by user ID and route, including cross-route bookings</p>
+            <p class="text-xs text-slate-500 mt-0.5">Track collections, daily booked stock, discount records, and attendance calendar</p>
           </div>
 
-          <!-- Select Salesman Dropdown -->
-          <div class="flex items-center gap-2 bg-white p-2 rounded-2xl border border-slate-200/80 shadow-xs">
-            <span class="text-xs font-bold text-slate-500 px-2 flex items-center gap-1">
-              <i data-lucide="user-check" class="w-4 h-4 text-purple-600"></i>
-              <span>Select Salesman:</span>
-            </span>
-            <select onchange="window.setBillingAgentFilter(this.value)"
-              class="bg-slate-50 border border-slate-200 text-slate-900 text-xs font-bold rounded-xl px-3 py-2 outline-none">
-              ${agents.map(a => `
-                <option value="${a.id}" ${activeAgent && activeAgent.id === a.id ? 'selected' : ''}>${a.fullName}</option>
-              `).join('')}
-            </select>
+          <div class="flex flex-wrap items-center gap-2.5">
+            <button onclick="window.downloadCurrentStaffStatementPDF()"
+              class="px-3.5 py-2 rounded-xl bg-purple-600 hover:bg-purple-700 text-white text-xs font-bold shadow-md shadow-purple-500/20 flex items-center gap-1.5 transition-all">
+              <i data-lucide="file-down" class="w-4 h-4"></i>
+              <span>Download Monthly Statement (PDF)</span>
+            </button>
+
+            <button onclick="window.openStaffDetailsModal('${activeAgent ? activeAgent.id : ''}')"
+              class="px-3.5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold shadow-md shadow-blue-500/20 flex items-center gap-1.5 transition-all">
+              <i data-lucide="calendar" class="w-4 h-4"></i>
+              <span>View Attendance Calendar</span>
+            </button>
           </div>
+        </div>
+
+        <!-- Select Salesman Dropdown -->
+        <div class="flex items-center gap-2 bg-white p-3 rounded-2xl border border-slate-200/80 shadow-xs">
+          <span class="text-xs font-bold text-slate-500 px-2 flex items-center gap-1">
+            <i data-lucide="user-check" class="w-4 h-4 text-purple-600"></i>
+            <span>Select Sales Agent:</span>
+          </span>
+          <select onchange="window.setBillingAgentFilter(this.value)"
+            class="bg-slate-50 border border-slate-200 text-slate-900 text-xs font-bold rounded-xl px-3 py-1.5 outline-none">
+            ${agents.map(a => `
+              <option value="${a.id}" ${activeAgent && activeAgent.id === a.id ? 'selected' : ''}>${a.fullName} (${a.username})</option>
+            `).join('')}
+          </select>
         </div>
 
         <!-- Salesman KPI Header -->
@@ -783,9 +1168,9 @@ window.renderBillingView = function() {
           </div>
 
           <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-xs">
-            <span class="text-xs font-bold text-slate-400 uppercase tracking-wider">User Account & Phone</span>
-            <div class="text-sm font-bold text-slate-900 mt-2">${activeAgent ? activeAgent.fullName : 'Agent'}</div>
-            <div class="text-xs text-slate-500 mt-1">${activeAgent ? (activeAgent.phone || activeAgent.username) : ''}</div>
+            <span class="text-xs font-bold text-slate-400 uppercase tracking-wider">Discounts Negotiated</span>
+            <div class="text-2xl font-black text-amber-600 font-mono mt-2">₹${totalDiscountsGiven.toLocaleString('en-IN', { maximumFractionDigits: 0 })}</div>
+            <div class="text-xs text-slate-500 mt-1">Total rep price deductions</div>
           </div>
 
           <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-xs">
@@ -815,9 +1200,10 @@ window.renderBillingView = function() {
                   <th class="py-3 px-6">Date</th>
                   <th class="py-3 px-6">Store Name</th>
                   <th class="py-3 px-6">Route</th>
-                  <th class="py-3 px-6">Items</th>
+                  <th class="py-3 px-6">Discount</th>
                   <th class="py-3 px-6">Tax</th>
                   <th class="py-3 px-6 text-right">Amount</th>
+                  <th class="py-3 px-6 text-center">PDF</th>
                 </tr>
               </thead>
               <tbody class="divide-y divide-slate-100">
@@ -827,17 +1213,25 @@ window.renderBillingView = function() {
                     <td class="py-3.5 px-6 text-slate-500 font-mono">${new Date(ord.createdAt).toLocaleDateString([], { month: 'short', day: 'numeric', year: 'numeric' })}</td>
                     <td class="py-3.5 px-6 font-bold text-slate-900">${ord.shopName}</td>
                     <td class="py-3.5 px-6 text-slate-600">${ord.routeName || 'Assigned Route'}</td>
-                    <td class="py-3.5 px-6 text-slate-600">${ord.items.length} Products</td>
+                    <td class="py-3.5 px-6 font-mono ${ord.discountAmount > 0 ? 'text-amber-600 font-bold' : 'text-slate-400'}">
+                      ${ord.discountAmount > 0 ? `₹${ord.discountAmount.toFixed(0)}` : '—'}
+                    </td>
                     <td class="py-3.5 px-6">
                       <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${ord.isGst ? 'bg-blue-100 text-blue-700' : 'bg-slate-100 text-slate-600'}">
                         ${ord.isGst ? `GST ${ord.gstRate || 18}%` : 'Non-GST'}
                       </span>
                     </td>
                     <td class="py-3.5 px-6 text-right font-mono font-bold text-slate-900">₹${ord.totalAmount.toLocaleString('en-IN', { maximumFractionDigits: 2 })}</td>
+                    <td class="py-3.5 px-6 text-center">
+                      <button onclick="window.downloadSingleInvoicePDF('${ord.id}')"
+                        class="p-1 rounded-lg hover:bg-purple-50 text-purple-600 transition-all" title="Download PDF">
+                        <i data-lucide="file-down" class="w-4 h-4"></i>
+                      </button>
+                    </td>
                   </tr>
                 `).join('') : `
                   <tr>
-                    <td colspan="7" class="py-10 text-center text-slate-400">No orders recorded for this sales representative yet.</td>
+                    <td colspan="8" class="py-10 text-center text-slate-400">No orders recorded for this sales representative yet.</td>
                   </tr>
                 `}
               </tbody>
@@ -847,10 +1241,16 @@ window.renderBillingView = function() {
 
       </div>
     `;
+
+    window.downloadCurrentStaffStatementPDF = function() {
+      if (!activeAgent) return;
+      const staffData = state.getStaffDetails(activeAgent.id);
+      window.downloadStaffStatementPDF(staffData);
+    };
   }
 
   // ==========================================
-  // 4. TODAY'S LIVE SALES TRACKER
+  // 5. TODAY'S LIVE SALES TRACKER
   // ==========================================
   function renderTodayLiveSales(area) {
     area.innerHTML = `
@@ -965,8 +1365,150 @@ window.renderBillingView = function() {
   }
 
   // ==========================================
-  // PRINT HANDLERS & MODAL ACTIONS
+  // FILTERS, SELECTION & MODAL ACTIONS
   // ==========================================
+  window.setBillingFilter = function(status) {
+    window.billingFilterStatus = status;
+    filterStatus = status;
+    renderActiveScreen();
+  };
+
+  window.setBillingRouteFilter = function(rId) {
+    window.billingSelectedRouteId = rId;
+    selectedRouteId = rId;
+    renderActiveScreen();
+  };
+
+  window.setBillingAgentFilter = function(aId) {
+    window.billingSelectedAgentId = aId;
+    selectedAgentId = aId;
+    renderActiveScreen();
+  };
+
+  window.selectBillingOrder = function(oId) {
+    window.billingSelectedOrderId = oId;
+    selectedOrderId = oId;
+    renderActiveScreen();
+  };
+
+  window.toggleSelectOrder = function(id) {
+    if (!window.selectedOrderIds) window.selectedOrderIds = new Set();
+    if (window.selectedOrderIds.has(id)) {
+      window.selectedOrderIds.delete(id);
+    } else {
+      window.selectedOrderIds.add(id);
+    }
+    renderActiveScreen();
+  };
+
+  window.toggleSelectAllOrders = function(checked) {
+    if (!window.selectedOrderIds) window.selectedOrderIds = new Set();
+    if (checked) {
+      filteredOrders.forEach(o => window.selectedOrderIds.add(o.id));
+    } else {
+      window.selectedOrderIds.clear();
+    }
+    renderActiveScreen();
+  };
+
+  window.clearSelectedOrders = function() {
+    if (window.selectedOrderIds) window.selectedOrderIds.clear();
+    renderActiveScreen();
+  };
+
+  window.downloadSelectedOrdersPDF = function() {
+    const list = state.orders.filter(o => window.selectedOrderIds && window.selectedOrderIds.has(o.id));
+    if (list.length === 0) {
+      alert("No orders selected.");
+      return;
+    }
+    window.downloadBatchInvoicesPDF(list);
+  };
+
+  window.downloadSingleInvoicePDF = function(orderId) {
+    const order = state.orders.find(o => o.id === orderId);
+    if (order) {
+      window.downloadInvoicePDF(order);
+    }
+  };
+
+  window.batchPrintSelectedOrders = function() {
+    const list = state.orders.filter(o => window.selectedOrderIds && window.selectedOrderIds.has(o.id));
+    if (list.length === 0) {
+      alert("No orders selected for printing.");
+      return;
+    }
+    const printContainer = document.getElementById("batchPrintSection");
+    printContainer.innerHTML = list.map((ord, idx) => `
+      <div class="page-break" style="max-width: 800px; margin: 0 auto; padding: 20px; font-family: sans-serif; min-height: 90vh;">
+        <div style="display: flex; justify-content: space-between; border-bottom: 2px solid #7c3aed; padding-bottom: 12px; margin-bottom: 16px;">
+          <div>
+            <h1 style="font-size: 22px; font-weight: bold; color: #5b21b6; margin: 0;">${ord.isGst ? 'TAX INVOICE' : 'COMMERCIAL INVOICE'}</h1>
+            <p style="color: #64748b; font-size: 11px; margin: 3px 0 0 0;">Route: ${ord.routeName || 'Assigned'} (Bill ${idx + 1} of ${list.length})</p>
+          </div>
+          <div style="text-align: right;">
+            <div style="font-size: 16px; font-weight: bold; font-family: monospace;">${ord.invoiceNumber}</div>
+            <div style="font-size: 11px; color: #64748b;">Date: ${new Date(ord.createdAt).toLocaleDateString()}</div>
+          </div>
+        </div>
+
+        <div style="display: flex; justify-content: space-between; margin-bottom: 20px;">
+          <div>
+            <div style="font-size: 11px; font-weight: bold; color: #64748b; text-transform: uppercase;">Customer Outlet:</div>
+            <div style="font-size: 15px; font-weight: bold; margin-top: 2px;">${ord.shopName}</div>
+            <div style="font-size: 12px; color: #475569;">${ord.shopAddress || ''} • Tel: ${ord.shopPhone || 'N/A'}</div>
+          </div>
+          <div style="text-align: right;">
+            <div style="font-size: 11px; font-weight: bold; color: #64748b; text-transform: uppercase;">Booked By:</div>
+            <div style="font-size: 13px; font-weight: bold; margin-top: 2px;">${ord.agentName}</div>
+          </div>
+        </div>
+
+        <table style="width: 100%; border-collapse: collapse; margin-bottom: 20px;">
+          <thead>
+            <tr style="background: #f1f5f9; border-bottom: 2px solid #cbd5e1; text-align: left;">
+              <th style="padding: 8px; font-size: 11px;">Item Description</th>
+              <th style="padding: 8px; font-size: 11px; text-align: center;">Qty</th>
+              <th style="padding: 8px; font-size: 11px; text-align: right;">Rate</th>
+              <th style="padding: 8px; font-size: 11px; text-align: right;">Amount</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${ord.items.map(it => `
+              <tr style="border-bottom: 1px solid #e2e8f0; font-size: 12px;">
+                <td style="padding: 8px;">${it.productName}</td>
+                <td style="padding: 8px; text-align: center;">${it.quantity}</td>
+                <td style="padding: 8px; text-align: right;">₹${it.unitPrice.toFixed(2)}</td>
+                <td style="padding: 8px; text-align: right; font-weight: bold;">₹${it.subtotal.toFixed(2)}</td>
+              </tr>
+            `).join('')}
+          </tbody>
+          <tfoot>
+            <tr style="border-top: 2px solid #5b21b6; font-size: 14px; font-weight: bold;">
+              <td colspan="3" style="padding: 10px; text-align: right;">Grand Total:</td>
+              <td style="padding: 10px; text-align: right; color: #5b21b6;">₹${ord.totalAmount.toFixed(2)}</td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+    `).join('');
+    document.body.classList.remove("print-a4");
+    document.body.classList.add("print-batch");
+    window.print();
+  };
+
+  window.deleteSelectedOrders = async function() {
+    if (!window.selectedOrderIds || window.selectedOrderIds.size === 0) return;
+    if (confirm(`Completely delete and remove ${window.selectedOrderIds.size} selected orders from cards and database? Inventory will be rolled back.`)) {
+      const ids = Array.from(window.selectedOrderIds);
+      await state.bulkDeleteOrders(ids);
+      window.selectedOrderIds.clear();
+      window.billingSelectedOrderId = null;
+      window.showToast("Selected orders completely deleted and stock restored!");
+      renderActiveScreen();
+    }
+  };
+
   window.markCurrentOrderBilled = async function() {
     if (!selectedOrder) return;
     try {
@@ -978,18 +1520,22 @@ window.renderBillingView = function() {
     }
   };
 
-  window.cancelBillingOrder = async function(orderId) {
-    const reason = prompt("Enter reason for order cancellation:", "Cancelled by Billing Desk request");
-    if (reason) {
-      try {
-        await state.cancelOrder(orderId, reason);
-        window.showToast("Order cancelled and inventory restored!");
-        window.billingSelectedOrderId = null;
-        window.renderBillingView();
-      } catch (err) {
-        alert("Cancellation failed: " + err.message);
-      }
-    }
+  window.printSingleThermal = function(orderId) {
+    const ord = state.orders.find(o => o.id === orderId);
+    if (!ord) return;
+    window.billingSelectedOrderId = orderId;
+    selectedOrderId = orderId;
+    renderActiveScreen();
+    setTimeout(() => window.printThermalReceipt(), 50);
+  };
+
+  window.printSingleA4 = function(orderId) {
+    const ord = state.orders.find(o => o.id === orderId);
+    if (!ord) return;
+    window.billingSelectedOrderId = orderId;
+    selectedOrderId = orderId;
+    renderActiveScreen();
+    setTimeout(() => window.printA4Invoice(), 50);
   };
 
   // Thermal Receipt Printing
@@ -1000,7 +1546,7 @@ window.renderBillingView = function() {
     printContainer.innerHTML = `
       <div style="text-align: center; margin-bottom: 5px;">
         <div style="font-size: 14px; font-weight: bold;">ROUTE SALES ENTERPRISE</div>
-        <div style="font-size: 9px;">Distribution & Supply Hub</div>
+        <div style="font-size: 9px;">FMCG Distribution Hub</div>
         <div style="font-size: 9px;">Route: ${selectedOrder.routeName || 'General'}</div>
         <div style="font-size: 9px;">Agent: ${selectedOrder.agentName}</div>
         ${selectedOrder.isGst ? `<div style="font-size: 9px; font-weight: bold;">GSTIN: ${selectedOrder.gstNumber || '32AABCS1429B1Z'}</div>` : ''}
@@ -1039,6 +1585,12 @@ window.renderBillingView = function() {
           `).join('')}
         </tbody>
       </table>
+
+      ${selectedOrder.discountAmount > 0 ? `
+        <div style="font-size: 10px; text-align: right; color: #b45309; margin: 2px 0;">
+          Discount: - ₹${selectedOrder.discountAmount.toFixed(2)}
+        </div>
+      ` : ''}
 
       ${selectedOrder.isGst ? `
         <div style="font-size: 10px; text-align: right; margin: 2px 0;">
@@ -1113,6 +1665,12 @@ window.renderBillingView = function() {
             `).join('')}
           </tbody>
           <tfoot>
+            ${selectedOrder.discountAmount > 0 ? `
+              <tr>
+                <td colspan="3" style="padding: 8px 10px; text-align: right; color: #b45309; font-size: 13px; font-weight: bold;">Negotiated Discount:</td>
+                <td style="padding: 8px 10px; text-align: right; font-weight: bold; font-size: 13px; color: #b45309;">- ₹${selectedOrder.discountAmount.toFixed(2)}</td>
+              </tr>
+            ` : ''}
             ${selectedOrder.isGst ? `
               <tr>
                 <td colspan="3" style="padding: 8px 10px; text-align: right; color: #64748b; font-size: 13px;">Subtotal:</td>
@@ -1202,6 +1760,12 @@ window.renderBillingView = function() {
               `).join('')}
             </tbody>
             <tfoot>
+              ${ord.discountAmount > 0 ? `
+                <tr>
+                  <td colspan="3" style="padding: 6px 8px; text-align: right; color: #b45309; font-size: 12px; font-weight: bold;">Negotiated Discount:</td>
+                  <td style="padding: 6px 8px; text-align: right; font-weight: bold; font-size: 12px; color: #b45309;">- ₹${ord.discountAmount.toFixed(2)}</td>
+                </tr>
+              ` : ''}
               ${ord.isGst ? `
                 <tr>
                   <td colspan="3" style="padding: 6px 8px; text-align: right; color: #64748b; font-size: 12px;">Subtotal:</td>

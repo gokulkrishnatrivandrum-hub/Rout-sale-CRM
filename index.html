@@ -3,13 +3,20 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>Route Sales CRM | Enterprise Distribution & Operations</title>
+  <title>Spanish Trading | Route Sales CRM & ERP</title>
   
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   
   <!-- Lucide Icons CDN -->
   <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Chart.js CDN for Route & Analytics Graphs -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <!-- jsPDF & AutoTable CDN for Client-side PDF Generation -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
 
   <!-- Firebase App & Firestore SDKs (Compat CDN) -->
   <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
@@ -158,46 +165,117 @@
           </div>
           <div>
             <label class="block text-xs font-bold text-slate-700 mb-1">Distributor / Supplier</label>
-            <input type="text" id="prodDistributorInput" placeholder="e.g. Jojo Optima, Tara Tekno"
+            <input type="text" id="prodDistributorInput" placeholder="e.g. Malabar Agro Mills, CleanMax Care"
               class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-blue-500">
           </div>
         </div>
 
         <div class="grid grid-cols-2 gap-3">
           <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1">Category</label>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Category *</label>
             <select id="prodCategoryInput" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white">
-              <option value="Electronic">Electronic</option>
-              <option value="Home Living">Home Living</option>
-              <option value="Snacks">Snacks</option>
-              <option value="Bakery">Bakery</option>
-              <option value="Nuts & Dry Fruits">Nuts & Dry Fruits</option>
-              <option value="Sweets">Sweets</option>
-              <option value="General">General</option>
+              <option value="Food Products">Food Products</option>
+              <option value="Cleaning Products">Cleaning Products</option>
+              <option value="Beverages & Spices">Beverages & Spices</option>
+              <option value="Bakery & Sweets">Bakery & Sweets</option>
+              <option value="General FMCG">General FMCG</option>
             </select>
           </div>
           <div>
             <label class="block text-xs font-bold text-slate-700 mb-1">Unit / Packaging</label>
-            <input type="text" id="prodUnitInput" placeholder="Pcs, Unit, Box, Pkt, etc."
+            <input type="text" id="prodUnitInput" placeholder="Bag, Can, Bottle, Pkt, Box, etc."
+              class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-blue-500">
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Cost / Purchase Price (₹) *</label>
+            <input type="number" step="0.5" id="prodCostPriceInput" required placeholder="e.g. 340.00"
+              class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-blue-500 font-mono">
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Wholesale Selling Price (₹) *</label>
+            <input type="number" step="0.5" id="prodPriceInput" required placeholder="e.g. 395.00"
+              class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-blue-500 font-mono">
+          </div>
+        </div>
+
+        <div class="grid grid-cols-3 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">GST Rate</label>
+            <select id="prodGstRateInput" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white font-mono">
+              <option value="0">0% GST</option>
+              <option value="5" selected>5% GST</option>
+              <option value="12">12% GST</option>
+              <option value="18">18% GST</option>
+              <option value="28">28% GST</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Current Stock</label>
+            <input type="number" id="prodStockInput" value="100"
+              class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-blue-500 font-mono">
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Min Alert Qty</label>
+            <input type="number" id="prodAlertInput" value="20"
+              class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-blue-500 font-mono">
+          </div>
+        </div>
+
+        <div class="grid grid-cols-3 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Barcode</label>
+            <input type="text" id="prodBarcodeInput" placeholder="e.g. Y12"
+              class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-mono font-semibold focus:outline-none focus:ring-2 focus:ring-blue-500">
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">HSN Code</label>
+            <input type="text" id="prodHsnInput" placeholder="e.g. 3402"
+              class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-mono font-semibold focus:outline-none focus:ring-2 focus:ring-blue-500">
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Brand</label>
+            <input type="text" id="prodBrandInput" placeholder="Spanish Trading"
               class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-blue-500">
           </div>
         </div>
 
         <div class="grid grid-cols-3 gap-3">
           <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1">Fix Price *</label>
-            <input type="number" step="0.5" id="prodPriceInput" required placeholder="110.00"
-              class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-blue-500 font-mono">
+            <label class="block text-xs font-bold text-slate-700 mb-1">Godown</label>
+            <select id="prodGodownInput" class="w-full px-2 py-2 rounded-xl border border-slate-200 text-xs font-semibold bg-white">
+              <option value="Main Location">Main Location</option>
+              <option value="Trivandrum Branch">Trivandrum Branch</option>
+              <option value="Van Stock">Van Stock</option>
+            </select>
           </div>
           <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1">Stock (Qty)</label>
-            <input type="number" id="prodStockInput" value="50"
-              class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-blue-500 font-mono">
+            <label class="block text-xs font-bold text-slate-700 mb-1">Material Type</label>
+            <select id="prodMaterialTypeInput" class="w-full px-2 py-2 rounded-xl border border-slate-200 text-xs font-semibold bg-white">
+              <option value="Finished Goods">Finished Goods</option>
+              <option value="Raw Material">Raw Material</option>
+              <option value="Packaging">Packaging</option>
+            </select>
           </div>
           <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1">Alert Level</label>
-            <input type="number" id="prodAlertInput" value="10"
-              class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-blue-500 font-mono">
+            <label class="block text-xs font-bold text-slate-700 mb-1">MRP (₹)</label>
+            <input type="number" step="0.5" id="prodMrpInput" placeholder="Optional"
+              class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-mono font-semibold">
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Opening Stock</label>
+            <input type="number" step="0.01" id="prodOpeningStockInput" placeholder="Same as current"
+              class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-mono font-semibold">
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Opening Stock Rate (₹)</label>
+            <input type="number" step="0.01" id="prodOpeningRateInput" placeholder="Same as cost"
+              class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-mono font-semibold">
           </div>
         </div>
 
@@ -340,7 +418,32 @@
           <div class="font-bold text-slate-800 text-sm mt-0.5" id="editOrderShopDisplay"></div>
         </div>
 
+        <div class="grid grid-cols-3 gap-2 text-xs">
+          <div>
+            <label class="block text-[10px] font-bold text-slate-600 mb-0.5">Ref No</label>
+            <input type="text" id="editOrderRefNoInput" placeholder="Ref No" class="w-full px-2 py-1.5 rounded-lg border border-slate-200">
+          </div>
+          <div>
+            <label class="block text-[10px] font-bold text-slate-600 mb-0.5">Vehicle</label>
+            <input type="text" id="editOrderVehicleInput" placeholder="KL21V2875" class="w-full px-2 py-1.5 rounded-lg border border-slate-200 font-mono">
+          </div>
+          <div>
+            <label class="block text-[10px] font-bold text-slate-600 mb-0.5">Bill Type</label>
+            <select id="editOrderBillTypeInput" class="w-full px-2 py-1.5 rounded-lg border border-slate-200 bg-white">
+              <option value="TVM B2C">TVM B2C</option>
+              <option value="TVM B2B">TVM B2B</option>
+              <option value="CLT B2C">CLT B2C</option>
+              <option value="CLT B2B">CLT B2B</option>
+            </select>
+          </div>
+        </div>
+
         <div id="editOrderItemsContainer" class="space-y-2 max-h-60 overflow-y-auto pr-1"></div>
+
+        <div>
+          <label class="block text-[10px] font-bold text-slate-600 mb-0.5">Remarks</label>
+          <input type="text" id="editOrderRemarksInput" placeholder="Order remarks" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 text-xs">
+        </div>
 
         <div class="flex gap-2 pt-2">
           <button type="button" onclick="window.closeModal('editOrderModal')"
@@ -487,9 +590,504 @@
     </div>
   </div>
 
+  <!-- Modal 7: Edit Store / Shop -->
+  <div id="editShopModal" class="hidden fixed inset-0 z-50 overflow-y-auto bg-black/50 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-100">
+      <div class="flex justify-between items-center mb-4">
+        <h3 class="font-bold text-slate-900 text-base flex items-center gap-2">
+          <i data-lucide="edit" class="w-5 h-5 text-blue-600"></i>
+          <span>Edit Retail Store Details</span>
+        </h3>
+        <button onclick="window.closeModal('editShopModal')" class="text-slate-400 hover:text-slate-600">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <form id="editShopForm" class="space-y-3.5">
+        <input type="hidden" id="editShopId">
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Assigned Route *</label>
+          <select id="editShopRouteSelect" required
+            class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white">
+          </select>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Store / Shop Name *</label>
+          <input type="text" id="editShopNameInput" required
+            class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-blue-500">
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Owner / Manager Name</label>
+          <input type="text" id="editShopOwnerInput"
+            class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-blue-500">
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Phone Number</label>
+          <input type="tel" id="editShopPhoneInput"
+            class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-blue-500">
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Address / Landmark</label>
+          <textarea id="editShopAddressInput" rows="2"
+            class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2 text-xs">
+          <div>
+            <label class="block text-[11px] font-bold text-slate-500 mb-0.5">Latitude</label>
+            <input type="number" step="any" id="editShopLatInput"
+              class="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 font-mono text-xs">
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-slate-500 mb-0.5">Longitude</label>
+            <input type="number" step="any" id="editShopLngInput"
+              class="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 font-mono text-xs">
+          </div>
+        </div>
+
+        <div class="flex gap-2 pt-2">
+          <button type="button" onclick="window.closeModal('editShopModal')"
+            class="flex-1 py-2.5 rounded-xl border border-slate-200 text-slate-600 text-xs font-bold hover:bg-slate-50">
+            Cancel
+          </button>
+          <button type="submit"
+            class="flex-1 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold shadow-md shadow-blue-500/20">
+            Save Changes
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal 8: Store Details & Order History -->
+  <div id="shopDetailsModal" class="hidden fixed inset-0 z-50 overflow-y-auto bg-black/50 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-2xl w-full p-6 shadow-2xl border border-slate-100 max-h-[90vh] flex flex-col">
+      <div class="flex justify-between items-center mb-4 pb-3 border-b border-slate-100 shrink-0">
+        <h3 class="font-bold text-slate-900 text-base flex items-center gap-2">
+          <i data-lucide="store" class="w-5 h-5 text-blue-600"></i>
+          <span>Store Information & Customer Order History</span>
+        </h3>
+        <button onclick="window.closeModal('shopDetailsModal')" class="text-slate-400 hover:text-slate-600">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <div id="shopDetailsContent" class="overflow-y-auto space-y-4 flex-1 pr-1">
+        <!-- Rendered dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 9: Edit Product / Inventory Master -->
+  <div id="editProductModal" class="hidden fixed inset-0 z-50 overflow-y-auto bg-black/50 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-100">
+      <div class="flex justify-between items-center mb-4">
+        <h3 class="font-bold text-slate-900 text-base flex items-center gap-2">
+          <i data-lucide="edit-3" class="w-5 h-5 text-blue-600"></i>
+          <span>Edit Product Master</span>
+        </h3>
+        <button onclick="window.closeModal('editProductModal')" class="text-slate-400 hover:text-slate-600">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <form id="editProductForm" class="space-y-3.5">
+        <input type="hidden" id="editProdId">
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Product Name *</label>
+          <input type="text" id="editProdNameInput" required
+            class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-blue-500">
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">SKU / Code</label>
+            <input type="text" id="editProdSkuInput"
+              class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-mono font-semibold focus:outline-none focus:ring-2 focus:ring-blue-500">
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Distributor</label>
+            <input type="text" id="editProdDistributorInput"
+              class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-blue-500">
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Category</label>
+            <select id="editProdCategoryInput" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white">
+              <option value="Food Products">Food Products</option>
+              <option value="Cleaning Products">Cleaning Products</option>
+              <option value="Beverages & Spices">Beverages & Spices</option>
+              <option value="Bakery & Sweets">Bakery & Sweets</option>
+              <option value="General FMCG">General FMCG</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Unit</label>
+            <input type="text" id="editProdUnitInput"
+              class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-blue-500">
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Cost / Purchase Price (₹)</label>
+            <input type="number" step="0.5" id="editProdCostPriceInput" required
+              class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-blue-500 font-mono">
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Wholesale Selling Price (₹)</label>
+            <input type="number" step="0.5" id="editProdPriceInput" required
+              class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-blue-500 font-mono">
+          </div>
+        </div>
+
+        <div class="grid grid-cols-3 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">GST Rate</label>
+            <select id="editProdGstRateInput" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white font-mono">
+              <option value="0">0%</option>
+              <option value="5">5%</option>
+              <option value="12">12%</option>
+              <option value="18">18%</option>
+              <option value="28">28%</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Current Stock</label>
+            <input type="number" id="editProdStockInput"
+              class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-blue-500 font-mono">
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Alert Level</label>
+            <input type="number" id="editProdAlertInput"
+              class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-blue-500 font-mono">
+          </div>
+        </div>
+
+        <div class="grid grid-cols-3 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Barcode</label>
+            <input type="text" id="editProdBarcodeInput" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-mono font-semibold">
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">HSN Code</label>
+            <input type="text" id="editProdHsnInput" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-mono font-semibold">
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Brand</label>
+            <input type="text" id="editProdBrandInput" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-semibold">
+          </div>
+        </div>
+
+        <div class="grid grid-cols-3 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Godown</label>
+            <select id="editProdGodownInput" class="w-full px-2 py-2 rounded-xl border border-slate-200 text-xs font-semibold bg-white">
+              <option value="Main Location">Main Location</option>
+              <option value="Trivandrum Branch">Trivandrum Branch</option>
+              <option value="Van Stock">Van Stock</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Material Type</label>
+            <select id="editProdMaterialTypeInput" class="w-full px-2 py-2 rounded-xl border border-slate-200 text-xs font-semibold bg-white">
+              <option value="Finished Goods">Finished Goods</option>
+              <option value="Raw Material">Raw Material</option>
+              <option value="Packaging">Packaging</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">MRP (₹)</label>
+            <input type="number" step="0.5" id="editProdMrpInput" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-mono font-semibold">
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Opening Stock</label>
+            <input type="number" step="0.01" id="editProdOpeningStockInput" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-mono font-semibold">
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Opening Stock Rate (₹)</label>
+            <input type="number" step="0.01" id="editProdOpeningRateInput" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-mono font-semibold">
+          </div>
+        </div>
+
+        <div class="flex gap-2 pt-2">
+          <button type="button" onclick="window.closeModal('editProductModal')"
+            class="flex-1 py-2.5 rounded-xl border border-slate-200 text-slate-600 text-xs font-bold hover:bg-slate-50">
+            Cancel
+          </button>
+          <button type="submit"
+            class="flex-1 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold shadow-md shadow-blue-500/20">
+            Save Product
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal 10: Edit Staff Account -->
+  <div id="editStaffModal" class="hidden fixed inset-0 z-50 overflow-y-auto bg-black/50 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-100">
+      <div class="flex justify-between items-center mb-4">
+        <h3 class="font-bold text-slate-900 text-base flex items-center gap-2">
+          <i data-lucide="user-cog" class="w-5 h-5 text-blue-600"></i>
+          <span>Edit Staff Account</span>
+        </h3>
+        <button onclick="window.closeModal('editStaffModal')" class="text-slate-400 hover:text-slate-600">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <form id="editStaffForm" class="space-y-3.5">
+        <input type="hidden" id="editStaffId">
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Full Name *</label>
+          <input type="text" id="editStaffNameInput" required
+            class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-blue-500">
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Phone Number</label>
+          <input type="tel" id="editStaffPhoneInput"
+            class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-blue-500">
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Role</label>
+            <select id="editStaffRoleInput" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white">
+              <option value="FIELD_AGENT">Field Sales Agent</option>
+              <option value="BILLING_STAFF">Billing & Accounts Desk</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Base Salary (₹/Mo)</label>
+            <input type="number" id="editStaffBaseSalaryInput"
+              class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-blue-500 font-mono">
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Reset Password (leave empty to keep current)</label>
+          <input type="password" id="editStaffPasswordInput" placeholder="••••••••"
+            class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-blue-500">
+        </div>
+
+        <div class="flex gap-2 pt-2">
+          <button type="button" onclick="window.closeModal('editStaffModal')"
+            class="flex-1 py-2.5 rounded-xl border border-slate-200 text-slate-600 text-xs font-bold hover:bg-slate-50">
+            Cancel
+          </button>
+          <button type="submit"
+            class="flex-1 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold shadow-md shadow-blue-500/20">
+            Save Staff Changes
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal 11: Staff Comprehensive Details & Attendance Calendar -->
+  <div id="staffDetailsModal" class="hidden fixed inset-0 z-50 overflow-y-auto bg-black/50 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-4xl w-full p-6 shadow-2xl border border-slate-100 max-h-[92vh] flex flex-col">
+      <div class="flex justify-between items-center mb-4 pb-3 border-b border-slate-100 shrink-0">
+        <h3 class="font-bold text-slate-900 text-base flex items-center gap-2">
+          <i data-lucide="calendar-check" class="w-5 h-5 text-blue-600"></i>
+          <span>Employee Daily Collections, Attendance Calendar & Discount Tracking</span>
+        </h3>
+        <button onclick="window.closeModal('staffDetailsModal')" class="text-slate-400 hover:text-slate-600">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <div id="staffDetailsContent" class="overflow-y-auto space-y-5 flex-1 pr-1">
+        <!-- Rendered dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 12: Van Dispatch Loading Sheet Manifest -->
+  <div id="vanLoadingModal" class="hidden fixed inset-0 z-50 overflow-y-auto bg-black/50 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-3xl w-full p-6 shadow-2xl border border-slate-100 max-h-[90vh] flex flex-col">
+      <div class="flex justify-between items-center mb-4 pb-3 border-b border-slate-100 shrink-0">
+        <h3 class="font-bold text-slate-900 text-base flex items-center gap-2">
+          <i data-lucide="truck" class="w-5 h-5 text-purple-600"></i>
+          <span>Van Dispatch & Vehicle Loading Manifest (വാഹനം ലോഡിംഗ് ഫോം)</span>
+        </h3>
+        <button onclick="window.closeModal('vanLoadingModal')" class="text-slate-400 hover:text-slate-600">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <div id="vanLoadingModalContent" class="overflow-y-auto space-y-4 flex-1 pr-1">
+        <!-- Rendered dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 13: Create Payment / Receipt Voucher -->
+  <div id="voucherModal" class="hidden fixed inset-0 z-50 overflow-y-auto bg-black/50 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-100">
+      <div class="flex justify-between items-center mb-4">
+        <h3 id="voucherModalTitle" class="font-bold text-slate-900 text-base">New Voucher</h3>
+        <button onclick="window.closeModal('voucherModal')" class="text-slate-400 hover:text-slate-600"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <form id="voucherForm" class="space-y-3 text-xs">
+        <input type="hidden" id="vchTypeInput" value="PAYMENT">
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">Date *</label>
+            <input type="date" id="vchDateInput" required class="w-full px-3 py-2 rounded-xl border border-slate-200">
+          </div>
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">Bill Type</label>
+            <select id="vchBillTypeInput" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white">
+              <option value="TVM B2B">TVM B2B</option>
+              <option value="TVM B2C">TVM B2C</option>
+              <option value="CLT B2B">CLT B2B</option>
+              <option value="CLT B2C">CLT B2C</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label class="block font-bold text-slate-700 mb-1">Ledger / Party Name *</label>
+          <input type="text" id="vchLedgerInput" required placeholder="e.g. Spanish Chemicals Pvt Ltd" class="w-full px-3 py-2 rounded-xl border border-slate-200">
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">Amount (₹) *</label>
+            <input type="number" step="0.01" min="0.01" id="vchAmountInput" required class="w-full px-3 py-2 rounded-xl border border-slate-200 font-mono font-bold">
+          </div>
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">Payment Mode</label>
+            <select id="vchPayModeInput" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white">
+              <option value="Cash">Cash</option>
+              <option value="Bank">Bank</option>
+              <option value="UPI">UPI</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label class="block font-bold text-slate-700 mb-1">Narration</label>
+          <input type="text" id="vchNarrationInput" placeholder="Description / Reference" class="w-full px-3 py-2 rounded-xl border border-slate-200">
+        </div>
+        <div class="flex gap-2 pt-2">
+          <button type="button" onclick="window.closeModal('voucherModal')" class="flex-1 py-2.5 rounded-xl border border-slate-200 text-slate-600 font-bold">Cancel</button>
+          <button type="submit" class="flex-1 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold">Save Voucher</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal 14: Update Collected Amount & Signature -->
+  <div id="collectionModal" class="hidden fixed inset-0 z-50 overflow-y-auto bg-black/50 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-2xl border border-slate-100">
+      <div class="flex justify-between items-center mb-4">
+        <h3 class="font-bold text-slate-900 text-base">Update Collection & Signature</h3>
+        <button onclick="window.closeModal('collectionModal')" class="text-slate-400 hover:text-slate-600"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <form id="collectionForm" class="space-y-3 text-xs">
+        <input type="hidden" id="colOrderIdInput">
+        <div class="bg-slate-50 p-3 rounded-xl border border-slate-200">
+          <div id="colInvoiceDisplay" class="font-mono font-bold text-sky-700"></div>
+          <div id="colShopDisplay" class="font-bold text-slate-900"></div>
+          <div id="colTotalDisplay" class="text-slate-600 mt-1 font-mono"></div>
+        </div>
+        <div>
+          <label class="block font-bold text-slate-700 mb-1">Collected Amount (₹) *</label>
+          <input type="number" step="0.01" min="0" id="colAmountInput" required class="w-full px-3 py-2 rounded-xl border border-slate-200 font-mono font-bold">
+        </div>
+        <div>
+          <label class="block font-bold text-slate-700 mb-1">Receiver Signature / Name</label>
+          <input type="text" id="colSignatureInput" placeholder="e.g. Received by Ramesh" class="w-full px-3 py-2 rounded-xl border border-slate-200">
+        </div>
+        <div class="flex gap-2 pt-2">
+          <button type="button" onclick="window.closeModal('collectionModal')" class="flex-1 py-2.5 rounded-xl border border-slate-200 text-slate-600 font-bold">Cancel</button>
+          <button type="submit" class="flex-1 py-2.5 rounded-xl bg-sky-700 hover:bg-sky-800 text-white font-bold">Save Collection</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal 15: Purchase / Return / PO Quick Modal -->
+  <div id="erpTxModal" class="hidden fixed inset-0 z-50 overflow-y-auto bg-black/50 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-2xl border border-slate-100">
+      <div class="flex justify-between items-center mb-4">
+        <h3 id="erpTxModalTitle" class="font-bold text-slate-900 text-base">New Record</h3>
+        <button onclick="window.closeModal('erpTxModal')" class="text-slate-400 hover:text-slate-600"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <form id="erpTxForm" class="space-y-3 text-xs">
+        <input type="hidden" id="erpTxKindInput">
+        <div>
+          <label class="block font-bold text-slate-700 mb-1">Date *</label>
+          <input type="date" id="erpTxDateInput" required class="w-full px-3 py-2 rounded-xl border border-slate-200">
+        </div>
+        <div>
+          <label class="block font-bold text-slate-700 mb-1">Supplier / Customer Name *</label>
+          <input type="text" id="erpTxPartyInput" required placeholder="Party Name" class="w-full px-3 py-2 rounded-xl border border-slate-200">
+        </div>
+        <div>
+          <label class="block font-bold text-slate-700 mb-1">Amount (₹) *</label>
+          <input type="number" step="0.01" min="0" id="erpTxAmountInput" required class="w-full px-3 py-2 rounded-xl border border-slate-200 font-mono font-bold">
+        </div>
+        <div>
+          <label class="block font-bold text-slate-700 mb-1">Notes</label>
+          <input type="text" id="erpTxNotesInput" placeholder="Item details / reason" class="w-full px-3 py-2 rounded-xl border border-slate-200">
+        </div>
+        <div class="flex gap-2 pt-2">
+          <button type="button" onclick="window.closeModal('erpTxModal')" class="flex-1 py-2.5 rounded-xl border border-slate-200 text-slate-600 font-bold">Cancel</button>
+          <button type="submit" class="flex-1 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold">Save Record</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal 16: Add Supplier -->
+  <div id="supplierModal" class="hidden fixed inset-0 z-50 overflow-y-auto bg-black/50 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-2xl border border-slate-100">
+      <div class="flex justify-between items-center mb-4">
+        <h3 class="font-bold text-slate-900 text-base">Add Supplier</h3>
+        <button onclick="window.closeModal('supplierModal')" class="text-slate-400 hover:text-slate-600"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <form id="supplierForm" class="space-y-3 text-xs">
+        <div>
+          <label class="block font-bold text-slate-700 mb-1">Supplier Name *</label>
+          <input type="text" id="supNameInput" required class="w-full px-3 py-2 rounded-xl border border-slate-200">
+        </div>
+        <div>
+          <label class="block font-bold text-slate-700 mb-1">Phone</label>
+          <input type="text" id="supPhoneInput" class="w-full px-3 py-2 rounded-xl border border-slate-200">
+        </div>
+        <div>
+          <label class="block font-bold text-slate-700 mb-1">GSTIN</label>
+          <input type="text" id="supGstInput" class="w-full px-3 py-2 rounded-xl border border-slate-200 font-mono">
+        </div>
+        <div>
+          <label class="block font-bold text-slate-700 mb-1">Address</label>
+          <input type="text" id="supAddressInput" class="w-full px-3 py-2 rounded-xl border border-slate-200">
+        </div>
+        <div class="flex gap-2 pt-2">
+          <button type="button" onclick="window.closeModal('supplierModal')" class="flex-1 py-2.5 rounded-xl border border-slate-200 text-slate-600 font-bold">Cancel</button>
+          <button type="submit" class="flex-1 py-2.5 rounded-xl bg-sky-700 hover:bg-sky-800 text-white font-bold">Save Supplier</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <!-- Application Logic Scripts -->
   <script src="js/firebase-config.js"></script>
   <script src="js/state.js"></script>
+  <script src="js/erp-state.js"></script>
+  <script src="js/pdf-util.js"></script>
+  <script src="js/erp-components.js"></script>
   <script src="js/views/auth.js"></script>
   <script src="js/views/admin.js"></script>
   <script src="js/views/field.js"></script>

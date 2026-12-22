@@ -13,9 +13,20 @@ window.renderAdminView = function() {
   const state = window.appState;
   const user = state.currentUser;
 
-  let currentTab = window.adminCurrentTab || "inventory";
+  let currentTab = window.adminCurrentTab || "dashboard";
   let performancePeriod = window.adminPerfPeriod || "month";
   let isMobileSidebarOpen = window.adminMobileSidebarOpen || false;
+
+  const navBtn = (tabKey, icon, label, badge = "") => `
+    <button onclick="window.switchAdminTab('${tabKey}')"
+      class="w-full px-3.5 py-2 rounded-xl text-xs font-bold flex items-center justify-between transition-all ${currentTab === tabKey ? 'bg-blue-600 text-white shadow-md shadow-blue-500/25' : 'text-slate-400 hover:text-white hover:bg-slate-800/60'}">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <i data-lucide="${icon}" class="w-4 h-4 shrink-0"></i>
+        <span class="truncate">${label}</span>
+      </div>
+      ${badge !== "" ? `<span class="px-1.5 py-0.5 rounded-md text-[10px] font-black ${currentTab === tabKey ? 'bg-white/20 text-white' : 'bg-slate-800 text-slate-400'}">${badge}</span>` : ""}
+    </button>
+  `;
 
   container.innerHTML = `
     <div class="min-h-screen bg-slate-50 text-slate-800 flex flex-col md:flex-row antialiased">
@@ -31,14 +42,14 @@ window.renderAdminView = function() {
         <!-- App Logo & Branding -->
         <div class="px-6 py-5 border-b border-slate-800/80 flex items-center justify-between">
           <div class="flex items-center gap-3">
-            <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-blue-700 to-indigo-500 text-white flex items-center justify-center shadow-lg shadow-blue-500/25">
+            <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-sky-600 to-blue-500 text-white flex items-center justify-center shadow-lg shadow-blue-500/25">
               <i data-lucide="shield-check" class="w-5 h-5"></i>
             </div>
             <div>
               <div class="text-sm font-black text-white tracking-tight flex items-center gap-1.5">
-                <span>Route Sales CRM</span>
+                <span>Spanish Trading</span>
               </div>
-              <p class="text-[11px] text-slate-400 font-medium">Enterprise Suite v2.0</p>
+              <p class="text-[11px] text-slate-400 font-medium">ERP & Route Sales CRM</p>
             </div>
           </div>
           <button onclick="window.toggleAdminSidebar(false)" class="md:hidden text-slate-400 hover:text-white p-1">
@@ -47,100 +58,64 @@ window.renderAdminView = function() {
         </div>
 
         <!-- Current User Profile Card in Sidebar -->
-        <div class="p-4 mx-3 my-3 rounded-2xl bg-slate-800/50 border border-slate-700/50 flex items-center gap-3">
-          <div class="w-10 h-10 rounded-xl bg-blue-600/20 text-blue-400 border border-blue-500/30 flex items-center justify-center font-black text-sm shrink-0">
+        <div class="p-3.5 mx-3 my-2.5 rounded-2xl bg-slate-800/50 border border-slate-700/50 flex items-center gap-3">
+          <div class="w-9 h-9 rounded-xl bg-blue-600/20 text-blue-400 border border-blue-500/30 flex items-center justify-center font-black text-sm shrink-0">
             ${user && user.fullName ? user.fullName.charAt(0).toUpperCase() : "A"}
           </div>
           <div class="min-w-0 flex-1">
             <div class="text-xs font-bold text-white truncate">${user ? user.fullName : "Super Admin"}</div>
             <div class="flex items-center gap-1.5 mt-0.5">
               <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
-              <span class="text-[10px] font-bold text-amber-400 uppercase tracking-wider">Super Admin</span>
+              <span class="text-[10px] font-bold text-amber-400 uppercase tracking-wider">${state.activeBranch || "Trivandrum"}</span>
             </div>
           </div>
         </div>
 
         <!-- Navigation Menu -->
-        <div class="px-3 py-2 flex-1 overflow-y-auto space-y-6">
+        <div class="px-3 py-2 flex-1 overflow-y-auto space-y-5">
           <div>
-            <div class="px-3 mb-2 text-[10px] font-black tracking-wider text-slate-400 uppercase">Operations & Inventory</div>
             <nav class="space-y-1">
-              <button onclick="window.switchAdminTab('inventory')" 
-                class="w-full px-3.5 py-2.5 rounded-xl text-xs font-bold flex items-center justify-between transition-all ${currentTab === 'inventory' ? 'bg-blue-600 text-white shadow-md shadow-blue-500/25' : 'text-slate-400 hover:text-white hover:bg-slate-800/60'}">
-                <div class="flex items-center gap-2.5">
-                  <i data-lucide="package" class="w-4 h-4"></i>
-                  <span>Product List & Stock</span>
-                </div>
-                <span class="px-2 py-0.5 rounded-md text-[10px] font-black ${currentTab === 'inventory' ? 'bg-white/20 text-white' : 'bg-slate-800 text-slate-400'}">
-                  ${state.products.length}
-                </span>
-              </button>
-
-              <button onclick="window.switchAdminTab('reports')" 
-                class="w-full px-3.5 py-2.5 rounded-xl text-xs font-bold flex items-center justify-between transition-all ${currentTab === 'reports' ? 'bg-blue-600 text-white shadow-md shadow-blue-500/25' : 'text-slate-400 hover:text-white hover:bg-slate-800/60'}">
-                <div class="flex items-center gap-2.5">
-                  <i data-lucide="file-bar-chart" class="w-4 h-4"></i>
-                  <span>Inflow & Reports</span>
-                </div>
-              </button>
-
-              <button onclick="window.switchAdminTab('analytics')" 
-                class="w-full px-3.5 py-2.5 rounded-xl text-xs font-bold flex items-center justify-between transition-all ${currentTab === 'analytics' ? 'bg-blue-600 text-white shadow-md shadow-blue-500/25' : 'text-slate-400 hover:text-white hover:bg-slate-800/60'}">
-                <div class="flex items-center gap-2.5">
-                  <i data-lucide="line-chart" class="w-4 h-4"></i>
-                  <span>Sales Intelligence & Analytics</span>
-                </div>
-                <span class="px-1.5 py-0.5 rounded text-[9px] font-black bg-blue-500/30 text-blue-200">
-                  Deep-dive
-                </span>
-              </button>
+              ${navBtn("dashboard", "layout-dashboard", "Dashboard")}
             </nav>
           </div>
 
           <div>
-            <div class="px-3 mb-2 text-[10px] font-black tracking-wider text-slate-400 uppercase">Field & Organization</div>
+            <div class="px-3 mb-1.5 text-[10px] font-black tracking-wider text-slate-400 uppercase">Transactions</div>
             <nav class="space-y-1">
-              <button onclick="window.switchAdminTab('leaderboard')" 
-                class="w-full px-3.5 py-2.5 rounded-xl text-xs font-bold flex items-center justify-between transition-all ${currentTab === 'leaderboard' ? 'bg-blue-600 text-white shadow-md shadow-blue-500/25' : 'text-slate-400 hover:text-white hover:bg-slate-800/60'}">
-                <div class="flex items-center gap-2.5">
-                  <i data-lucide="trophy" class="w-4 h-4"></i>
-                  <span>Staff Leaderboard</span>
-                </div>
-                <span class="text-amber-400 text-xs">★</span>
-              </button>
+              ${navBtn("sales_register", "receipt", "Sales Register", state.orders.filter(o => o.status !== "CANCELLED").length)}
+              ${navBtn("sales_bill", "file-plus-2", "Sales Bill")}
+              ${navBtn("payment_vouchers", "arrow-up-circle", "Payment Vouchers", (state.vouchers || []).filter(v => v.type === "PAYMENT").length)}
+              ${navBtn("receipt_vouchers", "arrow-down-circle", "Receipt Vouchers", (state.vouchers || []).filter(v => v.type === "RECEIPT").length)}
+              ${navBtn("purchases_returns", "repeat", "Purchase & Returns")}
+            </nav>
+          </div>
 
-              <button onclick="window.switchAdminTab('users')" 
-                class="w-full px-3.5 py-2.5 rounded-xl text-xs font-bold flex items-center justify-between transition-all ${currentTab === 'users' ? 'bg-blue-600 text-white shadow-md shadow-blue-500/25' : 'text-slate-400 hover:text-white hover:bg-slate-800/60'}">
-                <div class="flex items-center gap-2.5">
-                  <i data-lucide="users" class="w-4 h-4"></i>
-                  <span>Staff Management</span>
-                </div>
-                <span class="px-2 py-0.5 rounded-md text-[10px] font-black ${currentTab === 'users' ? 'bg-white/20 text-white' : 'bg-slate-800 text-slate-400'}">
-                  ${state.users.length}
-                </span>
-              </button>
+          <div>
+            <div class="px-3 mb-1.5 text-[10px] font-black tracking-wider text-slate-400 uppercase">Inventory & Reports</div>
+            <nav class="space-y-1">
+              ${navBtn("stock_report", "boxes", "Stock Report", state.products.length)}
+              ${navBtn("inventory", "package", "Product Master & Stock")}
+              ${navBtn("area_item_report", "bar-chart-3", "Area Wise Item Report")}
+              ${navBtn("route_customer_bills", "clipboard-list", "Route Customer Bill Details")}
+              ${navBtn("reports", "file-bar-chart", "Inflow & Reports")}
+              ${navBtn("analytics", "line-chart", "Sales Intelligence")}
+            </nav>
+          </div>
 
-              <button onclick="window.switchAdminTab('routes')" 
-                class="w-full px-3.5 py-2.5 rounded-xl text-xs font-bold flex items-center justify-between transition-all ${currentTab === 'routes' ? 'bg-blue-600 text-white shadow-md shadow-blue-500/25' : 'text-slate-400 hover:text-white hover:bg-slate-800/60'}">
-                <div class="flex items-center gap-2.5">
-                  <i data-lucide="map-pin" class="w-4 h-4"></i>
-                  <span>Routes & Outlets</span>
-                </div>
-                <span class="px-2 py-0.5 rounded-md text-[10px] font-black ${currentTab === 'routes' ? 'bg-white/20 text-white' : 'bg-slate-800 text-slate-400'}">
-                  ${state.routes.length}
-                </span>
-              </button>
+          <div>
+            <div class="px-3 mb-1.5 text-[10px] font-black tracking-wider text-slate-400 uppercase">Field & Organization</div>
+            <nav class="space-y-1">
+              ${navBtn("leaderboard", "trophy", "Staff Leaderboard", "★")}
+              ${navBtn("users", "users", "Staff Management", state.users.length)}
+              ${navBtn("routes", "map-pin", "Routes & Outlets", state.routes.length)}
+              ${navBtn("salary", "wallet", "Salary & Incentives")}
+            </nav>
+          </div>
 
-              <button onclick="window.switchAdminTab('salary')" 
-                class="w-full px-3.5 py-2.5 rounded-xl text-xs font-bold flex items-center justify-between transition-all ${currentTab === 'salary' ? 'bg-blue-600 text-white shadow-md shadow-blue-500/25' : 'text-slate-400 hover:text-white hover:bg-slate-800/60'}">
-                <div class="flex items-center gap-2.5">
-                  <i data-lucide="wallet" class="w-4 h-4"></i>
-                  <span>Salary & Incentives Platform</span>
-                </div>
-                <span class="px-1.5 py-0.5 rounded text-[9px] font-black bg-emerald-500/30 text-emerald-300">
-                  Incentives
-                </span>
-              </button>
+          <div>
+            <div class="px-3 mb-1.5 text-[10px] font-black tracking-wider text-slate-400 uppercase">Settings</div>
+            <nav class="space-y-1">
+              ${navBtn("my_menu", "settings", "My Menu")}
             </nav>
           </div>
         </div>
@@ -180,29 +155,26 @@ window.renderAdminView = function() {
                 <i data-lucide="menu" class="w-5 h-5"></i>
               </button>
               
-              <!-- System Status Indicator -->
-              <div class="hidden sm:flex items-center gap-2 text-xs text-slate-500">
-                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 font-semibold border border-emerald-200/60">
-                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
-                  <span>System Online</span>
-                </span>
-                <span class="text-slate-300">•</span>
-                <span class="font-medium">${new Date().toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' })}</span>
-              </div>
+              ${window.ERP ? window.ERP.renderQuickSearchBar(window.switchAdminTab) : ""}
             </div>
 
             <!-- Top Right Action Controls -->
             <div class="flex items-center gap-2.5">
+              <select onchange="window.appState.activeBranch = this.value; window.renderAdminView();"
+                class="hidden sm:block px-2.5 py-2 rounded-xl border border-slate-200 bg-slate-50 text-xs font-bold text-slate-700">
+                ${(window.ERP_MASTERS ? window.ERP_MASTERS.branches : ["Trivandrum"]).map(br => `<option value="${br}" ${(state.activeBranch || "Trivandrum") === br ? "selected" : ""}>${br}</option>`).join("")}
+              </select>
+
+              <button onclick="window.switchAdminTab('sales_bill')"
+                class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm flex items-center gap-1.5 transition-all">
+                <i data-lucide="file-plus-2" class="w-4 h-4"></i>
+                <span class="hidden sm:inline">Sales Bill</span>
+              </button>
+
               <button onclick="window.openAddProductModal()"
                 class="px-3.5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 active:bg-blue-800 text-white text-xs font-bold shadow-md shadow-blue-500/20 flex items-center gap-1.5 transition-all">
                 <i data-lucide="plus" class="w-4 h-4"></i>
-                <span>Add Product</span>
-              </button>
-
-              <button onclick="window.openAddShopModal()"
-                class="hidden sm:flex px-3.5 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-bold shadow-xs items-center gap-1.5 transition-all">
-                <i data-lucide="store" class="w-4 h-4 text-blue-600"></i>
-                <span>Add Store</span>
+                <span class="hidden sm:inline">Add Item</span>
               </button>
             </div>
 
@@ -271,7 +243,27 @@ window.renderAdminView = function() {
     const tabContainer = document.getElementById("adminTabContent");
     if (!tabContainer) return;
 
-    if (tab === "inventory") {
+    if (tab === "dashboard" && window.ERP) {
+      window.ERP.renderDashboardView(tabContainer, window.switchAdminTab);
+    } else if (tab === "sales_register" && window.ERP) {
+      window.ERP.renderSalesRegisterView(tabContainer, window.switchAdminTab);
+    } else if (tab === "sales_bill" && window.ERP) {
+      window.ERP.renderSalesBillView(tabContainer, () => window.switchAdminTab("sales_register"));
+    } else if (tab === "payment_vouchers" && window.ERP) {
+      window.ERP.renderVouchersView(tabContainer, "PAYMENT");
+    } else if (tab === "receipt_vouchers" && window.ERP) {
+      window.ERP.renderVouchersView(tabContainer, "RECEIPT");
+    } else if (tab === "purchases_returns" && window.ERP) {
+      window.ERP.renderPurchasesReturnsView(tabContainer);
+    } else if (tab === "stock_report" && window.ERP) {
+      window.ERP.renderStockReportView(tabContainer);
+    } else if (tab === "area_item_report" && window.ERP) {
+      window.ERP.renderAreaWiseItemReportView(tabContainer);
+    } else if (tab === "route_customer_bills" && window.ERP) {
+      window.ERP.renderRouteCustomerBillDetailsView(tabContainer);
+    } else if (tab === "my_menu" && window.ERP) {
+      window.ERP.renderMyMenuView(tabContainer);
+    } else if (tab === "inventory") {
       renderInventoryTab(tabContainer);
     } else if (tab === "leaderboard") {
       renderLeaderboardTab(tabContainer);
@@ -293,6 +285,9 @@ window.renderAdminView = function() {
   // ==========================================
   // 1. LEADERBOARD & PERFORMANCE TAB (Kotez Style)
   // ==========================================
+    // ==========================================
+  // 1. LEADERBOARD & PERFORMANCE TAB (FMCG Route Sales)
+  // ==========================================
   function renderLeaderboardTab(container) {
     const perf = state.getStaffPerformance(performancePeriod);
     const top = perf.topPerformer;
@@ -313,7 +308,7 @@ window.renderAdminView = function() {
               <span class="font-bold text-slate-800">Performance</span>
             </div>
             <h2 class="text-2xl font-black text-slate-900 tracking-tight">Staff Performance & Leaderboard</h2>
-            <p class="text-xs text-slate-500 mt-0.5">Real-time revenue metrics, order volumes, and sales force rankings</p>
+            <p class="text-xs text-slate-500 mt-0.5">Real-time revenue metrics, order volumes, discounts given, and sales rankings</p>
           </div>
 
           <!-- Time Period Selector -->
@@ -350,7 +345,7 @@ window.renderAdminView = function() {
                     <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
                     <span>Top Performing Sales Agent</span>
                   </div>
-                  <h3 class="text-2xl font-black">${top ? top.name : "Sales Force Active"}</h3>
+                  <h3 class="text-2xl font-black cursor-pointer hover:underline" onclick="window.openStaffDetailsModal('${top ? (top.id || top.agentId) : ''}')">${top ? top.name : "Sales Force Active"}</h3>
                   <p class="text-xs text-amber-100 flex items-center gap-2 mt-0.5">
                     <span>ID: ${top ? top.username : "N/A"}</span> • <span>Phone: ${top && top.phone ? top.phone : "N/A"}</span>
                   </p>
@@ -379,8 +374,8 @@ window.renderAdminView = function() {
             </div>
 
             <div class="pt-4 mt-4 border-t border-white/20 text-xs text-amber-100 flex items-center justify-between">
-              <span>Leading performance across field retail operations</span>
-              <span class="font-bold underline cursor-pointer" onclick="window.switchAdminTab('users')">Manage Staff →</span>
+              <span>Leading performance across FMCG Food & Cleaning distribution</span>
+              <button onclick="window.openStaffDetailsModal('${top ? (top.id || top.agentId) : ''}')" class="font-bold underline hover:text-white">View Full Profile & Attendance Calendar →</button>
             </div>
           </div>
 
@@ -420,9 +415,9 @@ window.renderAdminView = function() {
             <div>
               <h3 class="font-bold text-slate-900 text-base flex items-center gap-2">
                 <i data-lucide="award" class="w-5 h-5 text-amber-500"></i>
-                <span>Sales Staff Rankings</span>
+                <span>Sales Staff Rankings & Attendance Details</span>
               </h3>
-              <p class="text-xs text-slate-500 mt-0.5">Ranked by total booked sales volume and stores onboarded</p>
+              <p class="text-xs text-slate-500 mt-0.5">Click any employee name to open their monthly attendance calendar & collections log</p>
             </div>
             <span class="text-xs font-bold px-3 py-1 rounded-full bg-blue-50 text-blue-700 border border-blue-200/60">
               ${perf.agentStats.length} Sales Agents
@@ -436,10 +431,11 @@ window.renderAdminView = function() {
                   <th class="px-6 py-3.5 w-16">Rank</th>
                   <th class="px-6 py-3.5">Employee Name</th>
                   <th class="px-6 py-3.5 text-right">Total Sales</th>
+                  <th class="px-6 py-3.5 text-right">Discounts Given</th>
                   <th class="px-6 py-3.5 text-center">Orders</th>
                   <th class="px-6 py-3.5 text-center">Stores Visited</th>
                   <th class="px-6 py-3.5 text-center">New Stores</th>
-                  <th class="px-6 py-3.5 text-center">Status</th>
+                  <th class="px-6 py-3.5 text-center">Attendance & Profile</th>
                 </tr>
               </thead>
               <tbody class="divide-y divide-slate-100">
@@ -449,15 +445,25 @@ window.renderAdminView = function() {
                   if (idx === 1) rankBadge = `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-lg badge-silver text-xs font-black shadow-xs">🥈 2nd</span>`;
                   if (idx === 2) rankBadge = `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-lg badge-bronze text-xs font-black shadow-xs">🥉 3rd</span>`;
 
+                  const agentOrders = state.orders.filter(o => o.agentId === agent.id && o.status !== 'CANCELLED');
+                  const totalDiscount = agentOrders.reduce((sum, o) => sum + (o.discountAmount || 0), 0);
+
                   return `
                     <tr class="hover:bg-slate-50/80 transition-colors ${idx === 0 ? 'bg-amber-50/20' : ''}">
                       <td class="px-6 py-4">${rankBadge}</td>
                       <td class="px-6 py-4">
-                        <div class="font-bold text-slate-900">${agent.name}</div>
+                        <div class="font-bold text-blue-600 hover:text-blue-800 cursor-pointer flex items-center gap-1.5"
+                          onclick="window.openStaffDetailsModal('${agent.id || agent.agentId}')">
+                          <span>${agent.name}</span>
+                          <i data-lucide="external-link" class="w-3 h-3 text-slate-400"></i>
+                        </div>
                         <div class="text-xs text-slate-400 font-mono">ID: ${agent.username} • ${agent.phone}</div>
                       </td>
                       <td class="px-6 py-4 text-right font-black text-slate-900 text-base font-mono">
                         ₹${agent.totalSales.toLocaleString('en-IN')}
+                      </td>
+                      <td class="px-6 py-4 text-right font-mono font-bold ${totalDiscount > 0 ? 'text-amber-600' : 'text-slate-400'} text-xs">
+                        ₹${totalDiscount.toLocaleString('en-IN')}
                       </td>
                       <td class="px-6 py-4 text-center font-bold text-slate-700">
                         ${agent.ordersCount}
@@ -469,62 +475,15 @@ window.renderAdminView = function() {
                         +${agent.newShopsCreated}
                       </td>
                       <td class="px-6 py-4 text-center">
-                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold ${agent.isActive ? 'bg-emerald-50 text-emerald-700 ring-1 ring-emerald-600/20' : 'bg-red-50 text-red-700 ring-1 ring-red-600/20'}">
-                          ${agent.isActive ? 'Active' : 'Inactive'}
-                        </span>
+                        <button onclick="window.openStaffDetailsModal('${agent.id || agent.agentId}')"
+                          class="px-3 py-1.5 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-700 text-xs font-bold border border-blue-200 flex items-center gap-1 mx-auto transition-all">
+                          <i data-lucide="calendar" class="w-3.5 h-3.5"></i>
+                          <span>Calendar</span>
+                        </button>
                       </td>
                     </tr>
                   `;
                 }).join('')}
-              </tbody>
-            </table>
-          </div>
-        </div>
-
-        <!-- ================= BILLING & ACCOUNTS STAFF ================= -->
-        <div class="bg-white rounded-2xl border border-slate-200/80 shadow-xs overflow-hidden">
-          <div class="px-6 py-4 border-b border-slate-100 flex justify-between items-center bg-slate-50/50">
-            <div>
-              <h3 class="font-bold text-slate-900 text-base flex items-center gap-2">
-                <i data-lucide="receipt" class="w-5 h-5 text-purple-600"></i>
-                <span>Billing & Accounts Specialists</span>
-              </h3>
-              <p class="text-xs text-slate-500 mt-0.5">Office staff monitoring queues, invoices, and POS thermal printing</p>
-            </div>
-            <span class="text-xs font-bold px-3 py-1 rounded-full bg-purple-50 text-purple-700 border border-purple-200/60">
-              ${perf.billingStats.length} Specialists
-            </span>
-          </div>
-
-          <div class="overflow-x-auto">
-            <table class="w-full text-left text-sm">
-              <thead class="bg-slate-50/70 text-slate-500 text-xs font-semibold border-b border-slate-100">
-                <tr>
-                  <th class="px-6 py-3.5">Staff Name</th>
-                  <th class="px-6 py-3.5">User ID</th>
-                  <th class="px-6 py-3.5">Contact</th>
-                  <th class="px-6 py-3.5 text-center">Primary Responsibility</th>
-                  <th class="px-6 py-3.5 text-center">Status</th>
-                </tr>
-              </thead>
-              <tbody class="divide-y divide-slate-100">
-                ${perf.billingStats.map(staff => `
-                  <tr class="hover:bg-slate-50/80 transition-colors">
-                    <td class="px-6 py-4 font-bold text-slate-900">${staff.name}</td>
-                    <td class="px-6 py-4 text-slate-600 font-mono text-xs">${staff.username}</td>
-                    <td class="px-6 py-4 text-slate-600 text-xs">${staff.phone || 'N/A'}</td>
-                    <td class="px-6 py-4 text-center">
-                      <span class="px-2.5 py-1 rounded-lg bg-purple-50 text-purple-700 text-xs font-semibold border border-purple-200/60">
-                        Invoicing & Thermal Printing
-                      </span>
-                    </td>
-                    <td class="px-6 py-4 text-center">
-                      <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold ${staff.isActive ? 'bg-emerald-50 text-emerald-700 ring-1 ring-emerald-600/20' : 'bg-red-50 text-red-700 ring-1 ring-red-600/20'}">
-                        ${staff.isActive ? 'Active' : 'Disabled'}
-                      </span>
-                    </td>
-                  </tr>
-                `).join('')}
               </tbody>
             </table>
           </div>
@@ -546,6 +505,7 @@ window.renderAdminView = function() {
   function renderUsersTab(container) {
     const fieldCount = state.users.filter(u => u.role === "FIELD_AGENT").length;
     const billCount = state.users.filter(u => u.role === "BILLING_STAFF").length;
+    const selectedUserIds = window.selectedUserIds || new Set();
 
     container.innerHTML = `
       <div class="space-y-6">
@@ -562,7 +522,7 @@ window.renderAdminView = function() {
               <span class="font-bold text-slate-800">Staff Management</span>
             </div>
             <h2 class="text-2xl font-black text-slate-900 tracking-tight">Staff & Access Control</h2>
-            <p class="text-xs text-slate-500 mt-0.5">Provision user credentials and manage roles for sales reps and billing desks</p>
+            <p class="text-xs text-slate-500 mt-0.5">Manage accounts, view individual attendance & daily collections, edit, and delete staff</p>
           </div>
 
           <!-- Quick Metrics Pills -->
@@ -589,13 +549,13 @@ window.renderAdminView = function() {
             <form id="createUserForm" class="space-y-4">
               <div>
                 <label class="block text-xs font-bold text-slate-700 mb-1">Full Name *</label>
-                <input type="text" id="newStaffName" required placeholder="e.g. David Miller"
+                <input type="text" id="newStaffName" required placeholder="e.g. Arun Kumar"
                   class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs font-semibold focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 focus:outline-none">
               </div>
 
               <div>
                 <label class="block text-xs font-bold text-slate-700 mb-1">Username (Login ID) *</label>
-                <input type="text" id="newStaffUsername" required placeholder="e.g. david_sales"
+                <input type="text" id="newStaffUsername" required placeholder="e.g. arun_sales"
                   class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs font-mono font-semibold focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 focus:outline-none">
               </div>
 
@@ -616,7 +576,7 @@ window.renderAdminView = function() {
 
               <div>
                 <label class="block text-xs font-bold text-slate-700 mb-1">Phone Number</label>
-                <input type="tel" id="newStaffPhone" placeholder="e.g. +1 555-0188"
+                <input type="tel" id="newStaffPhone" placeholder="e.g. +91 98765 43210"
                   class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs font-semibold focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 focus:outline-none">
               </div>
 
@@ -632,51 +592,112 @@ window.renderAdminView = function() {
 
           <!-- Users List Table (8 Cols) -->
           <div class="lg:col-span-8 bg-white rounded-2xl border border-slate-200/80 shadow-xs overflow-hidden">
-            <div class="px-6 py-4 border-b border-slate-100 flex justify-between items-center bg-slate-50/50">
+            <div class="px-6 py-4 border-b border-slate-100 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 bg-slate-50/50">
               <div>
                 <h3 class="font-bold text-slate-900 text-base">Active Staff Directory</h3>
-                <p class="text-xs text-slate-500">Enable, disable, or review staff permissions</p>
+                <p class="text-xs text-slate-500">Click name for monthly attendance calendar & day collections</p>
               </div>
               <span class="text-xs font-bold px-3 py-1 rounded-full bg-slate-100 text-slate-700 border border-slate-200">
                 Total: ${state.users.length} Users
               </span>
             </div>
 
+            <!-- Bulk Action Bar -->
+            ${selectedUserIds.size > 0 ? `
+              <div class="bg-red-50 px-6 py-2.5 border-b border-red-100 flex items-center justify-between text-xs font-bold text-red-900 transition-all">
+                <div class="flex items-center gap-2">
+                  <i data-lucide="check-square" class="w-4 h-4 text-red-600"></i>
+                  <span>${selectedUserIds.size} staff selected</span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <button onclick="window.bulkDeleteStaff()" class="px-3 py-1 rounded-lg bg-red-600 hover:bg-red-700 text-white text-xs font-bold shadow-xs transition-all flex items-center gap-1.5">
+                    <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                    <span>Delete Selected Staff</span>
+                  </button>
+                  <button onclick="window.clearSelectedUsers()" class="px-2 py-1 text-slate-500 hover:text-slate-800 text-xs font-semibold">
+                    Clear
+                  </button>
+                </div>
+              </div>
+            ` : ''}
+
             <div class="overflow-x-auto">
               <table class="w-full text-left text-sm">
                 <thead class="bg-slate-50/70 text-slate-500 text-xs font-semibold border-b border-slate-100">
                   <tr>
-                    <th class="px-6 py-3.5">Employee</th>
-                    <th class="px-6 py-3.5">User ID</th>
-                    <th class="px-6 py-3.5">Role</th>
-                    <th class="px-6 py-3.5">Contact</th>
-                    <th class="px-6 py-3.5 text-center">Account Status</th>
+                    <th class="pl-6 pr-3 py-3.5 w-10">
+                      <input type="checkbox" onchange="window.toggleSelectAllUsers(this.checked)"
+                        class="rounded border-slate-300 text-blue-600 focus:ring-blue-500 cursor-pointer"
+                        ${selectedUserIds.size > 0 && selectedUserIds.size === state.users.filter(u => u.role !== 'SUPER_ADMIN').length ? 'checked' : ''}>
+                    </th>
+                    <th class="px-4 py-3.5">Employee Name</th>
+                    <th class="px-4 py-3.5">User ID</th>
+                    <th class="px-4 py-3.5">Role</th>
+                    <th class="px-4 py-3.5 text-center">Calendar & Log</th>
+                    <th class="px-4 py-3.5 text-center">Status</th>
+                    <th class="px-6 py-3.5 text-center">Actions</th>
                   </tr>
                 </thead>
                 <tbody class="divide-y divide-slate-100">
-                  ${state.users.map(u => `
-                    <tr class="hover:bg-slate-50/80 transition-colors">
-                      <td class="px-6 py-4">
-                        <div class="font-bold text-slate-900">${u.fullName}</div>
-                        <div class="text-[11px] text-slate-400">Created: ${u.createdAt || 'N/A'}</div>
-                      </td>
-                      <td class="px-6 py-4 font-mono text-xs text-slate-700 font-semibold">${u.username}</td>
-                      <td class="px-6 py-4">
-                        ${u.role === 'SUPER_ADMIN' ? '<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-amber-50 text-amber-800 border border-amber-200">Super Admin</span>' :
-                          u.role === 'FIELD_AGENT' ? '<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-blue-50 text-blue-800 border border-blue-200">Field Sales</span>' :
-                          '<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-purple-50 text-purple-800 border border-purple-200">Billing & Accounts</span>'}
-                      </td>
-                      <td class="px-6 py-4 text-slate-600 text-xs font-mono">${u.phone || 'N/A'}</td>
-                      <td class="px-6 py-4 text-center">
-                        ${u.role === 'SUPER_ADMIN' ? '<span class="text-xs text-slate-400 font-semibold">Master Admin</span>' : `
-                          <button onclick="window.toggleStaffStatus('${u.id}')" 
-                            class="px-3 py-1 rounded-xl text-xs font-bold border transition-all ${u.isActive ? 'border-emerald-200 bg-emerald-50 text-emerald-700 hover:bg-red-50 hover:text-red-700 hover:border-red-200' : 'border-red-200 bg-red-50 text-red-700 hover:bg-emerald-50 hover:text-emerald-700'}">
-                            ${u.isActive ? 'Active (Disable)' : 'Disabled (Enable)'}
+                  ${state.users.map(u => {
+                    const isChecked = selectedUserIds.has(u.id);
+                    return `
+                      <tr class="hover:bg-slate-50/80 transition-colors ${isChecked ? 'bg-red-50/30' : ''}">
+                        <td class="pl-6 pr-3 py-4">
+                          ${u.role !== 'SUPER_ADMIN' ? `
+                            <input type="checkbox" onchange="window.toggleSelectUser('${u.id}')"
+                              class="rounded border-slate-300 text-blue-600 focus:ring-blue-500 cursor-pointer"
+                              ${isChecked ? 'checked' : ''}>
+                          ` : ''}
+                        </td>
+                        <td class="px-4 py-4">
+                          <div class="font-bold text-slate-900 cursor-pointer hover:text-blue-600 flex items-center gap-1.5"
+                            onclick="window.openStaffDetailsModal('${u.id}')">
+                            <span>${u.fullName}</span>
+                            <i data-lucide="calendar" class="w-3.5 h-3.5 text-slate-400"></i>
+                          </div>
+                          <div class="text-[11px] text-slate-400 font-mono">${u.phone || 'No phone'}</div>
+                        </td>
+                        <td class="px-4 py-4 font-mono text-xs text-slate-700 font-semibold">${u.username}</td>
+                        <td class="px-4 py-4">
+                          ${u.role === 'SUPER_ADMIN' ? '<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-amber-50 text-amber-800 border border-amber-200">Super Admin</span>' :
+                            u.role === 'FIELD_AGENT' ? '<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-blue-50 text-blue-800 border border-blue-200">Field Sales</span>' :
+                            '<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-purple-50 text-purple-800 border border-purple-200">Billing Desk</span>'}
+                        </td>
+                        <td class="px-4 py-4 text-center">
+                          <button onclick="window.openStaffDetailsModal('${u.id}')"
+                            class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-blue-50 text-slate-700 hover:text-blue-700 text-xs font-bold border border-slate-200 inline-flex items-center gap-1 transition-all">
+                            <i data-lucide="calendar-days" class="w-3.5 h-3.5"></i>
+                            <span>Attendance</span>
                           </button>
-                        `}
-                      </td>
-                    </tr>
-                  `).join('')}
+                        </td>
+                        <td class="px-4 py-4 text-center">
+                          ${u.role === 'SUPER_ADMIN' ? '<span class="text-xs text-slate-400 font-semibold">Master Admin</span>' : `
+                            <button onclick="window.toggleStaffStatus('${u.id}')" 
+                              class="px-2.5 py-0.5 rounded-full text-xs font-bold border transition-all ${u.isActive ? 'border-emerald-200 bg-emerald-50 text-emerald-700' : 'border-red-200 bg-red-50 text-red-700'}">
+                              ${u.isActive ? 'Active' : 'Disabled'}
+                            </button>
+                          `}
+                        </td>
+                        <td class="px-6 py-4 text-center">
+                          ${u.role !== 'SUPER_ADMIN' ? `
+                            <div class="flex items-center justify-center gap-1.5">
+                              <button onclick="window.openEditStaffModal('${u.id}')" title="Edit Staff Details"
+                                class="p-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-600 transition-all">
+                                <i data-lucide="edit-2" class="w-3.5 h-3.5"></i>
+                              </button>
+                              <button onclick="window.deleteStaff('${u.id}')" title="Delete Staff Account"
+                                class="p-1.5 rounded-lg border border-red-200 bg-white hover:bg-red-50 text-red-600 transition-all">
+                                <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                              </button>
+                            </div>
+                          ` : `
+                            <span class="text-xs text-slate-400 font-mono">—</span>
+                          `}
+                        </td>
+                      </tr>
+                    `;
+                  }).join('')}
                 </tbody>
               </table>
             </div>
@@ -686,6 +707,31 @@ window.renderAdminView = function() {
 
       </div>
     `;
+
+    window.toggleSelectUser = function(id) {
+      if (!window.selectedUserIds) window.selectedUserIds = new Set();
+      if (window.selectedUserIds.has(id)) {
+        window.selectedUserIds.delete(id);
+      } else {
+        window.selectedUserIds.add(id);
+      }
+      renderUsersTab(container);
+    };
+
+    window.toggleSelectAllUsers = function(checked) {
+      if (!window.selectedUserIds) window.selectedUserIds = new Set();
+      if (checked) {
+        state.users.filter(u => u.role !== 'SUPER_ADMIN').forEach(u => window.selectedUserIds.add(u.id));
+      } else {
+        window.selectedUserIds.clear();
+      }
+      renderUsersTab(container);
+    };
+
+    window.clearSelectedUsers = function() {
+      if (window.selectedUserIds) window.selectedUserIds.clear();
+      renderUsersTab(container);
+    };
 
     document.getElementById("createUserForm").addEventListener("submit", async (e) => {
       e.preventDefault();
@@ -715,18 +761,25 @@ window.renderAdminView = function() {
   }
 
   // ==========================================
-  // 3. PRODUCT LIST & LIVE STOCK TAB (Kotez Style)
+  // 3. PRODUCT LIST & LIVE STOCK TAB (FMCG Catalog)
   // ==========================================
   function renderInventoryTab(container) {
     const searchTerm = (window.productSearchTerm || "").toLowerCase().trim();
     const filterCat = window.productFilterCategory || "ALL";
     const filterStatus = window.productFilterStatus || "ALL"; // 'ALL', 'IN_STOCK', 'LOW_STOCK', 'SHORTAGE'
-    const dateRange = window.productDateRange || "Last month";
-    const currency = window.productCurrency || "$"; // '$' or '₹'
+    const currency = window.productCurrency || "₹"; // '₹' default
     const selectedIds = window.selectedProductIds || new Set();
 
-    const warehouse = state.getWarehouseMetrics();
-    const rejections = state.getRejectionsSummary();
+    // FMCG Inventory Metrics
+    const foodProducts = state.products.filter(p => p.category === 'Food Products');
+    const cleaningProducts = state.products.filter(p => p.category === 'Cleaning Products');
+    const foodUnits = foodProducts.reduce((sum, p) => sum + (p.currentStock || 0), 0);
+    const cleaningUnits = cleaningProducts.reduce((sum, p) => sum + (p.currentStock || 0), 0);
+    const totalStockUnits = state.products.reduce((sum, p) => sum + (p.currentStock || 0), 0);
+    const totalCostValue = state.products.reduce((sum, p) => sum + ((p.currentStock || 0) * (p.costPrice || (p.price * 0.8))), 0);
+    const totalWholesaleValue = state.products.reduce((sum, p) => sum + ((p.currentStock || 0) * (p.price || 0)), 0);
+    const totalMarginAmt = Math.max(0, totalWholesaleValue - totalCostValue);
+    const marginPct = totalWholesaleValue > 0 ? ((totalMarginAmt / totalWholesaleValue) * 100).toFixed(1) : 0;
 
     // Filter products
     const filteredProducts = state.products.filter(p => {
@@ -747,38 +800,21 @@ window.renderAdminView = function() {
       return true;
     });
 
-    const totalRej = rejections.total || 210;
-    const webRej = (rejections.segments.find(s => s.channel === "Website") || {}).count || 100;
-    const ebayRej = (rejections.segments.find(s => s.channel === "Ebay") || {}).count || 50;
-    const amzRej = (rejections.segments.find(s => s.channel === "Amazon") || {}).count || 60;
-
-    const webPct = Math.round((webRej / totalRej) * 100);
-    const ebayPct = Math.round((ebayRej / totalRej) * 100);
-    const amzPct = Math.max(0, 100 - webPct - ebayPct);
-
     const formatPrice = (val) => {
       const num = parseFloat(val) || 0;
-      if (currency === "$") {
-        return `$${num.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
-      } else {
-        return `₹${num.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
-      }
+      return `₹${num.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
     };
 
     const getProductIcon = (iconName, category) => {
-      if (iconName === "wind") return '<i data-lucide="wind" class="w-5 h-5 text-teal-600"></i>';
-      if (iconName === "tv") return '<i data-lucide="tv" class="w-5 h-5 text-indigo-600"></i>';
-      if (iconName === "video") return '<i data-lucide="video" class="w-5 h-5 text-blue-600"></i>';
-      if (iconName === "zap") return '<i data-lucide="zap" class="w-5 h-5 text-amber-500"></i>';
-      if (iconName === "lamp") return '<i data-lucide="lamp" class="w-5 h-5 text-sky-600"></i>';
-      if (iconName === "mic") return '<i data-lucide="mic" class="w-5 h-5 text-purple-600"></i>';
-      if (iconName === "cpu") return '<i data-lucide="cpu" class="w-5 h-5 text-cyan-600"></i>';
-      if (iconName === "armchair") return '<i data-lucide="armchair" class="w-5 h-5 text-emerald-600"></i>';
-      if (iconName === "boxes") return '<i data-lucide="boxes" class="w-5 h-5 text-amber-600"></i>';
-      if (iconName === "cookie") return '<i data-lucide="cookie" class="w-5 h-5 text-orange-500"></i>';
-      if (iconName === "utensils") return '<i data-lucide="utensils" class="w-5 h-5 text-emerald-600"></i>';
-      if (category === "Electronic") return '<i data-lucide="cpu" class="w-5 h-5 text-blue-600"></i>';
-      if (category === "Home Living") return '<i data-lucide="sofa" class="w-5 h-5 text-teal-600"></i>';
+      if (iconName === "wheat") return '<i data-lucide="wheat" class="w-5 h-5 text-amber-600"></i>';
+      if (iconName === "droplet") return '<i data-lucide="droplet" class="w-5 h-5 text-yellow-500"></i>';
+      if (iconName === "sparkles") return '<i data-lucide="sparkles" class="w-5 h-5 text-blue-500"></i>';
+      if (iconName === "spray-can") return '<i data-lucide="spray-can" class="w-5 h-5 text-purple-600"></i>';
+      if (iconName === "coffee") return '<i data-lucide="coffee" class="w-5 h-5 text-emerald-600"></i>';
+      if (iconName === "flame") return '<i data-lucide="flame" class="w-5 h-5 text-red-500"></i>';
+      if (iconName === "cookie") return '<i data-lucide="cookie" class="w-5 h-5 text-amber-700"></i>';
+      if (category === "Food Products") return '<i data-lucide="utensils" class="w-5 h-5 text-amber-600"></i>';
+      if (category === "Cleaning Products") return '<i data-lucide="sparkles" class="w-5 h-5 text-blue-600"></i>';
       return '<i data-lucide="package" class="w-5 h-5 text-slate-500"></i>';
     };
 
@@ -796,45 +832,28 @@ window.renderAdminView = function() {
                 <span>Home</span>
               </span>
               <i data-lucide="chevron-right" class="w-3.5 h-3.5 text-slate-400"></i>
-              <span class="font-bold text-slate-800">Product</span>
+              <span class="font-bold text-slate-800">FMCG Inventory</span>
             </div>
-            <h2 class="text-2xl font-black text-slate-900 tracking-tight">Product List</h2>
-            <p class="text-xs text-slate-500 mt-0.5">Real-time insights on sales performance and stock status</p>
+            <h2 class="text-2xl font-black text-slate-900 tracking-tight">Food & Cleaning Products Catalog</h2>
+            <p class="text-xs text-slate-500 mt-0.5">Real-time stock quantities, purchase cost, wholesale rate, GST% and profit margins</p>
           </div>
 
           <!-- Top Search & Controls -->
           <div class="flex flex-wrap items-center gap-2.5">
-            <!-- Search with ⌘F Badge -->
             <div class="relative flex items-center">
               <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 pointer-events-none"></i>
               <input type="text" id="productSearchInput" value="${searchTerm}"
                 oninput="window.setProductSearch(this.value)"
-                placeholder="Search"
-                class="pl-9 pr-12 py-2 w-48 sm:w-64 rounded-xl border border-slate-200 bg-white text-xs font-semibold text-slate-800 shadow-xs focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all">
-              <kbd class="hidden sm:inline-flex items-center px-1.5 py-0.5 text-[10px] font-mono font-bold text-slate-400 bg-slate-100 border border-slate-200 rounded absolute right-2.5 pointer-events-none">⌘F</kbd>
+                placeholder="Search food or cleaning..."
+                class="pl-9 pr-4 py-2 w-48 sm:w-64 rounded-xl border border-slate-200 bg-white text-xs font-semibold text-slate-800 shadow-xs focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all">
             </div>
 
-            <!-- Date Range Selector -->
-            <div class="relative">
-              <select onchange="window.setProductDateRange(this.value)"
-                class="appearance-none pl-3.5 pr-8 py-2 rounded-xl border border-slate-200 bg-white text-xs font-bold text-slate-700 shadow-xs focus:outline-none cursor-pointer">
-                <option value="Last month" ${dateRange === 'Last month' ? 'selected' : ''}>Last month</option>
-                <option value="This month" ${dateRange === 'This month' ? 'selected' : ''}>This month</option>
-                <option value="This year" ${dateRange === 'This year' ? 'selected' : ''}>This year</option>
-                <option value="All time" ${dateRange === 'All time' ? 'selected' : ''}>All time</option>
-              </select>
-              <i data-lucide="chevron-down" class="w-3.5 h-3.5 text-slate-400 absolute right-2.5 top-3 pointer-events-none"></i>
-            </div>
-
-            <!-- Currency Toggle -->
-            <button onclick="window.toggleProductCurrency()" title="Toggle USD ($) / INR (₹)"
-              class="px-2.5 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-bold shadow-xs flex items-center gap-1 transition-all">
-              <span class="${currency === '$' ? 'text-blue-600 font-black' : 'text-slate-400'}">$</span>
-              <span class="text-slate-300">/</span>
-              <span class="${currency === '₹' ? 'text-emerald-600 font-black' : 'text-slate-400'}">₹</span>
+            <button onclick="window.switchAdminTab('stock_report')"
+              class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm flex items-center gap-1.5 transition-all">
+              <i data-lucide="boxes" class="w-4 h-4"></i>
+              <span>Stock Report</span>
             </button>
 
-            <!-- Add Product Modal Trigger -->
             <button onclick="window.openAddProductModal()"
               class="px-3.5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 active:bg-blue-800 text-white text-xs font-bold shadow-md shadow-blue-500/20 flex items-center gap-1.5 transition-all">
               <i data-lucide="plus" class="w-4 h-4"></i>
@@ -843,149 +862,72 @@ window.renderAdminView = function() {
           </div>
         </div>
 
-        <!-- ================= TOP INSIGHTS CARDS (KOTEZ LAYOUT) ================= -->
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- ================= TOP FMCG BREAKDOWN ROW ================= -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           
-          <!-- Card 1: Products Breakdown (Col 8) -->
-          <div class="lg:col-span-8 bg-white p-6 rounded-2xl border border-slate-200/80 shadow-xs flex flex-col justify-between">
-            <div>
-              <div class="flex items-center gap-2 mb-4 text-slate-800 font-bold text-sm">
-                <i data-lucide="bar-chart-3" class="w-4 h-4 text-slate-600"></i>
-                <span>Products Breakdown</span>
-              </div>
-
-              <!-- Categories Breakdown Row -->
-              <div class="grid grid-cols-2 sm:grid-cols-3 gap-6 pt-1">
-                <div class="flex items-center gap-3">
-                  <div class="w-11 h-11 rounded-xl bg-teal-50 border border-teal-100 flex items-center justify-center text-teal-600 shrink-0">
-                    <i data-lucide="sofa" class="w-5 h-5"></i>
-                  </div>
-                  <div>
-                    <div class="text-base sm:text-lg font-black text-slate-900 leading-tight">
-                      ${(warehouse.homeLivingCount || 13250).toLocaleString('en-US')} <span class="text-xs font-normal text-slate-500">(Items)</span>
-                    </div>
-                    <div class="text-xs text-slate-500 font-medium mt-0.5">Home Living</div>
-                  </div>
-                </div>
-
-                <div class="flex items-center gap-3">
-                  <div class="w-11 h-11 rounded-xl bg-sky-50 border border-sky-100 flex items-center justify-center text-sky-600 shrink-0">
-                    <i data-lucide="lamp" class="w-5 h-5"></i>
-                  </div>
-                  <div>
-                    <div class="text-base sm:text-lg font-black text-slate-900 leading-tight">
-                      ${(warehouse.electronicCount || 24112).toLocaleString('en-US')} <span class="text-xs font-normal text-slate-500">(Items)</span>
-                    </div>
-                    <div class="text-xs text-slate-500 font-medium mt-0.5">Electronic</div>
-                  </div>
-                </div>
-
-                <div class="hidden sm:flex items-center gap-3">
-                  <div class="w-11 h-11 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-center text-slate-600 shrink-0">
-                    <i data-lucide="layers" class="w-5 h-5"></i>
-                  </div>
-                  <div>
-                    <div class="text-base sm:text-lg font-black text-slate-900 leading-tight">
-                      ${categories.length} <span class="text-xs font-normal text-slate-500">Categories</span>
-                    </div>
-                    <div class="text-xs text-slate-500 font-medium mt-0.5">Active Catalog</div>
-                  </div>
-                </div>
+          <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-xs">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-bold text-slate-500 uppercase tracking-wider">Food Products</span>
+              <div class="w-8 h-8 rounded-lg bg-amber-50 text-amber-600 flex items-center justify-center">
+                <i data-lucide="utensils" class="w-4 h-4"></i>
               </div>
             </div>
-
-            <!-- Warehouse Capacity Tracker -->
-            <div class="pt-6 mt-4 border-t border-slate-100">
-              <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center text-xs mb-2 gap-1">
-                <div>
-                  <span class="text-sm font-black text-slate-900">${(warehouse.totalItems || 37362).toLocaleString('en-US')}</span>
-                  <span class="text-slate-500 font-medium">(Total Items In Warehouse)</span>
-                </div>
-                <div class="text-xs font-semibold text-slate-500">
-                  <span class="text-teal-700 font-bold">${warehouse.usedPercentage}%</span> used of 100% capacity
-                </div>
-              </div>
-
-              <!-- Progress Bar -->
-              <div class="w-full h-3 bg-slate-100 rounded-full overflow-hidden p-0.5 border border-slate-200/60 shadow-inner">
-                <div class="h-full rounded-full bg-gradient-to-r from-teal-400 via-teal-500 to-cyan-600 transition-all duration-700"
-                  style="width: ${warehouse.usedPercentage}%"></div>
-              </div>
-            </div>
+            <div class="text-2xl font-black text-slate-900 font-mono">${foodProducts.length} Items</div>
+            <div class="text-xs text-slate-500 mt-0.5">${foodUnits.toLocaleString('en-IN')} units in warehouse</div>
           </div>
 
-          <!-- Card 2: Rejection Items (Col 4) -->
-          <div class="lg:col-span-4 bg-white p-6 rounded-2xl border border-slate-200/80 shadow-xs flex flex-col justify-between">
-            <div>
-              <div class="flex items-center justify-between mb-3">
-                <h3 class="text-lg font-black text-slate-900 tracking-tight">${totalRej} Rejection Items</h3>
-                <button onclick="window.openLogRejectionModal()" title="Log a return or rejection"
-                  class="text-xs font-bold text-teal-600 hover:text-teal-700 flex items-center gap-1 transition-colors">
-                  <i data-lucide="plus-circle" class="w-3.5 h-3.5"></i>
-                  <span>Log Return</span>
-                </button>
-              </div>
-
-              <!-- Segmented Multi-Color Bar -->
-              <div class="w-full h-3.5 rounded-full flex overflow-hidden bg-slate-100 border border-slate-200/60 shadow-inner my-4">
-                <div style="width: ${webPct}%" class="bg-teal-400 h-full transition-all" title="Website: ${webRej} (${webPct}%)"></div>
-                <div style="width: ${ebayPct}%" class="bg-sky-500 h-full transition-all" title="Ebay: ${ebayRej} (${ebayPct}%)"></div>
-                <div style="width: ${amzPct}%" class="bg-teal-900 h-full transition-all" title="Amazon: ${amzRej} (${amzPct}%)"></div>
+          <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-xs">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-bold text-slate-500 uppercase tracking-wider">Cleaning Products</span>
+              <div class="w-8 h-8 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center">
+                <i data-lucide="sparkles" class="w-4 h-4"></i>
               </div>
             </div>
+            <div class="text-2xl font-black text-slate-900 font-mono">${cleaningProducts.length} Items</div>
+            <div class="text-xs text-slate-500 mt-0.5">${cleaningUnits.toLocaleString('en-IN')} units in warehouse</div>
+          </div>
 
-            <!-- Breakdown Legends & Counts -->
-            <div class="grid grid-cols-3 gap-2 pt-2 border-t border-slate-100">
-              <div>
-                <div class="flex items-center gap-1.5 text-xs text-slate-600 font-semibold mb-1">
-                  <span class="w-2.5 h-2.5 rounded-sm bg-teal-400 shrink-0"></span>
-                  <span class="truncate">Website</span>
-                </div>
-                <div class="text-base font-black text-slate-900">${webRej}</div>
-                <div class="text-[10px] text-slate-400 font-medium">Total Items</div>
-              </div>
-
-              <div>
-                <div class="flex items-center gap-1.5 text-xs text-slate-600 font-semibold mb-1">
-                  <span class="w-2.5 h-2.5 rounded-sm bg-sky-500 shrink-0"></span>
-                  <span class="truncate">Ebay</span>
-                </div>
-                <div class="text-base font-black text-slate-900">${ebayRej}</div>
-                <div class="text-[10px] text-slate-400 font-medium">Total Items</div>
-              </div>
-
-              <div>
-                <div class="flex items-center gap-1.5 text-xs text-slate-600 font-semibold mb-1">
-                  <span class="w-2.5 h-2.5 rounded-sm bg-teal-900 shrink-0"></span>
-                  <span class="truncate">Amazon</span>
-                </div>
-                <div class="text-base font-black text-slate-900">${amzRej}</div>
-                <div class="text-[10px] text-slate-400 font-medium">Total Items</div>
+          <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-xs">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-bold text-slate-500 uppercase tracking-wider">Total Warehouse Valuation</span>
+              <div class="w-8 h-8 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center">
+                <i data-lucide="wallet" class="w-4 h-4"></i>
               </div>
             </div>
+            <div class="text-2xl font-black text-slate-900 font-mono">₹${totalWholesaleValue.toLocaleString('en-IN', { maximumFractionDigits: 0 })}</div>
+            <div class="text-xs text-slate-500 mt-0.5">Cost: ₹${totalCostValue.toLocaleString('en-IN', { maximumFractionDigits: 0 })}</div>
+          </div>
+
+          <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-xs">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-bold text-slate-500 uppercase tracking-wider">Estimated Gross Margin</span>
+              <div class="w-8 h-8 rounded-lg bg-purple-50 text-purple-600 flex items-center justify-center">
+                <i data-lucide="percent" class="w-4 h-4"></i>
+              </div>
+            </div>
+            <div class="text-2xl font-black text-emerald-600 font-mono">${marginPct}% Margin</div>
+            <div class="text-xs text-slate-500 mt-0.5">Est. Profit: ₹${totalMarginAmt.toLocaleString('en-IN', { maximumFractionDigits: 0 })}</div>
           </div>
 
         </div>
 
-        <!-- ================= MAIN SALES RECAP & PRODUCT LIST TABLE ================= -->
+        <!-- ================= MAIN PRODUCT LIST TABLE ================= -->
         <div class="bg-white rounded-2xl border border-slate-200/80 shadow-xs overflow-hidden">
           
           <!-- Table Header Bar -->
           <div class="px-6 py-4 border-b border-slate-100 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
             <div class="flex items-center gap-2">
-              <i data-lucide="shopping-cart" class="w-5 h-5 text-slate-700"></i>
-              <h3 class="font-bold text-slate-900 text-base">Sales Recap</h3>
+              <i data-lucide="package" class="w-5 h-5 text-slate-700"></i>
+              <h3 class="font-bold text-slate-900 text-base">FMCG Master Inventory</h3>
               <span class="text-xs text-slate-400 font-medium ml-1">(${filteredProducts.length} items)</span>
             </div>
 
             <div class="flex items-center gap-2">
-              <!-- Export to CSV -->
               <button onclick="window.exportProductsToCSV()" title="Export CSV / Excel"
                 class="p-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-600 shadow-xs transition-all flex items-center justify-center">
                 <i data-lucide="download" class="w-4 h-4"></i>
               </button>
 
-              <!-- Reset Filters -->
               <button onclick="window.resetProductFilters()" title="Reset Filters"
                 class="p-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-600 shadow-xs transition-all flex items-center justify-center">
                 <i data-lucide="sliders-horizontal" class="w-4 h-4"></i>
@@ -1003,11 +945,11 @@ window.renderAdminView = function() {
                 <i data-lucide="chevron-down" class="w-3.5 h-3.5 text-slate-400 absolute right-2.5 top-3 pointer-events-none"></i>
               </div>
 
-              <!-- Filter Dropdown -->
+              <!-- Stock Filter Dropdown -->
               <div class="relative">
                 <select onchange="window.setProductFilterStatus(this.value)"
                   class="appearance-none pl-3.5 pr-8 py-2 rounded-xl border border-slate-200 bg-white text-xs font-bold text-slate-700 shadow-xs focus:outline-none cursor-pointer">
-                  <option value="ALL" ${filterStatus === 'ALL' ? 'selected' : ''}>All Status</option>
+                  <option value="ALL" ${filterStatus === 'ALL' ? 'selected' : ''}>All Stock</option>
                   <option value="IN_STOCK" ${filterStatus === 'IN_STOCK' ? 'selected' : ''}>In Stock</option>
                   <option value="LOW_STOCK" ${filterStatus === 'LOW_STOCK' ? 'selected' : ''}>Low Stock</option>
                   <option value="SHORTAGE" ${filterStatus === 'SHORTAGE' ? 'selected' : ''}>Out of Stock</option>
@@ -1028,6 +970,10 @@ window.renderAdminView = function() {
                 <button onclick="window.exportSelectedProducts()" class="px-2.5 py-1 rounded-lg bg-white border border-blue-200 text-blue-700 hover:bg-blue-100 text-xs font-bold transition-all">
                   📥 Export Selected
                 </button>
+                <button onclick="window.bulkDeleteProducts()" class="px-2.5 py-1 rounded-lg bg-red-600 hover:bg-red-700 text-white text-xs font-bold shadow-xs transition-all flex items-center gap-1">
+                  <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                  <span>Delete Selected (${selectedIds.size})</span>
+                </button>
                 <button onclick="window.clearSelectedProducts()" class="px-2 py-1 text-slate-500 hover:text-slate-800 text-xs font-semibold">
                   Clear
                 </button>
@@ -1046,10 +992,13 @@ window.renderAdminView = function() {
                       ${selectedIds.size > 0 && selectedIds.size === filteredProducts.length ? 'checked' : ''}>
                   </th>
                   <th class="px-4 py-3.5">Product</th>
-                  <th class="px-4 py-3.5">ID</th>
+                  <th class="px-4 py-3.5">SKU</th>
                   <th class="px-4 py-3.5">Distributor</th>
-                  <th class="px-4 py-3.5 text-left">Qty</th>
-                  <th class="px-4 py-3.5 text-left">Fix Price</th>
+                  <th class="px-4 py-3.5 text-center">Stock</th>
+                  <th class="px-4 py-3.5 text-right">Cost Price</th>
+                  <th class="px-4 py-3.5 text-right">Wholesale Price</th>
+                  <th class="px-4 py-3.5 text-center">Margin</th>
+                  <th class="px-4 py-3.5 text-center">GST %</th>
                   <th class="px-6 py-3.5 text-center">Actions</th>
                 </tr>
               </thead>
@@ -1058,6 +1007,8 @@ window.renderAdminView = function() {
                   const isOutOfStock = p.currentStock <= 0;
                   const isLowStock = !isOutOfStock && p.currentStock <= (p.minAlertLevel || 10);
                   const isChecked = selectedIds.has(p.id);
+                  const cost = p.costPrice || (p.price * 0.8);
+                  const prodMarginPct = p.price > 0 ? (((p.price - cost) / p.price) * 100).toFixed(1) : 0;
 
                   return `
                     <tr class="hover:bg-slate-50/80 transition-colors ${isChecked ? 'bg-blue-50/30' : ''}">
@@ -1074,50 +1025,66 @@ window.renderAdminView = function() {
                           </div>
                           <div>
                             <div class="font-bold text-slate-900 leading-tight">${p.name}</div>
-                            <div class="text-[11px] text-slate-400 mt-0.5">${p.category || 'General'} • ${p.unit || 'Pcs'}</div>
+                            <div class="text-[11px] text-slate-400 mt-0.5">${p.category || 'FMCG'} • ${p.unit || 'Pcs'}</div>
                           </div>
                         </div>
                       </td>
 
                       <td class="px-4 py-4 text-xs font-mono font-medium text-slate-500">
-                        ${p.sku || p.id}
+                        <div>${p.barcode || p.sku || p.id}</div>
+                        <div class="text-[10px] text-slate-400">HSN: ${p.hsn || '-'} • ${p.godown || 'Main Location'}</div>
                       </td>
 
                       <td class="px-4 py-4 text-xs font-semibold text-slate-700">
-                        ${p.distributor || 'General Supply'}
+                        <div>${p.brand || p.distributor || 'General Supply'}</div>
+                        <div class="text-[10px] text-slate-400">${p.materialType || 'Finished Goods'}</div>
                       </td>
 
-                      <td class="px-4 py-4 text-left">
-                        <div class="flex items-center gap-2">
+                      <td class="px-4 py-4 text-center">
+                        <div class="flex items-center justify-center gap-1.5">
                           <span class="font-bold font-mono text-sm ${isOutOfStock ? 'text-red-600' : isLowStock ? 'text-amber-600' : 'text-slate-900'}">
                             ${(p.currentStock || 0).toLocaleString()}
                           </span>
                           ${isOutOfStock ? `
-                            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-red-50 text-red-700 ring-1 ring-red-600/20">
-                              Out of Stock
-                            </span>
+                            <span class="px-1.5 py-0.5 rounded text-[9px] font-bold bg-red-100 text-red-700">Out</span>
                           ` : isLowStock ? `
-                            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-50 text-amber-700 ring-1 ring-amber-600/20">
-                              Low Stock
-                            </span>
-                          ` : `
-                            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-700 ring-1 ring-emerald-600/20">
-                              In Stock
-                            </span>
-                          `}
+                            <span class="px-1.5 py-0.5 rounded text-[9px] font-bold bg-amber-100 text-amber-700">Low</span>
+                          ` : ''}
                         </div>
                       </td>
 
-                      <td class="px-4 py-4 text-left font-black text-slate-900 font-mono text-sm">
+                      <td class="px-4 py-4 text-right font-mono text-xs text-slate-500">
+                        ${formatPrice(cost)}
+                      </td>
+
+                      <td class="px-4 py-4 text-right font-black text-slate-900 font-mono text-sm">
                         ${formatPrice(p.price)}
+                      </td>
+
+                      <td class="px-4 py-4 text-center font-bold text-xs text-emerald-600">
+                        ${prodMarginPct}%
+                      </td>
+
+                      <td class="px-4 py-4 text-center font-mono text-xs font-bold text-blue-700">
+                        ${p.gstRate || 0}%
                       </td>
 
                       <td class="px-6 py-4 text-center">
                         <div class="flex items-center justify-center gap-1.5">
                           <button onclick="window.openRestockModal('${p.id}', '${p.name}', '${p.unit}')"
-                            class="px-2.5 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-xs font-bold transition-all border border-emerald-200/60"
+                            class="px-2 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-xs font-bold transition-all border border-emerald-200"
                             title="Restock Inventory">
                             + Restock
+                          </button>
+                          <button onclick="window.openEditProductModal('${p.id}')"
+                            class="p-1 rounded-lg border border-slate-200 hover:bg-slate-50 text-slate-600 transition-all"
+                            title="Edit Product">
+                            <i data-lucide="edit-2" class="w-3.5 h-3.5"></i>
+                          </button>
+                          <button onclick="window.deleteProduct('${p.id}')"
+                            class="p-1 rounded-lg border border-red-200 hover:bg-red-50 text-red-600 transition-all"
+                            title="Delete Product">
+                            <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
                           </button>
                         </div>
                       </td>
@@ -1125,7 +1092,7 @@ window.renderAdminView = function() {
                   `;
                 }).join('') : `
                   <tr>
-                    <td colspan="7" class="px-6 py-12 text-center text-slate-400 text-xs">
+                    <td colspan="10" class="px-6 py-12 text-center text-slate-400 text-xs">
                       <div class="max-w-xs mx-auto">
                         <i data-lucide="package-search" class="w-8 h-8 mx-auto mb-2 text-slate-300"></i>
                         <p class="font-bold text-slate-700">No matching products found</p>
@@ -1155,16 +1122,6 @@ window.renderAdminView = function() {
 
     window.setProductFilterStatus = function(status) {
       window.productFilterStatus = status;
-      renderInventoryTab(container);
-    };
-
-    window.setProductDateRange = function(range) {
-      window.productDateRange = range;
-      renderInventoryTab(container);
-    };
-
-    window.toggleProductCurrency = function() {
-      window.productCurrency = (window.productCurrency === "$") ? "₹" : "$";
       renderInventoryTab(container);
     };
 
@@ -1208,22 +1165,24 @@ window.renderAdminView = function() {
         return;
       }
 
-      let csv = "ID,Product Name,Category,Distributor,Quantity,Price\n";
+      let csv = "ID,Product Name,Category,Distributor,Quantity,CostPrice,WholesalePrice,GST_Rate\n";
       list.forEach(p => {
         const cleanName = `"${(p.name || '').replace(/"/g, '""')}"`;
         const sku = `"${p.sku || p.id}"`;
         const cat = `"${p.category || ''}"`;
         const dist = `"${p.distributor || ''}"`;
         const qty = p.currentStock || 0;
+        const cost = p.costPrice || 0;
         const price = p.price || 0;
-        csv += `${sku},${cleanName},${cat},${dist},${qty},${price}\n`;
+        const gst = p.gstRate || 0;
+        csv += `${sku},${cleanName},${cat},${dist},${qty},${cost},${price},${gst}\n`;
       });
 
       const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = `product_sales_recap_${new Date().toISOString().split("T")[0]}.csv`;
+      a.download = `fmcg_inventory_${new Date().toISOString().split("T")[0]}.csv`;
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
@@ -1237,9 +1196,7 @@ window.renderAdminView = function() {
 
     if (window.lucide) lucide.createIcons();
   }
-
-  // ==========================================
-  // 4. REPORTS & STOCK INFLOW TAB (Kotez Style)
+// 4. REPORTS & STOCK INFLOW TAB (Kotez Style)
   // ==========================================
   function renderReportsTab(container) {
     const today = new Date().toISOString().split("T")[0];
@@ -1378,11 +1335,22 @@ window.renderAdminView = function() {
   }
 
   // ==========================================
-  // 5. ROUTES & STORES MANAGEMENT TAB
+    // ==========================================
+  // 5. ROUTES & STORES MANAGEMENT TAB (Table View & Missing Shops)
   // ==========================================
   function renderRoutesTab(container) {
-    const totalShops = state.shops.length;
-    const gpsShops = state.shops.filter(s => s.latitude && s.longitude).length;
+    const selectedRouteId = window.adminSelectedRouteId || "ALL";
+    const selectedDate = window.adminSelectedRouteDate || "2026-10-24";
+    const activeSubTab = window.routesActiveSubTab || "all_shops"; // 'all_shops' or 'missing_shops'
+    const selectedShopIds = window.selectedShopIds || new Set();
+
+    const statusData = state.getRouteOutletsStatus(selectedRouteId, selectedDate) || {};
+    const totalShopsCount = statusData.totalShops || statusData.totalCount || 0;
+    const activeShopsCount = statusData.activeCount || 0;
+    const missingShopsCount = statusData.missingCount || 0;
+    const totalRouteSalesVal = statusData.totalRouteSales || statusData.routeTotalSales || 0;
+    const activeRouteObj = state.routes.find(r => r.id === selectedRouteId);
+    const displayedShops = activeSubTab === "missing_shops" ? (statusData.missingShops || []) : (statusData.allShops || []);
 
     container.innerHTML = `
       <div class="space-y-6">
@@ -1396,113 +1364,334 @@ window.renderAdminView = function() {
                 <span>Home</span>
               </span>
               <i data-lucide="chevron-right" class="w-3.5 h-3.5 text-slate-400"></i>
-              <span class="font-bold text-slate-800">Routes</span>
+              <span class="font-bold text-slate-800">Routes & Outlets</span>
             </div>
-            <h2 class="text-2xl font-black text-slate-900 tracking-tight">Routes & Retail Outlets</h2>
-            <p class="text-xs text-slate-500 mt-0.5">Manage delivery zones, territory mapping, and client store locations</p>
+            <h2 class="text-2xl font-black text-slate-900 tracking-tight">Retail Stores & Missing Outlets Audit</h2>
+            <p class="text-xs text-slate-500 mt-0.5">Table view of stores, daily order tracking, and identification of missed shops per route</p>
           </div>
 
-          <!-- Quick Metrics Pills -->
-          <div class="flex items-center gap-3">
-            <span class="px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-xs font-bold text-slate-700 shadow-xs">
-              🗺️ ${state.routes.length} Active Routes
-            </span>
-            <span class="px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-xs font-bold text-slate-700 shadow-xs">
-              🏬 ${totalShops} Registered Stores
-            </span>
-            <span class="px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-xs font-bold text-emerald-700 shadow-xs">
-              📍 ${gpsShops} GPS Tagged
-            </span>
+          <div class="flex flex-wrap items-center gap-2.5">
+            <button onclick="window.downloadCurrentRouteReportPDF()"
+              class="px-3.5 py-2 rounded-xl bg-purple-600 hover:bg-purple-700 text-white text-xs font-bold shadow-md shadow-purple-500/20 flex items-center gap-1.5 transition-all">
+              <i data-lucide="file-down" class="w-4 h-4"></i>
+              <span>Download Route Report (PDF)</span>
+            </button>
+
+            <button onclick="window.openAddShopModal()"
+              class="px-3.5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold shadow-md shadow-blue-500/20 flex items-center gap-1.5 transition-all">
+              <i data-lucide="plus" class="w-4 h-4"></i>
+              <span>Add Store</span>
+            </button>
           </div>
         </div>
 
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Filter Controls: Route & Date -->
+        <div class="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-xs flex flex-wrap items-center justify-between gap-4">
+          <div class="flex flex-wrap items-center gap-3">
+            <!-- Route Selector -->
+            <div class="flex items-center gap-1.5 text-xs font-bold text-slate-700">
+              <i data-lucide="map-pin" class="w-4 h-4 text-blue-600"></i>
+              <span>Select Route:</span>
+              <select onchange="window.setAdminRouteFilter(this.value)" class="bg-slate-50 border border-slate-200 rounded-xl px-3 py-1.5 text-xs font-bold text-slate-900 outline-none">
+                <option value="ALL" ${selectedRouteId === 'ALL' ? 'selected' : ''}>All 10 Routes (All Stores)</option>
+                ${state.routes.map(r => `
+                  <option value="${r.id}" ${selectedRouteId === r.id ? 'selected' : ''}>${r.name}</option>
+                `).join('')}
+              </select>
+            </div>
+
+            <!-- Date Selector -->
+            <div class="flex items-center gap-1.5 text-xs font-bold text-slate-700">
+              <i data-lucide="calendar" class="w-4 h-4 text-emerald-600"></i>
+              <span>Audit Date:</span>
+              <input type="date" value="${selectedDate}" onchange="window.setAdminRouteDate(this.value)"
+                class="bg-slate-50 border border-slate-200 rounded-xl px-3 py-1.5 text-xs font-bold text-slate-900 outline-none">
+            </div>
+          </div>
+
+          <!-- Sub-Tab Switcher -->
+          <div class="inline-flex rounded-xl bg-slate-100 p-1 text-xs font-bold">
+            <button onclick="window.setRoutesSubTab('all_shops')"
+              class="px-3 py-1 rounded-lg transition-all ${activeSubTab === 'all_shops' ? 'bg-white text-slate-900 shadow-xs' : 'text-slate-600 hover:text-slate-900'}">
+              🏬 All Stores (${totalShopsCount})
+            </button>
+            <button onclick="window.setRoutesSubTab('missing_shops')"
+              class="px-3 py-1 rounded-lg transition-all ${activeSubTab === 'missing_shops' ? 'bg-amber-500 text-white shadow-xs' : 'text-amber-700 hover:text-amber-900'}">
+              ⚠️ Missing Outlets (${missingShopsCount})
+            </button>
+          </div>
+        </div>
+
+        <!-- KPI Status Cards for the Selected Route & Date -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+          <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-xs">
+            <div class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-1">Registered Stores</div>
+            <div class="text-2xl font-black text-slate-900 font-mono">${totalShopsCount}</div>
+            <div class="text-[11px] text-slate-500 mt-0.5">${activeRouteObj ? activeRouteObj.name : 'All routes'}</div>
+          </div>
+
+          <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-xs">
+            <div class="text-xs font-bold text-emerald-600 uppercase tracking-wider mb-1">Active / Ordered Today</div>
+            <div class="text-2xl font-black text-emerald-600 font-mono">${activeShopsCount}</div>
+            <div class="text-[11px] text-slate-500 mt-0.5">Orders placed on ${selectedDate}</div>
+          </div>
+
+          <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-xs">
+            <div class="text-xs font-bold text-amber-600 uppercase tracking-wider mb-1">⚠️ Missing / Skipped</div>
+            <div class="text-2xl font-black text-amber-600 font-mono">${missingShopsCount}</div>
+            <div class="text-[11px] text-slate-500 mt-0.5">No order taken on this date</div>
+          </div>
+
+          <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-xs">
+            <div class="text-xs font-bold text-blue-600 uppercase tracking-wider mb-1">Route Day Sales Total</div>
+            <div class="text-2xl font-black text-blue-700 font-mono">₹${totalRouteSalesVal.toLocaleString('en-IN')}</div>
+            <div class="text-[11px] text-slate-500 mt-0.5">${(statusData.activeShops || []).length} qualifying invoices</div>
+          </div>
+        </div>
+
+        <!-- Missing Shops Callout Banner if missing exist -->
+        ${missingShopsCount > 0 ? `
+          <div class="bg-amber-50 border border-amber-200 rounded-2xl p-4 flex items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center shrink-0">
+                <i data-lucide="alert-triangle" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <h4 class="text-xs font-bold text-amber-900">Attention: ${missingShopsCount} stores did not place an order on ${selectedDate}</h4>
+                <p class="text-[11px] text-amber-700 mt-0.5">Review the missing outlets below to assign field agents for follow-up visits or direct phone booking.</p>
+              </div>
+            </div>
+            <button onclick="window.setRoutesSubTab('missing_shops')"
+              class="px-3.5 py-1.5 bg-amber-600 hover:bg-amber-700 text-white rounded-xl text-xs font-bold shrink-0 transition-all">
+              View Missing Only (${missingShopsCount})
+            </button>
+          </div>
+        ` : ''}
+
+        <!-- Outlets Table View -->
+        <div class="bg-white rounded-2xl border border-slate-200/80 shadow-xs overflow-hidden">
           
-          <!-- Add Route Form (4 Cols) -->
-          <div class="lg:col-span-4 bg-white p-6 rounded-2xl border border-slate-200/80 shadow-xs h-fit">
-            <h3 class="text-base font-bold text-slate-900 mb-1 flex items-center gap-2">
-              <i data-lucide="map-pin" class="w-5 h-5 text-blue-600"></i>
-              <span>Create New Route</span>
-            </h3>
-            <p class="text-xs text-slate-500 mb-5">Define delivery zones for field sales agents</p>
+          <div class="px-6 py-4 border-b border-slate-100 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 bg-slate-50/50">
+            <div>
+              <h3 class="font-bold text-slate-900 text-base flex items-center gap-2">
+                <i data-lucide="store" class="w-5 h-5 text-blue-600"></i>
+                <span>${activeSubTab === 'missing_shops' ? '⚠️ Missing Stores (No Order On Date)' : 'Registered Outlets Table'}</span>
+              </h3>
+              <p class="text-xs text-slate-500 mt-0.5">Click any store name to view full profile, address, and past order history</p>
+            </div>
+            <span class="text-xs font-bold px-3 py-1 rounded-full bg-slate-100 text-slate-700 border border-slate-200">
+              Showing: ${displayedShops.length} Stores
+            </span>
+          </div>
 
-            <form id="createRouteForm" class="space-y-4">
-              <div>
-                <label class="block text-xs font-bold text-slate-700 mb-1">Route Name *</label>
-                <input type="text" id="newRouteName" required placeholder="e.g. North City Distribution Route"
-                  class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs font-semibold focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 focus:outline-none">
+          <!-- Batch Action Bar -->
+          ${selectedShopIds.size > 0 ? `
+            <div class="bg-red-50 px-6 py-2.5 border-b border-red-100 flex items-center justify-between text-xs font-bold text-red-900 transition-all">
+              <div class="flex items-center gap-2">
+                <i data-lucide="check-square" class="w-4 h-4 text-red-600"></i>
+                <span>${selectedShopIds.size} stores selected</span>
               </div>
-
-              <div>
-                <label class="block text-xs font-bold text-slate-700 mb-1">Areas Covered</label>
-                <textarea id="newRouteArea" rows="3" placeholder="e.g. Downtown, Central Market, West End Avenue"
-                  class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs font-semibold focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 focus:outline-none"></textarea>
+              <div class="flex items-center gap-2">
+                <button onclick="window.bulkDeleteShops()" class="px-3 py-1 rounded-lg bg-red-600 hover:bg-red-700 text-white text-xs font-bold shadow-xs transition-all flex items-center gap-1.5">
+                  <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                  <span>Delete Selected Stores (${selectedShopIds.size})</span>
+                </button>
+                <button onclick="window.clearSelectedShops()" class="px-2 py-1 text-slate-500 hover:text-slate-800 text-xs font-semibold">
+                  Clear
+                </button>
               </div>
+            </div>
+          ` : ''}
 
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-sm">
+              <thead class="bg-slate-50/70 text-slate-500 text-xs font-semibold border-b border-slate-100">
+                <tr>
+                  <th class="pl-6 pr-3 py-3.5 w-10">
+                    <input type="checkbox" onchange="window.toggleSelectAllShops(this.checked)"
+                      class="rounded border-slate-300 text-blue-600 focus:ring-blue-500 cursor-pointer"
+                      ${selectedShopIds.size > 0 && selectedShopIds.size === displayedShops.length ? 'checked' : ''}>
+                  </th>
+                  <th class="px-4 py-3.5">Store Details</th>
+                  <th class="px-4 py-3.5">Manager & Phone</th>
+                  <th class="px-4 py-3.5">Assigned Route</th>
+                  <th class="px-4 py-3.5 text-center">Status on Date</th>
+                  <th class="px-4 py-3.5 text-center">GPS / Maps</th>
+                  <th class="px-6 py-3.5 text-center">Actions</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100">
+                ${displayedShops.length > 0 ? displayedShops.map(s => {
+                  const isChecked = selectedShopIds.has(s.id);
+                  const isOrdered = statusData.activeShops.some(item => item.id === s.id);
+                  const activeItem = statusData.activeShops.find(item => item.id === s.id);
+                  const routeName = (state.routes.find(r => r.id === s.routeId) || {}).name || 'Route';
+
+                  return `
+                    <tr class="hover:bg-slate-50/80 transition-colors ${isChecked ? 'bg-red-50/30' : ''}">
+                      <td class="pl-6 pr-3 py-4">
+                        <input type="checkbox" onchange="window.toggleSelectShop('${s.id}')"
+                          class="rounded border-slate-300 text-blue-600 focus:ring-blue-500 cursor-pointer"
+                          ${isChecked ? 'checked' : ''}>
+                      </td>
+
+                      <td class="px-4 py-4">
+                        <div class="font-bold text-slate-900 cursor-pointer hover:text-blue-600 flex items-center gap-1.5"
+                          onclick="window.openShopDetailsModal('${s.id}')">
+                          <span>${s.name}</span>
+                          <i data-lucide="external-link" class="w-3 h-3 text-slate-400"></i>
+                        </div>
+                        <div class="text-xs text-slate-400 mt-0.5 truncate max-w-xs">${s.address || 'Address on file'}</div>
+                      </td>
+
+                      <td class="px-4 py-4 text-xs">
+                        <div class="font-bold text-slate-800">${s.ownerName || 'Manager'}</div>
+                        <div class="text-slate-500 font-mono">${s.phone || 'N/A'}</div>
+                      </td>
+
+                      <td class="px-4 py-4 text-xs font-semibold text-slate-700">
+                        ${routeName}
+                      </td>
+
+                      <td class="px-4 py-4 text-center">
+                        ${isOrdered ? `
+                          <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                            <span>Ordered ₹${(activeItem ? activeItem.daySales : 0).toLocaleString('en-IN')}</span>
+                          </span>
+                        ` : `
+                          <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold bg-amber-50 text-amber-700 border border-amber-200">
+                            <span>⚠️ No Order</span>
+                          </span>
+                        `}
+                      </td>
+
+                      <td class="px-4 py-4 text-center text-xs">
+                        ${s.latitude ? `
+                          <a href="https://www.google.com/maps?q=${s.latitude},${s.longitude}" target="_blank"
+                            class="inline-flex items-center gap-1 text-blue-600 hover:underline font-bold font-mono">
+                            <i data-lucide="map-pin" class="w-3 h-3 text-red-500"></i>
+                            <span>${s.latitude.toFixed(3)}, ${s.longitude.toFixed(3)}</span>
+                          </a>
+                        ` : `
+                          <span class="text-slate-400 text-xs font-mono">No GPS</span>
+                        `}
+                      </td>
+
+                      <td class="px-6 py-4 text-center">
+                        <div class="flex items-center justify-center gap-1.5">
+                          <button onclick="window.openShopDetailsModal('${s.id}')" title="View Full Shop Profile & History"
+                            class="p-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-blue-600 transition-all">
+                            <i data-lucide="eye" class="w-3.5 h-3.5"></i>
+                          </button>
+                          <button onclick="window.openEditShopModal('${s.id}')" title="Edit Store Details"
+                            class="p-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 transition-all">
+                            <i data-lucide="edit-2" class="w-3.5 h-3.5"></i>
+                          </button>
+                          <button onclick="window.deleteShop('${s.id}')" title="Delete Store"
+                            class="p-1.5 rounded-lg border border-red-200 bg-white hover:bg-red-50 text-red-600 transition-all">
+                            <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                          </button>
+                        </div>
+                      </td>
+                    </tr>
+                  `;
+                }).join('') : `
+                  <tr>
+                    <td colspan="7" class="px-6 py-10 text-center text-slate-400 text-xs">
+                      No outlets found for the current selection.
+                    </td>
+                  </tr>
+                `}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Create New Route Form Accordion -->
+        <div class="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-xs">
+          <h3 class="text-base font-bold text-slate-900 mb-1 flex items-center gap-2">
+            <i data-lucide="map-pin" class="w-5 h-5 text-blue-600"></i>
+            <span>Create New Route Zone</span>
+          </h3>
+          <p class="text-xs text-slate-500 mb-4">Add a new delivery corridor for salesman allocation</p>
+
+          <form id="createRouteForm" class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Route Name *</label>
+              <input type="text" id="newRouteName" required placeholder="e.g. Kozhikode South Bypass"
+                class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-blue-500/20">
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Key Areas Covered</label>
+              <input type="text" id="newRouteArea" placeholder="e.g. Pantheerankavu, Ramanattukara, Feroke"
+                class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-blue-500/20">
+            </div>
+            <div class="flex items-end">
               <button type="submit"
-                class="w-full py-3 bg-blue-600 hover:bg-blue-700 active:bg-blue-800 text-white font-bold rounded-xl text-xs flex items-center justify-center gap-2 shadow-md shadow-blue-500/20 transition-all">
+                class="w-full py-2.5 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-xl text-xs flex items-center justify-center gap-2 shadow-md shadow-blue-500/20 transition-all">
                 <i data-lucide="plus" class="w-4 h-4"></i>
                 <span>Save New Route</span>
               </button>
-            </form>
-          </div>
-
-          <!-- Routes & Shops Cards (8 Cols) -->
-          <div class="lg:col-span-8 space-y-4">
-            ${state.routes.map(r => {
-              const shopsInRoute = state.shops.filter(s => s.routeId === r.id);
-              return `
-                <div class="bg-white rounded-2xl border border-slate-200/80 shadow-xs overflow-hidden">
-                  <div class="px-6 py-4 bg-slate-50/60 border-b border-slate-100 flex justify-between items-center">
-                    <div>
-                      <h4 class="font-bold text-slate-900 text-base flex items-center gap-2">
-                        <i data-lucide="navigation" class="w-4 h-4 text-blue-600"></i>
-                        <span>${r.name}</span>
-                      </h4>
-                      <p class="text-xs text-slate-500 mt-0.5">${r.area || 'No areas specified'}</p>
-                    </div>
-                    <span class="text-xs font-bold px-3 py-1 rounded-full bg-blue-50 text-blue-800 border border-blue-200/60">
-                      ${shopsInRoute.length} Stores
-                    </span>
-                  </div>
-
-                  <div class="p-4">
-                    ${shopsInRoute.length > 0 ? `
-                      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                        ${shopsInRoute.map(s => `
-                          <div class="p-3.5 rounded-xl border border-slate-100 bg-slate-50/50 hover:bg-slate-50 transition-all">
-                            <div class="font-bold text-slate-900 text-sm">${s.name}</div>
-                            <div class="text-xs text-slate-500 mt-0.5">Manager: ${s.ownerName || 'N/A'} • Phone: ${s.phone || 'N/A'}</div>
-                            <div class="text-xs text-slate-400 mt-1 flex items-center gap-1">
-                              <i data-lucide="map-pin" class="w-3.5 h-3.5 text-red-500 shrink-0"></i>
-                              <span class="truncate">${s.address || 'No physical address'}</span>
-                            </div>
-                            ${s.latitude ? `
-                              <div class="mt-2 flex items-center justify-between text-[11px] pt-2 border-t border-slate-200/60">
-                                <span class="text-emerald-700 font-mono font-bold">GPS: ${s.latitude.toFixed(4)}, ${s.longitude.toFixed(4)}</span>
-                                <a href="https://www.google.com/maps?q=${s.latitude},${s.longitude}" target="_blank"
-                                  class="text-blue-600 font-bold hover:underline flex items-center gap-0.5">
-                                  <span>Map</span>
-                                  <i data-lucide="external-link" class="w-3 h-3"></i>
-                                </a>
-                              </div>
-                            ` : ''}
-                          </div>
-                        `).join('')}
-                      </div>
-                    ` : `
-                      <p class="text-xs text-slate-400 py-4 text-center">No retail outlets assigned to this route yet.</p>
-                    `}
-                  </div>
-                </div>
-              `;
-            }).join('')}
-          </div>
-
+            </div>
+          </form>
         </div>
 
       </div>
     `;
+
+    window.setAdminRouteFilter = function(rId) {
+      window.adminSelectedRouteId = rId;
+      renderRoutesTab(container);
+    };
+
+    window.setAdminRouteDate = function(dStr) {
+      window.adminSelectedRouteDate = dStr;
+      renderRoutesTab(container);
+    };
+
+    window.setRoutesSubTab = function(sub) {
+      window.routesActiveSubTab = sub;
+      renderRoutesTab(container);
+    };
+
+    window.toggleSelectShop = function(id) {
+      if (!window.selectedShopIds) window.selectedShopIds = new Set();
+      if (window.selectedShopIds.has(id)) {
+        window.selectedShopIds.delete(id);
+      } else {
+        window.selectedShopIds.add(id);
+      }
+      renderRoutesTab(container);
+    };
+
+    window.toggleSelectAllShops = function(checked) {
+      if (!window.selectedShopIds) window.selectedShopIds = new Set();
+      if (checked) {
+        displayedShops.forEach(s => window.selectedShopIds.add(s.id));
+      } else {
+        window.selectedShopIds.clear();
+      }
+      renderRoutesTab(container);
+    };
+
+    window.clearSelectedShops = function() {
+      if (window.selectedShopIds) window.selectedShopIds.clear();
+      renderRoutesTab(container);
+    };
+
+    window.downloadCurrentRouteReportPDF = function() {
+      window.downloadRouteReportPDF({
+        routeName: activeRouteObj ? activeRouteObj.name : "All 10 Routes",
+        dateStr: selectedDate,
+        totalShops: statusData.totalShops,
+        activeCount: statusData.activeCount,
+        missingCount: statusData.missingCount,
+        totalSales: statusData.totalRouteSales,
+        activeShops: statusData.activeShops,
+        missingShops: statusData.missingShops
+      });
+    };
 
     document.getElementById("createRouteForm").addEventListener("submit", async (e) => {
       e.preventDefault();
@@ -1513,8 +1702,9 @@ window.renderAdminView = function() {
       window.showToast("New route created successfully!");
       renderRoutesTab(container);
     });
-  }
 
+    if (window.lucide) lucide.createIcons();
+  }
 
   // Global Reset Demo Data Handler
   window.reloadCRMData = async function() {
@@ -1526,7 +1716,7 @@ window.renderAdminView = function() {
   };
 
   // ==========================================
-  // 6. ANALYTICS & SALES INTELLIGENCE TAB
+  // 6. ANALYTICS & SALES INTELLIGENCE TAB (With Chart & Decline Alerts)
   // ==========================================
   function renderAnalyticsTab(container) {
     const filterAgent = window.adminAnalyticsAgent || "ALL";
@@ -1535,10 +1725,8 @@ window.renderAdminView = function() {
     const customStart = window.adminAnalyticsCustomStart || "";
     const customEnd = window.adminAnalyticsCustomEnd || "";
 
-    const todayStr = new Date().toISOString().split("T")[0];
-    const yesterdayDate = new Date();
-    yesterdayDate.setDate(yesterdayDate.getDate() - 1);
-    const yesterdayStr = yesterdayDate.toISOString().split("T")[0];
+    const todayStr = "2026-10-24";
+    const yesterdayStr = "2026-10-23";
 
     let queryParams = {
       agentId: filterAgent,
@@ -1556,6 +1744,8 @@ window.renderAdminView = function() {
 
     const data = state.getFilteredSalesAnalytics(queryParams);
     const agents = state.users.filter(u => u.role === "FIELD_AGENT");
+    const intelligence = state.getRouteSalesIntelligence() || {};
+    const alertsList = intelligence.alerts || intelligence.announcements || [];
 
     container.innerHTML = `
       <div class="space-y-6">
@@ -1570,8 +1760,8 @@ window.renderAdminView = function() {
               <i data-lucide="chevron-right" class="w-3.5 h-3.5 text-slate-400"></i>
               <span class="font-bold text-slate-800">Sales Analytics</span>
             </div>
-            <h2 class="text-2xl font-black text-slate-900 tracking-tight">Enterprise Sales Intelligence & Filter Desk</h2>
-            <p class="text-xs text-slate-500 mt-0.5">Filter sales by employee, route, single dates (Today, Yesterday) or date ranges</p>
+            <h2 class="text-2xl font-black text-slate-900 tracking-tight">Enterprise Sales Intelligence & Route Graph</h2>
+            <p class="text-xs text-slate-500 mt-0.5">Filter sales by employee, route, single dates or ranges, track performance graphs & decline alerts</p>
           </div>
 
           <button onclick="window.reloadCRMData()"
@@ -1580,6 +1770,34 @@ window.renderAdminView = function() {
             <span>Reload Test Dataset</span>
           </button>
         </div>
+
+        <!-- ================= AUTOMATED ROUTE SALES INTELLIGENCE & DECLINE ALERTS ================= -->
+        ${alertsList.length > 0 ? `
+          <div class="space-y-2.5">
+            <div class="text-xs font-bold text-slate-700 uppercase tracking-wider flex items-center gap-1.5">
+              <i data-lucide="bell-ring" class="w-4 h-4 text-amber-500"></i>
+              <span>Automated Route Performance Announcements & Decline Warnings</span>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+              ${alertsList.map(al => `
+                <div class="p-4 rounded-2xl border ${(al.type === 'DECLINE' || al.level === 'CRITICAL') ? 'bg-red-50/70 border-red-200 text-red-900' : 'bg-emerald-50/70 border-emerald-200 text-emerald-900'} flex items-start gap-3 shadow-xs">
+                  <div class="w-9 h-9 rounded-xl ${(al.type === 'DECLINE' || al.level === 'CRITICAL') ? 'bg-red-100 text-red-700' : 'bg-emerald-100 text-emerald-700'} flex items-center justify-center shrink-0">
+                    <i data-lucide="${(al.type === 'DECLINE' || al.level === 'CRITICAL') ? 'trending-down' : 'trending-up'}" class="w-4 h-4"></i>
+                  </div>
+                  <div class="flex-1 min-w-0">
+                    <div class="flex items-center justify-between">
+                      <h4 class="text-xs font-bold font-mono uppercase">${al.routeName || 'Route'}</h4>
+                      <span class="text-[11px] font-black px-2 py-0.5 rounded-full ${(al.type === 'DECLINE' || al.level === 'CRITICAL') ? 'bg-red-200 text-red-800' : 'bg-emerald-200 text-emerald-800'}">
+                        ${al.growthPct !== undefined ? (al.growthPct > 0 ? '+' : '') + al.growthPct + '%' : ''}
+                      </span>
+                    </div>
+                    <p class="text-xs mt-1 leading-relaxed ${(al.type === 'DECLINE' || al.level === 'CRITICAL') ? 'text-red-700 font-medium' : 'text-emerald-700 font-medium'}">${al.message}</p>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        ` : ''}
 
         <!-- Filter Controls Toolbar -->
         <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-xs space-y-4">
@@ -1644,26 +1862,54 @@ window.renderAdminView = function() {
           </div>
         </div>
 
+        <!-- ================= ROUTE COMPARISON CHART ================= -->
+        <div class="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-xs">
+          <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 mb-4">
+            <div>
+              <h3 class="font-bold text-slate-900 text-base flex items-center gap-2">
+                <i data-lucide="bar-chart-2" class="w-5 h-5 text-blue-600"></i>
+                <span>Route Sales Performance Comparison Chart</span>
+              </h3>
+              <p class="text-xs text-slate-500 mt-0.5">Visualizing booked sales revenue across all 10 FMCG delivery routes</p>
+            </div>
+            <span class="text-xs font-bold px-3 py-1 rounded-full bg-blue-50 text-blue-700 border border-blue-200/60">
+              Chart.js Visual Engine
+            </span>
+          </div>
+
+          <div class="w-full relative h-72">
+            <canvas id="routeSalesChart"></canvas>
+          </div>
+        </div>
+
         <!-- KPI Metric Cards -->
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
+        <div class="grid grid-cols-1 sm:grid-cols-4 gap-4">
           <div class="bg-gradient-to-r from-blue-700 to-indigo-800 rounded-2xl p-6 text-white shadow-lg shadow-blue-500/20">
             <span class="text-xs font-bold text-blue-200 uppercase tracking-wider">Filtered Revenue</span>
-            <div class="text-3xl font-black mt-2 font-mono">₹${data.totalSales.toLocaleString('en-IN', { maximumFractionDigits: 2 })}</div>
+            <div class="text-2xl font-black mt-2 font-mono">₹${data.totalSales.toLocaleString('en-IN', { maximumFractionDigits: 2 })}</div>
             <div class="text-xs text-blue-100 mt-2">${data.ordersCount} Qualifying Invoices</div>
           </div>
 
           <div class="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-xs">
             <span class="text-xs font-bold text-slate-400 uppercase tracking-wider">Average Ticket Size</span>
-            <div class="text-3xl font-black text-slate-900 font-mono mt-2">
+            <div class="text-2xl font-black text-slate-900 font-mono mt-2">
               ₹${data.ordersCount > 0 ? (data.totalSales / data.ordersCount).toFixed(2) : '0.00'}
             </div>
-            <div class="text-xs text-slate-500 mt-2">Revenue per booked customer outlet</div>
+            <div class="text-xs text-slate-500 mt-2">Revenue per booked outlet</div>
           </div>
 
           <div class="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-xs">
             <span class="text-xs font-bold text-slate-400 uppercase tracking-wider">Total Tax (GST Collected)</span>
-            <div class="text-3xl font-black text-emerald-600 font-mono mt-2">₹${data.totalGst.toLocaleString('en-IN', { maximumFractionDigits: 2 })}</div>
+            <div class="text-2xl font-black text-emerald-600 font-mono mt-2">₹${data.totalGst.toLocaleString('en-IN', { maximumFractionDigits: 2 })}</div>
             <div class="text-xs text-slate-500 mt-2">Aggregated across GST registered invoices</div>
+          </div>
+
+          <div class="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-xs">
+            <span class="text-xs font-bold text-slate-400 uppercase tracking-wider">Gross Profit Margin</span>
+            <div class="text-2xl font-black text-purple-600 font-mono mt-2">
+              ₹${(data.totalSales * 0.22).toLocaleString('en-IN', { maximumFractionDigits: 0 })}
+            </div>
+            <div class="text-xs text-slate-500 mt-2">Estimated ~22% wholesale margin</div>
           </div>
         </div>
 
@@ -1740,6 +1986,67 @@ window.renderAdminView = function() {
       </div>
     `;
 
+    // Render Chart.js
+    setTimeout(() => {
+      const canvas = document.getElementById("routeSalesChart");
+      if (!canvas || !window.Chart) return;
+      if (window.crmRouteChart) {
+        window.crmRouteChart.destroy();
+      }
+
+      const stats = (intelligence && intelligence.routeStats) || [];
+      const routeNames = stats.map(r => (r.name || r.routeName || 'Route').replace('Route', '').trim());
+      const routeSales = stats.map(r => r.totalSales || 0);
+      const backgroundColors = stats.map(r => 
+        (r.growthPct !== undefined && r.growthPct < -10) ? 'rgba(239, 68, 68, 0.8)' : (r.growthPct !== undefined && r.growthPct > 10) ? 'rgba(16, 185, 129, 0.8)' : 'rgba(59, 130, 246, 0.8)'
+      );
+
+      const ctx = canvas.getContext('2d');
+      window.crmRouteChart = new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels: routeNames,
+          datasets: [{
+            label: 'Route Sales Volume (₹)',
+            data: routeSales,
+            backgroundColor: backgroundColors,
+            borderRadius: 8,
+            borderSkipped: false
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              callbacks: {
+                label: function(context) {
+                  return ' Total Sales: ₹' + context.parsed.y.toLocaleString('en-IN');
+                }
+              }
+            }
+          },
+          scales: {
+            y: {
+              beginAtZero: true,
+              ticks: {
+                callback: function(value) {
+                  return '₹' + (value / 1000) + 'k';
+                },
+                font: { size: 10, weight: 'bold' }
+              },
+              grid: { color: 'rgba(226, 232, 240, 0.6)' }
+            },
+            x: {
+              ticks: { font: { size: 10, weight: 'bold' } },
+              grid: { display: false }
+            }
+          }
+        }
+      });
+    }, 100);
+
     window.setAdminAnalyticsFilter = function(key, val) {
       if (key === 'agent') window.adminAnalyticsAgent = val;
       if (key === 'route') window.adminAnalyticsRoute = val;
@@ -1757,10 +2064,10 @@ window.renderAdminView = function() {
       window.adminAnalyticsCustomEnd = "";
       renderAnalyticsTab(container);
     };
-  }
 
-  // ==========================================
-  // 7. SALARY & INCENTIVES PLATFORM
+    if (window.lucide) lucide.createIcons();
+  }
+// 7. SALARY & INCENTIVES PLATFORM
   // ==========================================
   function renderSalaryTab(container) {
     const statements = state.getSalaryStatements();
